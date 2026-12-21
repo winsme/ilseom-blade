@@ -65,9 +65,14 @@ body{font-family:'Galmuri11',monospace;-webkit-font-smoothing:none}
 .segs i{display:block;width:15px;height:11px;background:#1a2238;box-shadow:inset 0 0 0 1px #06070f,0 0 0 2px #06070f}
 .segs i.on{background:linear-gradient(180deg,#fff6c0 0%,#ffd24a 45%,#ff9a1f 100%)}
 .segs i.cy{background:linear-gradient(180deg,#e6fbff 0%,#59e6ff 45%,#1f8fb8 100%)}
-.gmax{font-family:'Galmuri11B';font-size:11px;color:#ffd24a;text-shadow:2px 0 #06070f,-2px 0 #06070f,0 2px #06070f,0 -2px #06070f;opacity:.35}
+.gmax{font-family:'Galmuri11B';font-size:11px;line-height:13px;color:#ffd24a;text-shadow:2px 0 #06070f,-2px 0 #06070f,0 2px #06070f,0 -2px #06070f;opacity:.35;border:0;background:none;padding:2px 6px 1px;margin-left:2px;pointer-events:auto;cursor:pointer;-webkit-appearance:none;appearance:none}
 .gmax.on{opacity:1;animation:maxPulse .5s steps(2) infinite}
 @keyframes maxPulse{50%{color:#fff6c0;transform:scale(1.15)}}
+/* v6.6: 게이지 MAX + 발동 가능 상태 — MAX 버튼이 황금빛으로 펄스하며 눌러서 필살기 발동 */
+.gmax.ready{opacity:1;color:#2a0806;background:linear-gradient(180deg,#fff8bc 0%,#ffe467 15%,#ffc02c 46%,#f08410 78%,#ffcb44 100%);text-shadow:0 1px 0 rgba(255,255,255,.55);
+  box-shadow:0 0 0 2px #1a0408,0 2px 0 #7a2c08,0 0 14px rgba(255,190,60,.95),0 0 26px rgba(255,150,30,.55);animation:maxReadyPulse .46s steps(2) infinite}
+.gmax.ready:active{transform:translateY(2px)}
+@keyframes maxReadyPulse{50%{transform:scale(1.16);filter:brightness(1.22)}}
 
 .wavechip{position:absolute;left:50%;top:85px;transform:translateX(-50%);white-space:nowrap;
   font-family:'Galmuri11B';font-size:10px;line-height:10px;color:#fff3cf;background:rgba(8,10,24,.86);
@@ -236,6 +241,14 @@ button.tbtn.lockgo .btxt{font-size:22px;line-height:24px;letter-spacing:1px;padd
   text-shadow:0 2px 0 rgba(255,255,255,.55)}
 .b-start .ic{width:27px;height:27px}
 .b-start .btxt{display:inline-block}
+/* v6.6: 중단 저장 이어하기 버튼 — 유효한 issum.resume 이 있을 때만 표시(없으면 hidden으로 기존 레이아웃 유지) */
+#title .btn-continue{left:44px;top:648px;width:305px;height:46px;border-radius:10px;font-family:'Galmuri11B';font-size:18px;line-height:20px;letter-spacing:.3px;z-index:2;
+  color:#fff3cf;background:linear-gradient(180deg,rgba(34,24,56,.93) 0%,rgba(12,10,26,.93) 100%);border:2px solid rgba(255,215,110,.95);
+  box-shadow:0 3px 0 rgba(20,6,4,.82),inset 0 1px 0 rgba(255,220,150,.28),0 0 18px rgba(255,170,60,.45);text-shadow:1.5px 1.5px 0 #1a0408}
+#title .btn-continue:active{transform:translateY(2px)}
+#title .btn-continue .btxt{display:inline-block}
+#title .btn-continue.hidden{display:none!important}
+#screen.en #title .btn-continue{font-size:16px;letter-spacing:0}
 /* 밝은 금빛 버튼 뒤 은은한 화염 광채 — 검은 띠 대신 바닥과 어우러짐 */
 .floorglow{position:absolute;left:4px;top:676px;width:385px;height:176px;pointer-events:none;
   background:radial-gradient(58% 46% at 50% 32%,rgba(255,150,40,.42) 0%,rgba(255,110,20,.20) 44%,rgba(255,90,10,0) 76%)}
@@ -411,6 +424,56 @@ button.thelp:active{transform:translateY(1px)}
   text-shadow:0 2px 0 rgba(255,255,255,.55)}
 .b-go .ic{width:27px;height:27px}
 .b-go .btxt{display:inline-block}
+
+/* ══════════ itch.io 무료 데모 모드 (DEMO_MODE 빌드에서만 표시) ══════════ */
+.demobadge{position:absolute;right:8px;top:40px;z-index:31;display:none;align-items:center;justify-content:center;height:22px;padding:0 9px;transform:skewX(-12deg);
+  background:linear-gradient(180deg,#fff3b0 0%,#ffc233 48%,#e87a16 100%);color:#2a0806;font-family:'Galmuri11B';font-size:12px;line-height:22px;letter-spacing:2px;
+  box-shadow:0 0 0 2px #1a0408,0 2px 0 #7a2c08,0 0 12px rgba(255,190,60,.55);text-shadow:0 1px 0 rgba(255,255,255,.45);pointer-events:none}
+#screen.demo .demobadge:not(.hidden){display:inline-flex}
+.demobadge b{display:block;transform:skewX(12deg);font-weight:normal}
+#select.demo .demobadge{top:47px}
+/* 잠긴 캐릭터 얼굴 배지 — 얼굴은 보이고 🔒 FULL VERSION 잠금 */
+#select .fwrap .flock{display:none}
+#select.demo .fwrap.locked .fslot{border-color:#39415a;filter:grayscale(.9) brightness(.52)}
+#select.demo .fwrap.locked .fslot img{filter:grayscale(.85) brightness(.42) saturate(.35)}
+#select.demo .fwrap.locked .flock{position:absolute;left:0;top:0;width:58px;height:66px;z-index:4;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;
+  transform:skewX(-16deg);pointer-events:none;background:linear-gradient(180deg,rgba(4,6,14,.08) 0%,rgba(4,6,14,.74) 58%)}
+#select.demo .fwrap.locked:active .flock{transform:skewX(-16deg) translateY(1px)}
+#select .fwrap.locked .flock .flce{display:flex;align-items:center;justify-content:center;height:16px}
+#select .fwrap.locked .flock .flce .ic{filter:drop-shadow(1px 1px 0 #05060f)}
+#select .fwrap.locked .flock b{display:block;font-family:'Galmuri11B';font-size:8px;line-height:9px;letter-spacing:.2px;color:#ffe9a8;text-shadow:1px 1px 0 #05060f;text-align:center;white-space:nowrap}
+/* 잠긴 스테이지 배지 */
+#select .stlockv{display:inline-flex;align-items:center;gap:3px;font-family:'Galmuri11B';font-size:12px;line-height:14px;letter-spacing:0;color:#ffe9a8;text-shadow:1.5px 1.5px 0 #1a0408,0 0 6px rgba(0,0,0,.85)}
+#select .stlockv .ic{filter:drop-shadow(1px 1px 0 #1a0408);flex:none}
+#select .stagebar.lock .stlockv{color:#d9c99a}
+#screen.en #select .stagebar.lock .stlockv{font-size:10px}
+/* 잠긴 난이도 배지 */
+#select.demo .v5row{gap:5px}
+#select.demo .diffchip .dopt.lock{color:#7d869e}
+#select .diffchip .dopt .dlk{display:inline-flex;align-items:center;vertical-align:-1px;margin-right:2px}
+#select .diffchip .dopt .dlk .ic{filter:drop-shadow(1px 1px 0 #05060f)}
+#select .difflock{display:none;align-items:center;gap:2px;padding:1px 4px 0;background:#231607;box-shadow:0 0 0 1px #b89a52;font-family:'Galmuri11B';font-size:8px;line-height:10px;letter-spacing:0;color:#ffe9a8;white-space:nowrap}
+#select .difflock .ic{flex:none}
+#select.demo .difflock{display:inline-flex}
+/* 정식판 안내 모달 */
+#fullModal .fullbox{text-align:center}
+#fullModal .fhrow{display:flex;align-items:center;justify-content:center;gap:6px}
+#fullModal .fhrow .lk{display:inline-flex;align-items:center;justify-content:center;filter:drop-shadow(1px 1px 0 #1a0408)}
+#fullModal #fullTitle{font-family:'Galmuri11B';font-size:20px;line-height:22px;letter-spacing:2px;color:#ffd24a;text-shadow:2px 2px 0 #1a0408}
+#fullModal .fpwrap{display:inline-block;margin-top:6px;padding:4px 12px 3px;transform:skewX(-10deg);background:linear-gradient(180deg,#fff8bc 0%,#ffe467 15%,#ffc02c 44%,#f08410 74%,#ffcb44 100%);
+  box-shadow:0 0 0 2px #1a0408,0 2px 0 #7a2c08}
+#fullModal #fullPrice{display:inline-block;transform:skewX(10deg);font-family:'Galmuri11B';font-size:15px;line-height:17px;letter-spacing:.5px;color:#2a0806}
+#fullModal #fullWhy{margin-top:9px;font-family:'Galmuri11B';font-size:11.5px;line-height:15px;color:#fff3cf}
+#fullModal #fullLead{margin-top:8px;font-family:'Galmuri11B';font-size:10px;line-height:13px;color:#9fefff;text-align:left}
+#fullModal #fullList{margin:5px 0 0;padding:0 0 0 14px;text-align:left;font-family:'Galmuri11';font-size:10px;line-height:15px;color:#d9e6ff}
+#fullModal #fullList li{margin-top:2px}
+#fullModal .fdemo{display:flex;align-items:center;justify-content:center;gap:6px;margin-top:10px}
+#fullModal .fbadge{display:inline-block;padding:3px 7px 2px;transform:skewX(-10deg);background:#2a1a08;box-shadow:0 0 0 1.5px #ffd24a;color:#ffd24a;font-family:'Galmuri11B';font-size:10px;line-height:11px;letter-spacing:1px}
+#fullModal #fullDemoTxt{font-family:'Galmuri11';font-size:9.5px;line-height:11px;color:#c9b27a}
+#fullModal #fullClose{margin-top:12px}
+#screen.en #fullModal #fullTitle{letter-spacing:1px;font-size:19px}
+#screen.en #fullModal #fullWhy{font-size:11px;letter-spacing:0}
+#screen.en #fullModal #fullList{font-size:9.5px;line-height:13px}
 
 /* ── 도움말 모달 (타이틀·선택 공용 · 기존 4줄 조작/취소/연쇄/기폭 안내) ── */
 .hrows{margin-top:10px}
@@ -766,6 +829,8 @@ button.dextab.on{background:linear-gradient(180deg,#3a2b10,#1c1206);box-shadow:i
 <div id="wrap"><div id="screen">
   <canvas id="cv" width="393" height="852"></canvas>
   <div id="stageFlash"></div>
+  <!-- itch.io 무료 데모 배지 (DEMO_MODE 빌드에서만 표시) -->
+  <div id="demoBadge" class="demobadge hidden" aria-label="Demo"><b>DEMO</b></div>
 
   <!-- ════════════ v5 1초 발도 결투(거합) 카운터 오버레이 ════════════ -->
   <div id="iaido" class="hidden" aria-hidden="true">
@@ -854,7 +919,7 @@ button.dextab.on{background:linear-gradient(180deg,#3a2b10,#1c1206);box-shadow:i
     <div class="gauge">
       <span class="glabel" id="gaugeLb">일섬 게이지</span>
       <span class="segs" id="segs"><i></i><i></i><i></i><i></i><i></i></span>
-      <span class="gmax" id="gmax">MAX</span>
+      <button type="button" class="gmax" id="gmax" aria-label="MAX 필살기" aria-disabled="true">MAX</button>
     </div>
     <div class="wavechip" id="waveChip">WAVE 1 · 석조 투기장</div>
     <div class="combo" id="comboBox">
@@ -968,6 +1033,7 @@ button.dextab.on{background:linear-gradient(180deg,#3a2b10,#1c1206);box-shadow:i
     <!-- 하단: 검은 띠 없이 바닥 위 금빛 아케이드 버튼 -->
     <div class="floorglow"></div>
     <button type="button" id="langTitle" class="langbtn" aria-label="Language"><span class="lko on">KO</span><span class="lsep">/</span><span class="len">EN</span></button>
+    <button type="button" class="tbtn btn-continue hidden" id="resumeBtn" aria-label="이어하기"><span class="btxt" id="resumeTxt">▶ 이어하기</span></button>
     <button type="button" class="tbtn btn-gold b-start" id="bStart" aria-label="게임 시작"><span id="startIcon"></span><span class="btxt" id="startTxt">게임 시작</span></button>
 
     <div class="slimrow" id="slimrow">
@@ -1046,6 +1112,7 @@ button.dextab.on{background:linear-gradient(180deg,#3a2b10,#1c1206);box-shadow:i
         <button type="button" class="dopt" data-d="1">수라</button>
         <button type="button" class="dopt hell" data-d="2">지옥</button>
       </div>
+      <span class="difflock" id="diffLockBadge"><span>FULL VERSION</span></span>
       <span class="v5lb" id="relicLb">유물</span>
       <button type="button" class="relicslots" id="relicSlots" aria-label="유물 장착"><span class="rslot empty" data-slot="0"><img class="px" alt=""></span><span class="rslot empty" data-slot="1"><img class="px" alt=""></span></button>
     </div>
@@ -1175,6 +1242,19 @@ button.dextab.on{background:linear-gradient(180deg,#3a2b10,#1c1206);box-shadow:i
       <div class="btnrow"><button class="btn wide" id="metaClose">돌아가기</button></div>
     </div>
   </div>
+  <!-- ════════════ itch.io 무료 데모 — 정식판 안내 모달 ════════════ -->
+  <div id="fullModal" class="modal hidden">
+    <div class="mbox fullbox">
+      <div class="fhrow"><span class="lk" id="fullLockIcon"></span><span id="fullTitle">FULL VERSION</span></div>
+      <div class="fpwrap"><span id="fullPrice">$1.99 on itch.io</span></div>
+      <div id="fullWhy">This item is locked in the demo.</div>
+      <div id="fullLead">Unlock the complete game:</div>
+      <ul id="fullList"></ul>
+      <div class="fdemo"><span class="fbadge">DEMO</span><span id="fullDemoTxt">Free demo — 2 heroes · 2 stages · Normal</span></div>
+      <div class="btnrow"><button type="button" class="btn wide" id="fullClose">Continue demo</button></div>
+    </div>
+  </div>
+
   <!-- ════════════ 도움말 모달 (타이틀·선택 공용) ════════════ -->
   <div id="helpModal" class="modal hidden">
     <div class="mbox cy">
@@ -1203,6 +1283,20 @@ const ASSETS = {"base":"","img":{"boss_abyss_attack_1":"assets/img/f_boss_abyss_
    ══════════════════════════════════════════════════════════════════ */
 const W = 393, H = 852;
 const FIELD = { x0: 18, y0: 124, x1: 376, y1: 712 };
+
+/* ── itch.io 무료 데모 플래그 ──────────────────────────────────────
+   정식판 빌드(web/ · 피클 미니앱)는 항상 false 그대로 두고, itch.io 데모 ZIP 빌드
+   (tools/itch/build_itch.py)만 이 마커 줄을 true 로 치환해 빌드한다.
+   · DEMO_MODE=false 이면 아래 모든 분기는 실행되지 않아 정식판 동작·저장값이 100% 그대로다. */
+const DEMO_MODE = false; /*__DEMO_MODE__*/
+const DEMO_CHARS = 2;                  // 번개 무사(bushi) · 홍련 검희(kensei)만 선택 가능
+const DEMO_STAGES = 2;                 // 스테이지 1~2 오픈 (3~7 잠금)
+const DEMO_DIFFS = 1;                  // 일반(Normal)만 오픈 (수라·지옥 잠금)
+const DEMO_LOCK = '🔒 FULL VERSION';
+const DEMO_PRICE = '$1.99 on itch.io';
+const demoCharLocked = i => DEMO_MODE && i >= DEMO_CHARS;
+const demoStageLocked = i => DEMO_MODE && i >= DEMO_STAGES;
+const demoDiffLocked = i => DEMO_MODE && i >= DEMO_DIFFS; 
 
 /* ── 7대 스테이지 (4웨이브씩 · 보스는 4의 배수 웨이브) ───────────────────── */
 const STAGES = [
@@ -1286,7 +1380,7 @@ const META = [
 
 /* ── v5: 난이도 3단계 (일반 · 수라 · 지옥) ─────────────────────── */
 const DIFFS = [
-  { id: 'normal', name: '일반', en: { name: 'Normal' }, speed: 1.00, hp: 1.00, orbs: 0, soul: 1.0, bossHp: 1.00 },
+  { id: 'normal', name: '일반', en: { name: 'Normal' }, speed: 0.82, hp: 1.00, orbs: 0, soul: 1.0, bossHp: 1.00 },   // v6.6: 일반 난이도 완화(적 이동 속도 ×0.82) — 수라 1.15 · 지옥 1.30 유지
   { id: 'shura',  name: '수라', en: { name: 'Asura' }, speed: 1.15, hp: 1.25, orbs: 1, soul: 1.5, bossHp: 1.25 },
   { id: 'hell',   name: '지옥', en: { name: 'Hell' }, speed: 1.30, hp: 1.50, orbs: 2, soul: 2.0, bossHp: 1.50 },
 ];
@@ -1553,11 +1647,11 @@ const G = {
   enemies: [], props: [], particles: [], popups: [], fields: [], rings: [], beams: [], bolts: [],
   slashes: [], after: [], dying: [], phoenix: null, ninjaclones: [], bigsword: null, frostScreen: 0, gems: [], hitFlashes: [],
   boss: null, timers: [], ambient: [], cutinT: 0, cutinTimer: 0, pendingStart: -1,
-  diff: 0, diffUnlock: 2, relics: [], equipped: [], endings: [], guardUsed: -1, revived: false,
+  diff: 0, diffUnlock: 2, relics: [], equipped: [], endings: [], guardUsed: -1, revived: false, demoEnding: false,
   bless: [], syn: [], blessCards: null, blessT: 0, blessTimer: null,
   iaido: null, iaidoCount: 0, iaidoHits: 0, newRelicName: null, endingCtx: null,
   upg: { trail: 0, zap: 0, hearts: 0, slow: 0, gain: 0, width: 0, score: 0, speed: 0 },
-  meta: { trail: 0, crit: 0, hp: 0, gauge: 0 },
+  meta: { trail: 0, crit: 0, hp: 0, gauge: 0 }, resume: null,
   player: { x: 196, y: 524, flip: false, dash: null, inv: 0, hurtFlash: 0 },
   aim: { active: false, pts: [], cum: [0], len: 0, t: 0, cancel: false, start: null },
   spawnQueue: [], spawnT: 0, spawnInt: 0.6,
@@ -1850,11 +1944,94 @@ function loadSave() {
   try { const r = JSON.parse(load('issum.relics', '[]')); if (Array.isArray(r)) G.relics = r.filter((id, i, a) => RELICS.some(x => x.id === id) && a.indexOf(id) === i); } catch (e) {}
   try { const eq = JSON.parse(load('issum.equipped', '[]')); if (Array.isArray(eq)) G.equipped = eq.filter((id, i, a) => RELICS.some(x => x.id === id) && a.indexOf(id) === i && G.relics.indexOf(id) >= 0).slice(0, 2); } catch (e) {}
   try { const en = JSON.parse(load('issum.endings', '[]')); if (Array.isArray(en)) G.endings = en.filter((id, i, a) => ENDING_ORDER.indexOf(id) >= 0 && a.indexOf(id) === i); } catch (e) {}
+  /* itch 데모: 2캐릭(0~1) · 스테이지 1~2 · 일반 난이도만 — 저장값이 남아 있어도 데모 범위로 제한 */
+  if (DEMO_MODE) {
+    G.unlock = DEMO_STAGES - 1;   // 데모는 스테이지 1~2가 처음부터 열려 있다 (3~7은 항상 잠금)
+    if (demoCharLocked(G.charIdx)) { G.charIdx = 0; G.char = CHARS[0]; }
+    if (demoDiffLocked(G.diff)) G.diff = 0;
+  }
+}
+
+/* ── v6.6: 중단 저장 이어하기 (issum.resume) ─────────────────────
+   · startWave(n) 진입 시(및 축복 선택 완료 시) 현재 런 스냅샷을 저장 → 타이틀 #resumeBtn으로 이어하기
+   · gameOver() · 엔딩 클리어(clear) · 최종 결전 승리 시 반드시 삭제(죽은 뒤 부활 이어하기 방지)
+   · DEMO_MODE: 데모 허용 범위(1~2스테이지 · bushi/kensei · 일반 난이도)만 유효 */
+const RESUME_KEY = 'issum.resume';
+function clearResume() { try { localStorage.removeItem(RESUME_KEY); } catch (e) {} if (G.resume) G.resume = null; }
+function saveResume() {
+  if (G.scene !== 'play' || !(G.wave >= 1)) return;
+  try {
+    const s = { v: 1, charIdx: G.charIdx, diff: G.diff, stage: G.stage, wave: G.wave, score: G.score, hearts: G.hearts, maxHearts: G.maxHearts, gauge: G.gauge,
+      runSouls: G.runSouls, killsForSoul: G.killsForSoul, bless: G.bless.map(b => ({ id: b.id, lv: b.lv })), syn: G.syn.slice(), equipped: G.equipped.slice(),
+      guardUsed: G.guardUsed, revived: G.revived, upg: Object.assign({}, G.upg), startStage: G.startStage,
+      hintShield: !!G.hintShield, hintProp: !!G.hintProp, hintCancel: !!G.hintCancel, ts: Date.now() };
+    save(RESUME_KEY, JSON.stringify(s));
+  } catch (e) {}
+}
+function readResume() {
+  let s = null; try { s = JSON.parse(load(RESUME_KEY, 'null')); } catch (e) { s = null; }
+  if (!s || typeof s !== 'object') return null;
+  const w = parseInt(s.wave, 10) || 0; if (w < 1 || w > FINAL_WAVE) return null;
+  const st = stageOf(w);
+  const ci = clamp(parseInt(s.charIdx, 10) || 0, 0, CHARS.length - 1);
+  const df = clamp(parseInt(s.diff, 10) || 0, 0, 2);
+  if (DEMO_MODE && (ci >= DEMO_CHARS || df >= DEMO_DIFFS || st >= DEMO_STAGES)) return null;   // 데모 범위 밖 스냅샷은 무효
+  const mx = clamp(parseInt(s.maxHearts, 10) || 3, 1, 12), hr = clamp(parseInt(s.hearts, 10) || mx, 1, mx);
+  const upg = { trail: 0, zap: 0, hearts: 0, slow: 0, gain: 0, width: 0, score: 0, speed: 0 };
+  if (s.upg && typeof s.upg === 'object') UPGRADES.forEach(u => { upg[u.key] = clamp(parseInt(s.upg[u.key], 10) || 0, 0, u.max); });
+  return { charIdx: ci, diff: df, stage: st, wave: w, score: Math.max(0, parseInt(s.score, 10) || 0), hearts: hr, maxHearts: mx,
+    gauge: clamp(parseFloat(s.gauge) || 0, 0, 5), runSouls: Math.max(0, parseInt(s.runSouls, 10) || 0), killsForSoul: Math.max(0, parseInt(s.killsForSoul, 10) || 0),
+    bless: Array.isArray(s.bless) ? s.bless.filter(b => b && BLESSINGS.some(x => x.id === b.id)).map(b => ({ id: b.id, lv: clamp(b.lv | 0, 1, 2) })).slice(0, BLESS_MAX) : [],
+    syn: Array.isArray(s.syn) ? s.syn.filter(x => SYNERGIES.some(y => y.id === x)) : [],
+    equipped: Array.isArray(s.equipped) ? s.equipped.filter(id => RELICS.some(r => r.id === id)).slice(0, 2) : [],
+    guardUsed: parseInt(s.guardUsed, 10) || -1, revived: !!s.revived, upg: upg,
+    startStage: clamp(parseInt(s.startStage, 10) || 0, 0, 6), hintShield: !!s.hintShield, hintProp: !!s.hintProp, hintCancel: !!s.hintCancel };
+}
+function syncResumeBtn() {
+  if (!D.resumeBtn) return;
+  const s = readResume(); G.resume = s;
+  if (s) {
+    const tx = document.getElementById('resumeTxt');
+    if (tx) tx.textContent = LT('▶ 이어하기 · 제' + (s.stage + 1) + '무대 W' + s.wave, '▶ CONTINUE · Stage ' + (s.stage + 1) + ' W' + s.wave);
+    D.resumeBtn.classList.remove('hidden');
+    D.resumeBtn.setAttribute('aria-label', LT('이어하기 제' + (s.stage + 1) + '무대 웨이브 ' + s.wave, 'Continue Stage ' + (s.stage + 1) + ' Wave ' + s.wave));
+  } else D.resumeBtn.classList.add('hidden');
+}
+function resumeRun() {
+  const s = readResume();
+  if (!s) { sfx('deny'); syncResumeBtn(); return false; }
+  ensureAudio();
+  G.charIdx = s.charIdx; G.char = CHARS[s.charIdx];
+  G.diff = (DEMO_MODE && demoDiffLocked(s.diff)) ? 0 : s.diff;
+  G.startStage = DEMO_MODE ? Math.min(s.startStage, DEMO_STAGES - 1) : s.startStage;
+  clearRun();
+  G.scene = 'play'; G.paused = false; G.waveEnding = false;
+  G.score = s.score; G.gauge = s.gauge; G.combo = 0; G.comboT = 0; G.fever = 0;
+  G.runSouls = s.runSouls; G.killsForSoul = s.killsForSoul;
+  G.maxHearts = s.maxHearts; G.hearts = clamp(s.hearts, 1, s.maxHearts);
+  G.bless = s.bless.map(b => ({ id: b.id, lv: b.lv })); G.syn = s.syn.slice(); G.equipped = s.equipped.slice();
+  G.guardUsed = s.guardUsed; G.revived = s.revived; G.upg = Object.assign({ trail: 0, zap: 0, hearts: 0, slow: 0, gain: 0, width: 0, score: 0, speed: 0 }, s.upg);
+  G.hintShield = s.hintShield; G.hintProp = s.hintProp; G.hintCancel = s.hintCancel;
+  G.iaido = null; hideIaido(); G.endingCtx = null; G.newRelicName = null;
+  G.player.x = 196; G.player.y = 524; G.player.flip = false; G.player.dash = null; G.player.inv = 0; G.player.hurtFlash = 0;
+  G.aim.active = false; G.aim.pts = []; G.aim.len = 0; G.aim.cum = [0]; G.aim.cancel = false; G.aim.start = null;
+  G.hitstop = 0; G.shake = 0; G.shakeT = 0; G.flash = 0; G.toastT = 0;
+  G.stage = s.stage; initAmbient();
+  lastHUD.score = -1; lastHUD.hearts = -1; lastHUD.maxHearts = -1; lastHUD.gauge = -1; lastHUD.combo = -1; lastHUD.wave = ''; lastHUD.boss = -1; lastHUD.segsOn = -1; lastHUD.maxReady = null;
+  D.title.classList.add('hidden'); D.select.classList.add('hidden'); D.overModal.classList.add('hidden'); D.upgradeModal.classList.add('hidden'); D.metaModal.classList.add('hidden'); D.helpModal.classList.add('hidden');
+  D.dexModal.classList.add('hidden'); D.relicModal.classList.add('hidden'); D.endingView.classList.add('hidden');
+  D.cutin.classList.remove('show'); G.cutinT = 0;
+  D.hud.classList.remove('hidden');
+  syncHUD();
+  startWave(s.wave);   // 진입 시 saveResume()로 이어하기 스냅샷 갱신(웨이브 진행 중 자동 저장 유지)
+  playVoice(G.char.id, 'start');
+  syncDemoBadge();
+  return true;
 }
 
 /* ── DOM 참조 & HUD 동기화 ─────────────────────────────────────── */
 const D = {};
-const lastHUD = { score: -1, hearts: -1, maxHearts: -1, gauge: -1, combo: -1, wave: '', boss: 0, feverOn: null, segsOn: -1 };
+const lastHUD = { score: -1, hearts: -1, maxHearts: -1, gauge: -1, combo: -1, wave: '', boss: 0, feverOn: null, segsOn: -1, maxReady: null };
 function cacheDom() {
   ['cv', 'screen', 'hud', 'title', 'titleBg', 'scoreVal', 'hearts', 'segs', 'gmax', 'waveChip', 'comboBox', 'comboNum', 'comboBar',
     'bossBar', 'bossName', 'bossHp', 'bossFill', 'chainPop', 'chainNum', 'chainTxt', 'chainSub', 'chainBolt', 'maxPop', 'maxPop1', 'maxPop2',
@@ -1870,7 +2047,7 @@ function cacheDom() {
     'iaBolt1', 'iaBolt2', 'iaSubChip', 'iaDia', 'iaUltTag', 'iaFlame', 'iaTimeChip', 'iaClock', 'iaTimeTxt', 'iaStartTag',
     'iaBurst', 'iaGhost1', 'iaGhost2', 'iaBoss2', 'iaHero2', 'iaFxSlash', 'iaSlashG', 'iaFxBlast', 'iaBlastG', 'iaEyeSlit', 'iaSlitEye', 'iaSlitGlint', 'iaSlitBolt', 'iaSlitName', 'iaSlitSub', 'iaPopB1', 'iaPopB2', 'iaPopNum', 'iaPopTag',
     'bmStage', 'bmBg', 'bmEmbers', 'bmDia1', 'bmDia2', 'bmKickTxt', 'bmHaveCnt', 'bmChips', 'bmTimerBar', 'bmTimerVal',
-    'tDex', 'tDexIcon', 'tDexCnt', 'v5row', 'diffChip', 'relicSlots',
+    'tDex', 'tDexIcon', 'tDexCnt', 'v5row', 'diffChip', 'relicSlots', 'demoBadge', 'fullModal', 'fullClose', 'diffLockBadge', 'resumeBtn', 'resumeTxt',
     'dexModal', 'dexTrophy', 'dexCount', 'dexTabE', 'dexTabR', 'dexEC', 'dexRC', 'dexBody', 'dexClose',
     'relicModal', 'relCount', 'relBody', 'relFoot', 'relicClose',
     'endingView', 'evBack', 'evClose', 'evTopIcon', 'evCount', 'evFrame', 'evImg', 'evNo', 'evNo2', 'evFace', 'evName', 'evTitleTxt', 'evEpi', 'evLine', 'evReward', 'evDexBtn', 'evTitleBtn'].forEach(id => { D[id] = $(id); });
@@ -1891,6 +2068,13 @@ function syncHUD() {
   if (segOn !== lastHUD.segsOn) {
     [...D.segs.children].forEach((el, i) => { el.classList.toggle('on', i < segOn); el.classList.toggle('cy', i < segOn && G.gauge < 5); });
     D.gmax.classList.toggle('on', G.gauge >= 5); lastHUD.segsOn = segOn;
+  }
+  // v6.6: 게이지 MAX + 발동 가능 상태(play·정지 아님·웨이브 종료 아님·발도 결투 아님)일 때 MAX 버튼에 황금 펄스 'ready'
+  const maxReady = G.gauge >= 5 && G.scene === 'play' && !G.paused && !G.waveEnding && !G.iaido;
+  if (maxReady !== lastHUD.maxReady) {
+    lastHUD.maxReady = maxReady;
+    D.gmax.classList.toggle('ready', maxReady);
+    D.gmax.setAttribute('aria-disabled', maxReady ? 'false' : 'true');
   }
   if (G.combo !== lastHUD.combo || (G.fever > 0) !== lastHUD.feverOn) {
     D.comboBox.classList.toggle('on', G.combo >= 2);
@@ -1995,8 +2179,11 @@ function buildTitle() {
   // 5인 사선 얼굴 바
   let fh = '';
   CHARS.forEach((c, i) => {
-    fh += '<button type="button" class="fwrap" data-idx="' + i + '" title="' + lf(c, 'name') + '" aria-label="' + lf(c, 'name') + '">' +
-      '<span class="fslot"><img class="px" src="' + ASSETS.img['face_' + c.id] + '" alt=""></span><span class="selptr"></span></button>';
+    const dl = demoCharLocked(i);   // itch 데모: 3~5번째 캐릭터는 얼굴만 보이고 🔒 FULL VERSION 배지
+    fh += '<button type="button" class="fwrap' + (dl ? ' locked' : '') + '" data-idx="' + i + '" title="' + lf(c, 'name') + (dl ? ' — FULL VERSION' : '') + '" aria-label="' + lf(c, 'name') + (dl ? ' (FULL VERSION)' : '') + '"' + (dl ? ' aria-disabled="true"' : '') + '>' +
+      '<span class="fslot"><img class="px" src="' + ASSETS.img['face_' + c.id] + '" alt=""></span>' +
+      (dl ? '<span class="flock"><span class="flce">' + lockIcon(14, 16, 'pxi') + '</span><b>FULL</b><b>VERSION</b></span>' : '') +
+      '<span class="selptr"></span></button>';
   });
   D.faces.innerHTML = fh;
   D.faces.querySelectorAll('.fwrap').forEach(b => b.addEventListener('click', ev => { ev.stopPropagation(); selectChar(parseInt(b.dataset.idx, 10)); }));
@@ -2030,6 +2217,64 @@ function dragArrowSvg() {
 }
 function syncTitle() {
   syncMuteUI();
+  syncDemoBadge();
+  syncResumeBtn();
+}
+/* ── itch.io 무료 데모 UI (DEMO_MODE 빌드에서만 표시·동작) ─────────── */
+function syncDemoBadge() {
+  if (!D.demoBadge) return;
+  const on = DEMO_MODE && (G.scene === 'title' || G.scene === 'select');
+  D.demoBadge.classList.toggle('hidden', !on);
+}
+let fullCtx = null;
+function fullWhyText() {
+  const en = G.lang === 'en'; const k = fullCtx ? fullCtx.kind : ''; const n = fullCtx ? fullCtx.n : 0;
+  if (k === 'char') { const c = CHARS[n] || CHARS[0]; return en ? ('"' + lf(c, 'name') + '" is locked in the demo.') : ('「' + lf(c, 'name') + '」은(는) 데모에서 잠겨 있습니다.'); }
+  if (k === 'stage') { const s = STAGES[n] || STAGES[0]; return en ? ('Stage ' + (n + 1) + ' · ' + lf(s, 'name') + ' is locked in the demo.') : ('스테이지 ' + (n + 1) + ' · ' + lf(s, 'name') + '은(는) 데모에서 잠겨 있습니다.'); }
+  if (k === 'diff') { const d = DIFFS[n] || DIFFS[1]; return en ? ('Difficulty "' + lf(d, 'name') + '" is locked in the demo.') : ('난이도 「' + lf(d, 'name') + '」은(는) 데모에서 잠겨 있습니다.'); }
+  if (k === 'clear') return en ? 'DEMO CLEAR! You beat Stages 1–2.' : '데모 클리어! 스테이지 1~2를 돌파했습니다.';
+  return en ? 'This item is locked in the demo.' : '이 항목은 데모에서 잠겨 있습니다.';
+}
+function syncFullTexts() {
+  if (!D.fullModal) return;
+  const en = G.lang === 'en';
+  const S = (id, txt) => { const e = document.getElementById(id); if (e) e.textContent = txt; };
+  const fli = document.getElementById('fullLockIcon'); if (fli) fli.innerHTML = lockIcon(15, 17, 'pxi');
+  S('fullTitle', 'FULL VERSION');
+  S('fullPrice', DEMO_PRICE);
+  S('fullWhy', fullWhyText());
+  S('fullLead', en ? 'Unlock the complete game:' : '정식판에서 모두 열립니다:');
+  const li = en ? [
+    '5 heroes — Lightning Samurai, Crimson Lotus, Shadow Ninja, Radiant Knight, Frost Mageblade',
+    '7 stages & 7 bosses — from Stone Coliseum to Twilight Sanctum',
+    '3 difficulties — Normal · Asura · Hell',
+    '6 blessings, 3 evolution synergies, 7 relics & 5 endings',
+  ] : [
+    '5 캐릭터 — 번개 무사 · 홍련 검희 · 암영 닌자 · 성광 기사 · 빙결 마검사',
+    '7 스테이지 & 7 보스 — 석조 투기장부터 황혼의 천상 결전장까지',
+    '3 난이도 — 일반 · 수라 · 지옥',
+    '축복 6종 · 진화 시너지 3종 · 유물 7종 · 5캐릭 엔딩',
+  ];
+  const ul = document.getElementById('fullList');
+  if (ul) ul.innerHTML = li.map(t => '<li>' + t + '</li>').join('');
+  S('fullDemoTxt', en ? 'Free demo — 2 heroes · 2 stages · Normal' : '무료 데모 — 2캐릭 · 2스테이지 · 일반');
+  S('fullClose', en ? (fullCtx && fullCtx.kind === 'clear' ? 'Back to select' : 'Continue demo') : (fullCtx && fullCtx.kind === 'clear' ? '선택 화면으로' : '계속하기'));
+}
+function openFull(kind, n) {
+  if (!DEMO_MODE) return;
+  fullCtx = { kind: kind || '', n: (n | 0) || 0 };
+  syncFullTexts();
+  if (D.fullModal) D.fullModal.classList.remove('hidden');
+  try { sfx('deny'); } catch (e) {}
+}
+function closeFull() {
+  if (D.fullModal) D.fullModal.classList.add('hidden');
+  const wasClear = !!(fullCtx && fullCtx.kind === 'clear');
+  fullCtx = null;
+  if (wasClear && G.demoEnding) {
+    G.demoEnding = false;
+    if (G.scene === 'play') showSelect(G.stage);
+  }
 }
 function openHelp() { sfx('ui'); D.helpModal.classList.remove('hidden'); }
 function closeHelp() { sfx('ui'); D.helpModal.classList.add('hidden'); }
@@ -2037,13 +2282,13 @@ function renderHelpRows() {
   const rows = G.lang === 'en' ? [
     ['DRAG', 'Hold and drag to <b>slow time to 0.25×</b> — release to <b>flash-slash</b> along your arc!'],
     ['CANCEL', 'Drawn the wrong arc? <b>Drag back to the start point and release</b> to cancel aim.'],
-    ['CHAIN', 'Slash <b>3 or more</b> foes to charge the gauge — at <b>MAX</b>, unleash your finisher!'],
-    ['BLAST', 'Powder kegs and thunder stones trigger a <b>chain blast</b> · <b>curve around</b> to hit shields from behind!'],
+    ['CHAIN', 'Slash <b>3 or more</b> foes to charge the gauge — at <b>MAX</b>, tap the <b>MAX</b> button to unleash your finisher!'],
+    ['BLAST', 'Powder kegs and thunder stones <b>blast only the one you slash</b> · <b>curve around</b> to hit shields from behind!'],
   ] : [
     ['조작', '누르고 끌면 <b>0.25× 슬로우</b> — 떼는 순간 궤적 따라 <b>일섬!</b>'],
     ['취소', '잘못 그렸으면 <b>시작점으로 되돌려 떼기</b> — 조준 취소'],
-    ['연쇄', '<b>3마리 이상</b> 베면 게이지 충전 · <b>MAX</b>로 전용 필살기!'],
-    ['기폭', '화약통·번개석은 <b>연쇄 대폭발</b> · 방패는 <b>휘어서</b> 뒤를!'],
+    ['연쇄', '<b>3마리 이상</b> 베면 게이지 충전 · <b>MAX</b>가 차면 <b>MAX 버튼</b>으로 필살기!'],
+    ['기폭', '화약통·번개석은 <b>벤 것 하나만 대폭발</b> · 방패는 <b>휘어서</b> 뒤를!'],
   ];
   const el = document.getElementById('helpRows'); if (el) el.innerHTML = rows.map(r => '<div class="hr"><span class="k">' + r[0] + '</span>' + r[1] + '</div>').join('');
 }
@@ -2072,7 +2317,8 @@ function applyLang() {
   S('diffLb', en ? 'DIFFICULTY' : '난이도');
   S('relicLb', en ? 'RELICS' : '유물');
   const dnames = en ? ['NORMAL', 'ASURA', 'HELL'] : ['일반', '수라', '지옥'];
-  if (D.diffChip) D.diffChip.querySelectorAll('.dopt').forEach((b, i) => { b.textContent = dnames[i]; });
+  if (D.diffChip) D.diffChip.querySelectorAll('.dopt').forEach((b, i) => { b.innerHTML = (demoDiffLocked(i) ? '<span class="dlk">' + lockIcon(7, 8, 'pxi ic') + '</span>' : '') + dnames[i]; });
+  if (DEMO_MODE) syncFullTexts();
   if (D.tDex) D.tDex.setAttribute('aria-label', en ? 'Codex' : '도감');
   if (D.relicSlots) D.relicSlots.setAttribute('aria-label', en ? 'Equip relics' : '유물 장착');
   if (D.stPrev) D.stPrev.setAttribute('aria-label', en ? 'Previous stage' : '이전 스테이지');
@@ -2142,7 +2388,7 @@ function applyLang() {
   // 언어 토글 표시
   document.querySelectorAll('.langbtn').forEach(b => b.querySelectorAll('.lko, .len').forEach(sp => sp.classList.toggle('on', sp.classList.contains('lko') === !en)));
   // 동적 UI 갱신
-  lastHUD.score = -1; lastHUD.hearts = -1; lastHUD.maxHearts = -1; lastHUD.wave = ''; lastHUD.boss = -1; lastHUD.combo = -1; lastHUD.feverOn = null; lastHUD.segsOn = -1;
+  lastHUD.score = -1; lastHUD.hearts = -1; lastHUD.maxHearts = -1; lastHUD.wave = ''; lastHUD.boss = -1; lastHUD.combo = -1; lastHUD.feverOn = null; lastHUD.segsOn = -1; lastHUD.maxReady = null;
   if (G.scene === 'title' || G.scene === 'select') { syncTitle(); syncSelect(); }
   if (G.scene === 'play') syncHUD();
   if (D.metaModal && !D.metaModal.classList.contains('hidden')) renderMeta();
@@ -2163,7 +2409,7 @@ function setSelectFrame(f) {
 }
 function syncSelect() {
   const c = G.char, cf = SELCFG[c.id] || SELCFG.bushi;
-  const st = G.selStage, S = STAGES[st], locked = st > G.unlock;
+  const st = G.selStage, S = STAGES[st], dlock = demoStageLocked(st), locked = st > G.unlock || dlock;
   D.select.style.setProperty('--acc', cf.acc);
   D.select.style.setProperty('--acc2', cf.acc2);
   D.select.style.setProperty('--glow', cf.glow);
@@ -2207,24 +2453,27 @@ function syncSelect() {
   // 7스테이지 셀렉터 (해금/잠금)
   D.stagebar.classList.remove('shake');
   D.stagebar.classList.toggle('lock', locked);
+  D.stagebar.classList.toggle('demolock', dlock);
   const stn = lf(S, 'name');
   D.stagebar.classList.toggle('long', stn.length >= (G.lang === 'en' ? 19 : 9));
   D.stNum.innerHTML = locked ? '<span class="lk">' + lockIcon(11, 13) + '</span>' : '<span>' + (st + 1) + '</span>';
   D.stName.textContent = stn;
-  D.stWave.textContent = '· W' + (st * 4 + 1) + '~' + (st * 4 + 4);
+  if (dlock) D.stWave.innerHTML = '<span class="stlockv">' + lockIcon(10, 12, 'pxi ic') + '<span>FULL VERSION</span></span>';
+  else D.stWave.textContent = '· W' + (st * 4 + 1) + '~' + (st * 4 + 4);
   D.selDots.querySelectorAll('.ddot').forEach((d, i) => d.classList.toggle('on', i === st));
   // 출격 버튼: 해금 스테이지 = 출격하기! / 미해금 = 잠금 표시 + 비활성 + 안내
   D.bGo.classList.toggle('disabled', locked);
   D.bGo.classList.toggle('lockgo', locked);
   D.bGo.setAttribute('aria-disabled', locked ? 'true' : 'false');
-  if (locked) { D.goIcon.innerHTML = lockIcon(22, 24, 'pxi ic'); D.goTxt.textContent = LT('스테이지 ' + st + ' 돌파 시 해금', 'Clear Stage ' + st + ' to unlock'); }
+  if (locked) { D.goIcon.innerHTML = lockIcon(22, 24, 'pxi ic'); D.goTxt.textContent = dlock ? 'FULL VERSION' : LT('스테이지 ' + st + ' 돌파 시 해금', 'Clear Stage ' + st + ' to unlock'); }
   else { D.goIcon.innerHTML = crossedSwords(27, 27, 'pxi ic'); D.goTxt.textContent = LT('출격하기!', 'SORTIE!'); }
   // v5: 도감 카운트 · 난이도 칩 · 유물 2칸 미니 슬롯
   D.tDexCnt.textContent = G.endings.length + '/5';
   D.diffChip.querySelectorAll('.dopt').forEach((b, i) => {
+    const dl = demoDiffLocked(i);
     b.classList.toggle('on', i === G.diff);
-    b.classList.remove('lock');
-    b.setAttribute('aria-disabled', 'false');
+    b.classList.toggle('lock', dl);
+    b.setAttribute('aria-disabled', dl ? 'true' : 'false');
   });
   D.relicSlots.querySelectorAll('.rslot').forEach((s, i) => {
     const id = G.equipped[i]; const im = s.querySelector('img');
@@ -2234,6 +2483,7 @@ function syncSelect() {
   fitTopbar();
   preloadStage(G.selStage);
   syncMuteUI();
+  syncDemoBadge();
 }
 /* ── 선택 화면 스테이지 프리로드 (출격하기! 즉시 전환) ─────────── */
 const PRELOAD = { stage: -1, lang: '', char: -1, audio: {}, decoded: {} };
@@ -2278,6 +2528,7 @@ function fitTopbar() {
 }
 function selectChar(i) {
   i = clamp(i | 0, 0, CHARS.length - 1);
+  if (demoCharLocked(i)) { ensureAudio(); openFull('char', i); return; }   // itch 데모: 3~5번째 캐릭터 잠금
   G.charIdx = i; G.char = CHARS[i]; save('issum.char', i);
   preloadChar(i);
   ensureAudio(); sfx('ui'); syncSelect();
@@ -2303,8 +2554,14 @@ function showSelect(stageIdx) {
   selFrameT = 0; syncSelect();
   // 타이틀·선택 화면에서는 전용 BGM(bgm_title)을 끊김 없이 유지한다 (이미 재생 중이면 playBgm이 그대로 유지)
   ensureAudio(); playBgm('bgm_title');
+  syncDemoBadge();
 }
 function tryStart(idx, stageIdx) {
+  if (DEMO_MODE) {
+    if (demoCharLocked(idx)) { openFull('char', idx); return; }
+    const si = (stageIdx == null ? G.selStage : stageIdx);
+    if (demoStageLocked(si)) { openFull('stage', si); return; }
+  }
   if (!G.ready) { G.pendingStart = idx; return; }
   startRun(idx, stageIdx);
 }
@@ -2347,6 +2604,12 @@ function clearRun() {
   hideIaido();
 }
 function startRun(idx, stageIdx) {
+  if (DEMO_MODE) {
+    if (idx == null) idx = G.charIdx; if (stageIdx == null) stageIdx = G.selStage;
+    if (demoCharLocked(idx | 0)) { openFull('char', idx | 0); return; }
+    if (demoStageLocked(stageIdx | 0)) { openFull('stage', stageIdx | 0); return; }
+    if (demoDiffLocked(G.diff | 0)) G.diff = 0;
+  }
   ensureAudio();
   if (stageIdx == null) stageIdx = G.selStage; stageIdx = clamp(stageIdx | 0, 0, 6);
   G.charIdx = idx; G.char = CHARS[idx]; save('issum.char', idx);
@@ -2371,6 +2634,7 @@ function startRun(idx, stageIdx) {
   syncHUD();
   startWave(stageIdx * 4 + 1);
   playVoice(G.char.id, 'start');
+  syncDemoBadge();
 }
 
 function initAmbient() {
@@ -2432,12 +2696,15 @@ function buildWaveQueue(n) {
 }
 
 function startWave(n) {
+  if (DEMO_MODE && stageOf(n) >= DEMO_STAGES) return;   // itch 데모: 스테이지 3 이후 진입 차단
   G.wave = n; G.waveEnding = false;
   const st = stageOf(n);
-  if (st > G.unlock) { G.unlock = st; save('issum.unlock', G.unlock); }
+  if (st > G.unlock) { G.unlock = DEMO_MODE ? Math.min(DEMO_STAGES - 1, st) : st; save('issum.unlock', G.unlock); }
   setStage(st);
   G.enemies = []; G.props = []; G.boss = null;
-  G.spawnQueue = buildWaveQueue(n); G.spawnT = 0.06; G.spawnInt = Math.max(0.24, 0.62 - n * 0.02); lastHUD.boss = -1;
+  G.spawnQueue = buildWaveQueue(n); G.spawnT = 0.06;
+  // v6.6: 일반(G.diff===0) 난이도의 초반 웨이브(1~8)는 스폰 간격을 +0.14s 여유 있게(최소 0.28s) — 첫 30초 진입 장벽 완화
+  G.spawnInt = (G.diff === 0 && n <= 8) ? Math.max(0.28, 0.76 - n * 0.02) : Math.max(0.24, 0.62 - n * 0.02); lastHUD.boss = -1;
   const pn = isBossWave(n) ? 1 : Math.min(3, 1 + (n >= 3 ? 1 : 0) + (Math.random() < 0.5 ? 1 : 0));
   for (let i = 0; i < pn; i++) spawnProp();
   lastHUD.wave = '';
@@ -2447,8 +2714,9 @@ function startWave(n) {
   else if (n % 4 === 1) { toast(LT('제' + (st + 1) + ' 무대 · ' + lf(STAGES[st], 'name') + '!', 'Stage ' + (st + 1) + ' · ' + lf(STAGES[st], 'name') + '!'), 2.6); sfx('wave'); }
   else if (isBossWave(n)) { toast(LT('BOSS 출현! ' + lf(STAGES[st], 'boss') + ' · 약점 ' + (n >= 12 ? 4 : 3) + '개를 한 번에 꿰어라!', 'BOSS! ' + lf(STAGES[st], 'boss') + ' · Pierce all ' + (n >= 12 ? 4 : 3) + ' weak points at once!'), 3.0); sfx('wave'); sfx('bossWarn'); }
   else { sfx('wave'); }
-  if (!G.hintProp && n === 2) { G.hintProp = true; toast(LT('화약통·번개석을 베면 연쇄 대폭발!', 'Slash powder kegs or thunder stones for a chain blast!'), 2.4); }
+  if (!G.hintProp && n === 2) { G.hintProp = true; toast(LT('화약통·번개석은 벤 것 하나만 대폭발! 아껴 쓰세요!', 'Slash a powder keg or thunder stone for a big blast — one keg at a time!'), 2.4); }
   syncHUD();
+  if (G.scene === 'play') saveResume();   // v6.6: 웨이브 진입 시 중단 저장(이어하기)
 }
 
 function spawnProp() {
@@ -2556,20 +2824,18 @@ function aimUp(ev) {
 function startSlash(rawPts) {
   const c = G.char;
   const pts = resample(rawPts, 10); const cum = pathCum(pts); const len = cum[cum.length - 1];
-  const isMax = G.gauge >= 5; if (isMax) G.gauge = 0;
+  // v6.6: 게이지가 MAX여도 일반 궤적 베기는 그대로 일반 일섬(게이지 5/5 유지) — 필살기는 HUD의 MAX 버튼을 탭해 발동한다
   const sl = {
     id: ++slashSeq, pts, cum, len, dur: Math.max(0.16, len / (1040 * G.dashMul() * (1 + G.upg.speed * 0.2))), t: 0, prevD: 0,
-    isMax, hit: new Set(), kills: 0, score: 0, orbs: 0, orbTotal: 0, blocked: 0, pierce: (c.id === 'ninja') || isMax, clone: false, done: false,
+    isMax: false, hit: new Set(), kills: 0, score: 0, orbs: 0, orbTotal: 0, blocked: 0, pierce: (c.id === 'ninja'), clone: false, done: false,
   };
   if (G.boss && G.boss.orbs && !G.boss.dead) sl.orbTotal = G.boss.orbs.filter(o => !o.broken).length;
   const p0 = pathPointAt(pts, cum, Math.min(16, len));
   G.player.flip = p0[0] < G.player.x - 2 ? true : (p0[0] > G.player.x + 2 ? false : G.player.flip);
   G.player.dash = sl; G.slashes.push(sl);
-  addShake(isMax ? 6 : 2.4, 0.13);
-  sfx(isMax ? 'max' : 'slash');
-  if (!isMax) sfx('shing');
-  playVoice(c.id, isMax ? 'max' : 'slash');
-  if (isMax) triggerMax(sl);
+  addShake(2.4, 0.13);
+  sfx('slash'); sfx('shing');
+  playVoice(c.id, 'slash');
   lastHUD.gauge = -1; lastHUD.segsOn = -1;
 }
 
@@ -2733,7 +2999,7 @@ function triggerFever() {
   }
 }
 
-/* ── 화약통/번개석 연쇄 대폭발 ────────────────────────────────── */
+/* ── 화약통/번개석 대폭발 (v6.6: 내가 벤 통 딱 1개만 — 다른 통으로 연쇄 전파 없음) ── */
 function triggerProp(pr) {
   if (pr.dead) return;
   pr.dead = true;
@@ -2742,7 +3008,7 @@ function triggerProp(pr) {
   burst(x, y, 46, ['#ffd24a', '#ff8a1f', '#fff3c0', '#ff5a2e']);
   flashScreen('#ffe9a8', 0.24); addShake(8.5, 0.36); G.hitstop = Math.max(G.hitstop, 0.04); sfx('boom');
   haptic([25, 18, 45]); hitFlash(x, y, '#ffe14a', 0.06); addRing(x, y, 8, 78, 0.24, 'slash', '#fff6c0');
-  addPopup(x, y - 24, LT('연쇄 대폭발!', 'CHAIN BLAST!'), '#ffe14a', 11);
+  addPopup(x, y - 24, LT('대폭발!', 'BLAST!'), '#ffe14a', 11);
   for (const e of [...G.enemies]) {
     if (e.dead) continue;
     const d = dist(e.x, e.y - e.h * 0.42, x, y);
@@ -2753,9 +3019,7 @@ function triggerProp(pr) {
     const tt = 0.05 + i * 0.04;
     G.timers.push({ t: tt, fn: () => { if (e.dead) return; const cx = e.x, cy = e.y - e.h * 0.42; G.bolts.push({ x0: x, y0: y, x1: cx, y1: cy, t: 0, dur: 0.24, col: '#ffe14a', w: 3 }); damageEnemy(e, 1, { src: 'boom', ang: rand(0, TAU) }); sfx('thunder'); } });
   });
-  G.props.filter(p => !p.dead).slice(0, 3).forEach((p2, i) => {
-    G.timers.push({ t: 0.1 + i * 0.08, fn: () => { if (!p2.dead) { G.bolts.push({ x0: x, y0: y, x1: p2.x, y1: p2.y - p2.h * 0.45, t: 0, dur: 0.2, col: '#ffb04a', w: 2.8 }); triggerProp(p2); } } });
-  });
+  // v6.6: 연쇄 전파 없음 — 오직 이 통 하나만 폭발하고 나머지 화약통·번개석은 그대로 남아 다음 기회에 아낀다
 }
 
 /* ── 보스 약점 & 파쇄 일섬 ───────────────────────────────────── */
@@ -2780,6 +3044,25 @@ function bossShatter() {
 
 /* ── 5캐릭 전용 MAX 필살기 + 16비트 필살 컷인 ─────────────────── */
 function after(sec, fn) { G.timers.push({ t: sec, fn }); }
+/* v6.6: MAX 필살기 버튼 발동 — 게이지 5/5에서 HUD MAX 버튼(#gmax)을 탭하면 즉시 게이지 0 + triggerMax() */
+function maxAutoSl() {
+  // 버튼 발동용 가상 궤적(검희 불사조 궤적 연출에만 사용 · 실제 베기 판정 없음)
+  const px = clamp(G.player.x, 96, 297);
+  const py = clamp(G.player.y - 48, FIELD.y0 + 120, FIELD.y1 - 40);
+  const raw = [[px, Math.min(FIELD.y1 - 8, py + 70)], [px - 34, py - 40], [clamp(px + 18, 70, 323), FIELD.y0 + 34]];
+  const pts = resample(raw, 10); const cum = pathCum(pts);
+  return { id: ++slashSeq, pts, cum, len: cum[cum.length - 1], isMax: true, hit: new Set(), kills: 0, score: 0, orbs: 0, orbTotal: 0, blocked: 0, pierce: true, clone: false, done: true };
+}
+function canFireMax() { return G.scene === 'play' && !G.paused && !G.waveEnding && !G.iaido && G.gauge >= 5; }
+function fireMax() {
+  if (!canFireMax()) { if (G.scene === 'play' && !G.paused && !G.iaido && G.gauge < 5) sfx('deny'); return false; }
+  G.gauge = 0; lastHUD.gauge = -1; lastHUD.segsOn = -1; lastHUD.maxReady = null;
+  const sl = maxAutoSl();
+  sfx('max'); addShake(7, 0.3); playVoice(G.char.id, 'max');
+  triggerMax(sl);
+  syncHUD();
+  return true;
+}
 function triggerMax(sl) {
   const c = G.char;
   flashScreen(c.c3, 0.24); addShake(7, 0.32); G.hitstop = Math.max(G.hitstop, 0.06);
@@ -2882,7 +3165,7 @@ function onSlashEnd(sl) {
   }
   if (sl.kills >= 3) {
     let gain = (1 + 0.2 * (sl.kills - 3)) * c.gaugeMul * (1 + blessLv('focus') * 0.2) * (1 + G.upg.gain * 0.25) * (1 + G.meta.gauge * 0.08) * (hasRelic('charm') ? 1.35 : 1) * (hasSyn('heavenEye') ? 1.4 : 1) * (G.fever > 0 ? 2 : 1);
-    if (!sl.isMax) { G.gauge = Math.min(5, G.gauge + gain); if (G.gauge >= 5) { sfx('gauge'); toast(LT('일섬 게이지 MAX! 다음 일섬은 「' + lf(c, 'maxName') + '」!', 'Flash Gauge MAX! Next flash: ' + lf(c, 'maxName') + '!'), 2.4); } }
+    if (!sl.isMax) { G.gauge = Math.min(5, G.gauge + gain); if (G.gauge >= 5) { sfx('gauge'); toast(LT('일섬 게이지 MAX! MAX 버튼을 눌러 「' + lf(c, 'maxName') + '」 발동!', 'Flash Gauge MAX! Tap the MAX button to unleash ' + lf(c, 'maxName') + '!'), 2.4); } }
     if (c.id === 'ninja') { const bonus = Math.round(sl.score * 0.3); G.score += bonus; addPopup(G.player.x, G.player.y - 92, LT('암영 보너스 +' + bonus, 'Shadow Bonus +' + bonus), '#d9b8ff', 9); }
     showChain(sl.kills, sl.isMax ? 'max' : (c.id === 'kensei' ? 'fire' : c.id === 'mage' ? 'ice' : ''));
     G.hitstop = Math.max(G.hitstop, 0.05 + 0.012 * Math.min(4, sl.kills - 3)); addShake(4, 0.16);
@@ -3369,6 +3652,7 @@ function hurtPlayer(src) {
 
 function gameOver() {
   if (G.scene !== 'play') return;
+  clearResume();   // v6.6: 게임오버 — 이어하기 삭제(죽은 뒤 부활 이어하기 방지)
   G.scene = 'over'; G.paused = true; G.player.dash = null; G.aim.active = false;
   D.cutin.classList.remove('show');
   G.iaido = null; hideIaido(); clearInterval(G.blessTimer); G.blessTimer = null;
@@ -3504,6 +3788,7 @@ function chooseBless(i) {
   D.upgradeModal.classList.add('hidden');
   G.blessCards = null; G.paused = false;
   startWave(G.wave + 1);
+  saveResume();   // v6.6: 축복 선택 완료 시점의 런 상태도 저장(웨이브 시작 저장과 함께 이중화)
 }
 function applyUpgrade(u) {
   if (!u || !u.key) return;
@@ -3515,6 +3800,10 @@ function applyUpgrade(u) {
 /* ── v5 난이도 · 유물 장착 · 도감 · 엔딩 ───────────────────────── */
 function setDiff(i) {
   i = clamp(i | 0, 0, 2);
+  if (demoDiffLocked(i)) {   // itch 데모: 수라·지옥 잠금 → 정식판 안내 모달
+    ensureAudio(); D.diffChip.classList.remove('shake'); void D.diffChip.offsetWidth; D.diffChip.classList.add('shake');
+    openFull('diff', i); return false;
+  }
   G.diff = i; save('issum.diff', DIFFS[i].id); sfx('ui'); syncSelect(); return true;
 }
 function relicCardHtml(r, readonly) {
@@ -3584,6 +3873,7 @@ function openEnding(charId, from) {
   from = from || 'dex';
   G.endingCtx = { charId: charId, from: from };
   if (from === 'clear') {
+    clearResume();   // v6.6: 엔딩 클리어 — 이어하기 삭제
     G.scene = 'ending'; G.paused = true; G.player.dash = null; G.aim.active = false;
     D.hud.classList.add('hidden'); D.title.classList.add('hidden'); D.select.classList.add('hidden');
     D.upgradeModal.classList.add('hidden'); D.dexModal.classList.add('hidden'); D.relicModal.classList.add('hidden'); D.metaModal.classList.add('hidden'); D.helpModal.classList.add('hidden'); D.overModal.classList.add('hidden');
@@ -3976,6 +4266,7 @@ function checkWaveClear() {
   const st = stageOf(G.wave);
   // 최종 결전(7스테이지 최종 보스) 승리 → 엔딩 해금 (난이도 3단계는 처음부터 전부 개방이므로 해금 문구 없음)
   if (bossWave && G.wave === FINAL_WAVE) {
+    clearResume();   // v6.6: 최종 결전 승리 — 이어하기 삭제(엔딩으로)
     const cid = G.char.id;
     if (G.endings.indexOf(cid) < 0) { G.endings.push(cid); save('issum.endings', JSON.stringify(G.endings)); }
     if (G.newRelicName) { G.newRelicName = null; }
@@ -3983,9 +4274,21 @@ function checkWaveClear() {
     G.timers.push({ t: 1.05, fn: () => { if (G.scene === 'play') openEnding(cid, 'clear'); } });
     return;
   }
+  // itch 데모: 스테이지 2 보스(웨이브 8) 격파 = 데모 클리어 — 정식판 안내 모달 후 선택 화면으로
+  if (DEMO_MODE && bossWave && st === DEMO_STAGES - 1) {
+    toast(LT('데모 클리어! 정식판에서 스테이지 3~7에 도전하세요!', 'DEMO CLEAR! Continue with Stages 3–7 in the Full Version!'), 2.8);
+    sfx('upgrade');
+    G.timers.push({ t: 1.15, fn: () => { if (G.scene === 'play') { G.paused = true; G.demoEnding = true; openFull('clear', 0); } } });
+    return;
+  }
   let msg = bossWave ? LT('BOSS 격파! 영혼석 +' + soulG, 'BOSS DOWN! Soul +' + soulG) : LT('웨이브 클리어! 영혼석 +' + soulG, 'Wave clear! Soul +' + soulG);
   let stageUp = false;
-  if (bossWave && st < 6) { if (G.unlock < st + 1) { G.unlock = st + 1; save('issum.unlock', G.unlock); } stageUp = true; }
+  if (bossWave && st < 6) {
+    const cap = DEMO_MODE ? DEMO_STAGES - 1 : 6; const nu = Math.min(cap, st + 1);
+    const had = G.unlock;
+    if (G.unlock < nu) { G.unlock = nu; save('issum.unlock', G.unlock); }
+    stageUp = nu > had;   // 데모는 1~2스테이지가 이미 열려 있으므로 1보스 격파에 해금 문구 없음
+  }
   if (G.newRelicName) { msg = LT('유물 「' + G.newRelicName + '」 해금!' + (stageUp ? ' · 스테이지 ' + (st + 2) + ' 해금!' : ' · 영혼석 +' + soulG), 'Relic "' + G.newRelicName + '" unlocked!' + (stageUp ? ' · Stage ' + (st + 2) + ' unlocked!' : ' · Soul +' + soulG)); G.newRelicName = null; }
   else if (stageUp) msg = LT('BOSS 격파! 스테이지 ' + (st + 2) + ' 해금! 영혼석 +' + soulG, 'BOSS DOWN! Stage ' + (st + 2) + ' unlocked! Soul +' + soulG);
   toast(msg, 2.4);
@@ -4589,6 +4892,7 @@ function bindEvents() {
   window.addEventListener('resize', fitScreen);
   // 타이틀 v4
   D.bStart.addEventListener('click', ev => { ev.stopPropagation(); ensureAudio(); sfx('ui'); showSelect(); });
+  if (D.resumeBtn) D.resumeBtn.addEventListener('click', ev => { ev.stopPropagation(); ensureAudio(); sfx('ui'); resumeRun(); });   // v6.6: 중단 저장 이어하기
   D.bSnd.addEventListener('click', ev => { ev.stopPropagation(); ensureAudio(); setMute(!AU.muted); });
   D.bHelp.addEventListener('click', ev => { ev.stopPropagation(); ensureAudio(); openHelp(); });
   D.metaBtn.addEventListener('click', ev => { ev.stopPropagation(); ensureAudio(); sfx('ui'); renderMeta(); D.metaModal.classList.remove('hidden'); });
@@ -4600,6 +4904,7 @@ function bindEvents() {
   D.stNext.addEventListener('click', ev => { ev.stopPropagation(); setSelStage(G.selStage + 1); });
   D.bGo.addEventListener('click', ev => {
     ev.stopPropagation(); ensureAudio();
+    if (demoStageLocked(G.selStage)) { openFull('stage', G.selStage); return; }   // itch 데모 잠금 스테이지 → 정식판 안내
     if (G.selStage > G.unlock) { sfx('deny'); shakeStage(); return; }
     sfx('ui'); tryStart(G.charIdx, G.selStage);
   });
@@ -4611,6 +4916,8 @@ function bindEvents() {
   D.helpModal.addEventListener('click', ev => { if (ev.target === D.helpModal) closeHelp(); });
   // HUD·게임오버
   $('muteBtn2').addEventListener('click', ev => { ev.stopPropagation(); ensureAudio(); setMute(!AU.muted); });
+  // v6.6: HUD MAX 버튼 — 게이지 5/5일 때 탭하면 즉시 게이지 0 + 필살기(컷인) 발동
+  if (D.gmax) D.gmax.addEventListener('click', ev => { ev.stopPropagation(); ensureAudio(); fireMax(); });
   $('retryBtn').addEventListener('click', ev => { ev.stopPropagation(); ensureAudio(); sfx('ui'); tryStart(G.charIdx, G.startStage); });
   $('changeBtn').addEventListener('click', ev => { ev.stopPropagation(); sfx('ui'); showSelect(G.startStage); });
   // v5 선택 화면: 난이도 칩 · 유물 슬롯 · 도감
@@ -4627,6 +4934,9 @@ function bindEvents() {
   D.evBack.addEventListener('click', ev => { ev.stopPropagation(); endingToDex(); });
   D.evDexBtn.addEventListener('click', ev => { ev.stopPropagation(); endingToDex(); });
   D.evTitleBtn.addEventListener('click', ev => { ev.stopPropagation(); D.endingView.classList.add('hidden'); G.endingCtx = null; showTitle(); });
+  // itch.io 무료 데모: 정식판 안내 모달 닫기
+  if (D.fullClose) D.fullClose.addEventListener('click', ev => { ev.stopPropagation(); sfx('ui'); closeFull(); });
+  if (D.fullModal) D.fullModal.addEventListener('click', ev => { if (ev.target === D.fullModal) closeFull(); });
   // 모바일 자동재생 제한 대비: 타이틀·선택 화면 어디든 첫 터치(pointerdown/touchstart) 순간
   //   ensureAudio() + playBgm('bgm_title') 즉시 재개 (음소거 상태면 무음 유지)
   const toggleLang = ev => { ev.stopPropagation(); setLang(G.lang === 'en' ? 'ko' : 'en'); };
@@ -4642,6 +4952,10 @@ function bindEvents() {
 }
 function boot() {
   cacheDom(); loadSave();
+  if (DEMO_MODE) {   // itch 데모 UI 스코프
+    D.screen.classList.add('demo'); if (D.select) D.select.classList.add('demo');
+    if (D.diffLockBadge) D.diffLockBadge.innerHTML = lockIcon(8, 9, 'pxi ic') + '<span>FULL VERSION</span>';
+  }
   if (typeof ASSETS.anc === 'object') Object.keys(ASSETS.anc).forEach(k => { ANC[k] = ASSETS.anc[k]; });
   buildFrameIndex();               // ASSETS.img 키 기준으로 4프레임 인덱스 선구축(로드 순서 무관)
   buildTitle(); bindEvents(); fitScreen(); syncMuteUI();
@@ -4651,7 +4965,9 @@ function boot() {
   playBgm('bgm_title');
   requestAnimationFrame(frame);
   window.__ISSUM = { G, AU, CHARS, STAGES, SELCFG, ETYPES, FR, IMG, ANC, FAILED, stageOf, buildWaveQueue, startRun, startWave, spawnEnemy, spawnProp, triggerFever, triggerProp, triggerMax, startSlash, bossShatter, damageEnemy, killEnemy, addRing, burst, flashScreen, toast, showChain, showMax, showCutin, openUpgrade, applyUpgrade, gameOver, syncHUD, showTitle, syncTitle, showSelect, syncSelect, selectChar, setSelStage, openHelp, closeHelp, playVoice, voiceKey, haptic, hitFlash,
-    RELICS, DIFFS, BLESSINGS, SYNERGIES, ENDINGS, ENDING_ORDER, diffDef, blessLv, hasSyn, hasRelic, chooseBless, makeBlessCards, blessCardHtml, relicCardHtml, renderBlessChips, renderHelpRows, setLang, applyLang, nfmt, lf, setNoShake, syncShakeUI, iceShatter, shieldShatter, drawIcePrism, drawGuardShield, drawStar16, preloadStage, preloadChar, PRELOAD, LOADING, essentialKeys, stageKeys, charKeys, setDiff, openDex, renderDex, openRelicModal, renderRelicModal, toggleEquip, openEnding, closeEnding, endingToDex, startIaido, iaidoSuccess, iaidoFail, iaidoEnd, iaidoDown, iaidoMove, iaidoUp, updateIaidoRing, updateIaido, hurtPlayer, checkWaveClear, save };
+    RELICS, DIFFS, BLESSINGS, SYNERGIES, ENDINGS, ENDING_ORDER, diffDef, blessLv, hasSyn, hasRelic, chooseBless, makeBlessCards, blessCardHtml, relicCardHtml, renderBlessChips, renderHelpRows, setLang, applyLang, nfmt, lf, setNoShake, syncShakeUI, iceShatter, shieldShatter, drawIcePrism, drawGuardShield, drawStar16, preloadStage, preloadChar, PRELOAD, LOADING, essentialKeys, stageKeys, charKeys, setDiff, openDex, renderDex, openRelicModal, renderRelicModal, toggleEquip, openEnding, closeEnding, endingToDex, startIaido, iaidoSuccess, iaidoFail, iaidoEnd, iaidoDown, iaidoMove, iaidoUp, updateIaidoRing, updateIaido, hurtPlayer, checkWaveClear, save,
+    DEMO_MODE, DEMO_CHARS, DEMO_STAGES, DEMO_DIFFS, DEMO_LOCK, DEMO_PRICE, demoCharLocked, demoStageLocked, demoDiffLocked, openFull, closeFull, syncDemoBadge, tryStart, fireMax, canFireMax, maxAutoSl,
+    RESUME_KEY, saveResume, clearResume, readResume, syncResumeBtn, resumeRun };
   // 1) 1차 필수 에셋(타이틀 배경·5얼굴·선택 캐릭터 4프레임·현재 스테이지 배경/몬스터/보스/프롭)만 기다려 즉시 G.ready
   const ess = essentialKeys();
   const rest = Object.keys(ASSETS.img).filter(k => ess.indexOf(k) < 0);
