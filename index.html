@@ -68,11 +68,67 @@ body{font-family:'Galmuri11',monospace;-webkit-font-smoothing:none}
 .gmax{font-family:'Galmuri11B';font-size:11px;line-height:13px;color:#ffd24a;text-shadow:2px 0 #06070f,-2px 0 #06070f,0 2px #06070f,0 -2px #06070f;opacity:.35;border:0;background:none;padding:2px 6px 1px;margin-left:2px;pointer-events:auto;cursor:pointer;-webkit-appearance:none;appearance:none}
 .gmax.on{opacity:1;animation:maxPulse .5s steps(2) infinite}
 @keyframes maxPulse{50%{color:#fff6c0;transform:scale(1.15)}}
-/* v6.6: 게이지 MAX + 발동 가능 상태 — MAX 버튼이 황금빛으로 펄스하며 눌러서 필살기 발동 */
-.gmax.ready{opacity:1;color:#2a0806;background:linear-gradient(180deg,#fff8bc 0%,#ffe467 15%,#ffc02c 46%,#f08410 78%,#ffcb44 100%);text-shadow:0 1px 0 rgba(255,255,255,.55);
-  box-shadow:0 0 0 2px #1a0408,0 2px 0 #7a2c08,0 0 14px rgba(255,190,60,.95),0 0 26px rgba(255,150,30,.55);animation:maxReadyPulse .46s steps(2) infinite}
-.gmax.ready:active{transform:translateY(2px)}
-@keyframes maxReadyPulse{50%{transform:scale(1.16);filter:brightness(1.22)}}
+
+/* ── v6.7: 상단 MAX 키 확대 + TAP! 펄스 (시안 2안 1:1 이식) ─────────────────
+   #gmax.ready(게이지 5/5 + 발동 가능 상태)일 때만 입체 황금 키 106×46 + TAP! 버스트로 확대.
+   레이아웃 보조(빈 자리표·음소거 ♪ 이동·WAVE 칩 비켜 세우기)는 #screen.maxready 일 때만. */
+#screen .mxc-layer{position:absolute;inset:0;z-index:6;pointer-events:none;font-family:'Galmuri11';color:#fff3cf}
+#screen .mxc-layer *{box-sizing:border-box}
+#screen .mxc-px{display:block;image-rendering:pixelated}
+/* 빠진 #gmax 자리는 같은 폭·높이(38×16 + margin 2)의 빈 자리표로 유지 → 라벨·5칸 세그는 원래 자리 그대로 */
+#screen.c2.maxready .gauge::after{content:'';display:block;flex:0 0 38px;height:16px;margin-left:2px}
+/* 확장된 MAX 키가 자리를 차지하는 동안만 음소거 ♪ 버튼을 34px 아래로 (보스 바 x 64..328 과 0 겹침) */
+#screen.c2.maxready #muteBtn2{top:118px}
+/* 안전 처리: MAX ready 동안 WAVE 칩을 좌측으로 비켜 세워 최대 폭(EN 262px → right 270 < 279)도 키와 0 겹침 */
+#screen.maxready #waveChip{left:8px;transform:none}
+
+/* 확장된 MAX 키: x 279..385 (106×46), y 57..103 — 우측 여백 8px 는 체력 패널과 일치 */
+#screen.c2 #gmax.ready{position:absolute;right:8px;top:-5px;width:106px;height:46px;margin:0;padding:4px 3px 6px 6px;
+  display:flex;align-items:center;gap:3px;opacity:1;cursor:pointer;border:0;overflow:visible;
+  color:#220705;text-shadow:0 1px 0 rgba(255,255,255,.62);
+  background:linear-gradient(180deg,#fffbe0 0%,#fff0a2 9%,#ffdd54 22%,#ffc531 46%,#ffab1e 66%,#f58e12 84%,#e27a0c 100%);
+  box-shadow:
+    inset 0 0 0 2px #1c0505,
+    inset 0 0 0 4px #ffef9c,
+    inset 0 0 0 5px #b85e10,
+    0 0 0 2px #06070f,
+    0 4px 0 0 #4a1b06,
+    0 4px 0 2px #06070f,
+    0 8px 0 0 rgba(0,0,0,.5),
+    0 0 16px 3px rgba(255,192,60,.78);
+  animation:mxcKeyPulse .46s steps(2) infinite}
+#screen.c2 #gmax.ready:active{transform:translateY(2px)}
+#screen.c2 #gmax.ready .c2-shine{position:absolute;left:6px;top:5px;width:94px;height:7px;pointer-events:none;
+  background:linear-gradient(90deg,rgba(255,255,255,.74) 0 40px,rgba(255,255,255,.40) 40px 72px,rgba(255,255,255,.14) 72px 94px);
+  clip-path:polygon(0 0,100% 0,calc(100% - 4px) 100%,4px 100%)}
+#screen.c2 #gmax.ready .c2-burst{position:absolute;right:-2px;top:6px;width:38px;height:36px;z-index:1;transform:rotate(8deg);transform-origin:50% 50%;animation:mxcTapPulse2 .46s steps(2) infinite}
+#screen.c2 #gmax.ready .c2-col{position:relative;z-index:2;display:flex;flex-direction:column;justify-content:center;min-width:0}
+#screen.c2 #gmax.ready .c2-l1{display:flex;align-items:center;gap:3px;font-family:'Galmuri11B';font-size:17px;line-height:17px;letter-spacing:0;color:#220705;white-space:nowrap}
+#screen.c2 #gmax.ready .c2-nm{font-family:'Galmuri11B';font-size:11px;line-height:12px;letter-spacing:.2px;color:#6a2606;white-space:nowrap;margin-top:1px}
+/* EN 긴 필살기명(Phoenix Fire Rush 등)은 8px 두 줄로 — MAX 줄과 합쳐 36px 로 키 안에 정확히 들어감 */
+#screen.c2 #gmax.ready .c2-nm.two{white-space:normal;line-height:9px;letter-spacing:0}
+#screen.c2 #gmax.ready .c2-tap{position:relative;z-index:2;margin-left:auto;flex:0 0 auto;display:flex;align-items:center;justify-content:center;width:34px;height:22px;padding-bottom:1px;
+  background:linear-gradient(180deg,#ff7a44 0%,#ee2f1c 48%,#a8140e 100%);color:#fff8e0;
+  font-family:'Galmuri11B';font-size:10px;line-height:12px;letter-spacing:.2px;
+  box-shadow:inset 0 0 0 1px #ffe6a0,0 0 0 1px #1a0408;
+  text-shadow:1px 0 #6a0c08,-1px 0 #6a0c08,0 1px #6a0c08,0 -1px #6a0c08;
+  transform:rotate(-8deg);animation:mxcTapPulse2 .46s steps(2) infinite}
+
+/* "▶▶" 픽셀 화살표 펄스 — 세그와 MAX 키 사이 빈틈을 향해 오른쪽으로 토독 (KO 2개·EN 1개) */
+#screen.c2 .c2-chev{position:absolute;display:flex;gap:2px;align-items:center;pointer-events:none;animation:mxcChev .46s steps(2) infinite}
+#screen.c2 .c2-chev .mxc-px{display:block}
+
+@keyframes mxcKeyPulse{50%{filter:brightness(1.12);box-shadow:
+    inset 0 0 0 2px #1c0505,
+    inset 0 0 0 4px #fff6c0,
+    inset 0 0 0 5px #b85e10,
+    0 0 0 2px #06070f,
+    0 4px 0 0 #4a1b06,
+    0 4px 0 2px #06070f,
+    0 8px 0 0 rgba(0,0,0,.5),
+    0 0 22px 5px rgba(255,206,80,1)}}
+@keyframes mxcTapPulse2{0%,100%{transform:rotate(-8deg) scale(1)}50%{transform:rotate(-8deg) scale(1.14)}}
+@keyframes mxcChev{0%,100%{transform:translateX(0);opacity:1}50%{transform:translateX(3px);opacity:.55}}
 
 .wavechip{position:absolute;left:50%;top:85px;transform:translateX(-50%);white-space:nowrap;
   font-family:'Galmuri11B';font-size:10px;line-height:10px;color:#fff3cf;background:rgba(8,10,24,.86);
@@ -826,7 +882,7 @@ button.dextab.on{background:linear-gradient(180deg,#3a2b10,#1c1206);box-shadow:i
 </style>
 </head>
 <body>
-<div id="wrap"><div id="screen">
+<div id="wrap"><div id="screen" class="c2">
   <canvas id="cv" width="393" height="852"></canvas>
   <div id="stageFlash"></div>
   <!-- itch.io 무료 데모 배지 (DEMO_MODE 빌드에서만 표시) -->
@@ -1270,6 +1326,8 @@ button.dextab.on{background:linear-gradient(180deg,#3a2b10,#1c1206);box-shadow:i
       <div class="btnrow"><button type="button" class="btn wide" id="helpClose">닫기</button></div>
     </div>
   </div>
+  <!-- ════════════ v6.7 MAX 키 2안 — ▶▶ 픽셀 화살표 펄스 레이어 ════════════ -->
+  <div id="c2layer" class="mxc-layer c2-layer" style="display:none"><div class="c2-chev" id="c2chev"></div></div>
 </div></div>
 <script>
 
@@ -1571,6 +1629,96 @@ const $ = id => document.getElementById(id);
 const LT = (ko, en) => (G.lang === 'en' ? en : ko);
 const lf = (o, f) => (o && G.lang === 'en' && o.en && o.en[f] != null) ? o.en[f] : (o ? o[f] : '');
 const nfmt = n => Number(n).toLocaleString(G.lang === 'en' ? 'en-US' : 'ko-KR');
+
+/* ── v6.7: 상단 MAX 키 확대 + TAP! 펄스 (시안 2안 1:1 이식) ─────────────
+   · #gmax.ready(게이지 5/5 + 발동 가능) 일 때만 #gmax 안쪽을 입체 황금 키(TAP! 버스트 + 캐릭 필살기명)로,
+     #screen.maxready 로 음소거 이동·WAVE 칩 비켜 세우기, ▶▶ 화살표 펄스 레이어 표시.
+   · 발동/게임오버/재시작 시 즉시 원래 38×16 MAX 키·음소거 top 84 로 원복. */
+const C2_MAPS = {
+  chev: ['YY....', 'YYY...', '.YYY..', '..YYY.', '...YYY', '..YYY.', '.YYY..', 'YYY...', 'YY....'],
+};
+const C2_ICOL = { Y: '#ffe14a', O: '#ff8a1f', W: '#fff6c0', S: '#ffd8a4', H: '#fff0d2', D: '#0b0a14' };
+function c2px(name, scale, override) {
+  const rows = name === 'bolt' ? IMAPS.bolt : C2_MAPS[name]; let w = 0;
+  rows.forEach(r => { if (r.length > w) w = r.length; });
+  let out = '';
+  rows.forEach((row, y) => {
+    let x = 0;
+    while (x < row.length) {
+      const ch = row[x]; if (ch === '.') { x++; continue; }
+      let x2 = x + 1; while (x2 < row.length && row[x2] === ch) x2++;
+      const col = (override && override[ch]) || C2_ICOL[ch] || ch;
+      out += '<rect x="' + x + '" y="' + y + '" width="' + (x2 - x) + '" height="1" fill="' + col + '"/>';
+      x = x2;
+    }
+  });
+  return '<svg xmlns="http://www.w3.org/2000/svg" class="mxc-px" viewBox="0 0 ' + w + ' ' + rows.length + '" width="' + (w * scale) + '" height="' + (rows.length * scale) + '" shape-rendering="crispEdges">' + out + '</svg>';
+}
+function c2StarPoints(cx, cy, rx, ry, n, inner, rot) {
+  const pts = [];
+  for (let i = 0; i < n * 2; i++) {
+    const a = rot + Math.PI * i / n; const f = (i % 2 === 0) ? 1 : inner;
+    pts.push(Math.round(cx + Math.cos(a) * rx * f) + ',' + Math.round(cy + Math.sin(a) * ry * f));
+  }
+  return pts.join(' ');
+}
+function c2BurstSvg(w, h, n, inner, rot) {
+  const cx = w / 2, cy = h / 2;
+  return '<svg xmlns="http://www.w3.org/2000/svg" class="mxc-px" viewBox="0 0 ' + w + ' ' + h + '" width="' + w + '" height="' + h + '" shape-rendering="crispEdges">' +
+    '<polygon points="' + c2StarPoints(cx, cy, cx - 1, cy - 1, n, inner, rot) + '" fill="#d8200f" stroke="#1a0408" stroke-width="2" stroke-linejoin="miter"/>' +
+    '<polygon points="' + c2StarPoints(cx, cy, (cx - 1) * 0.80, (cy - 1) * 0.80, n, inner, rot) + '" fill="none" stroke="#ffb347" stroke-width="1"/>' +
+    '<polygon points="' + c2StarPoints(cx, cy, (cx - 1) * 0.58, (cy - 1) * 0.58, n, inner, rot) + '" fill="none" stroke="#ffe6a0" stroke-width="1"/>' +
+    '</svg>';
+}
+function c2Fit(el, maxFs, minFs) {
+  let fs = maxFs; el.style.fontSize = fs + 'px';
+  while (el.scrollWidth > el.clientWidth && fs > minFs) { fs -= 1; el.style.fontSize = fs + 'px'; }
+}
+let maxBtnCtx = '', maxBtnOrigHTML = null, maxBtnOrigAria = null;
+function renderMaxChev() {
+  if (!D.c2layer) return;
+  const en = G.lang === 'en'; const nChev = en ? 1 : 2; let chev = '';
+  for (let i = 0; i < nChev; i++) chev += c2px('chev', 2);
+  D.c2layer.innerHTML = '<div class="c2-chev" id="c2chev" style="left:' + (en ? 264 : 251) + 'px;top:60px">' + chev + '</div>';
+}
+function renderMaxKey() {
+  const g = D.gmax; if (!g) return;
+  if (maxBtnOrigHTML == null) { maxBtnOrigHTML = g.innerHTML; maxBtnOrigAria = g.getAttribute('aria-label') || 'MAX 필살기'; }
+  const en = G.lang === 'en'; const nm = lf(G.char, 'maxName');
+  g.innerHTML =
+    '<span class="c2-shine"></span>' +
+    '<span class="c2-burst">' + c2BurstSvg(38, 36, 12, 0.66, 0.2) + '</span>' +
+    '<span class="c2-col">' +
+      '<span class="c2-l1">' + c2px('bolt', 1, { Y: '#fffbe0', O: '#7a2406' }) + '<b>MAX</b></span>' +
+      '<span class="c2-nm">' + nm + '</span>' +
+    '</span>' +
+    '<span class="c2-tap">TAP!</span>';
+  g.setAttribute('aria-label', (en ? 'Unleash MAX finisher: ' : 'MAX 필살기 발동: ') + nm);
+  const nmEl = g.querySelector('.c2-nm');
+  nmEl.style.display = 'block'; nmEl.style.width = '60px';
+  c2Fit(nmEl, 11, 7);
+  if (nmEl.scrollWidth > nmEl.clientWidth) { nmEl.classList.add('two'); c2Fit(nmEl, 8, 6); }
+  if (!nmEl.classList.contains('two')) nmEl.style.width = 'auto';
+  maxBtnCtx = G.lang + '|' + G.char.id;
+}
+function restoreMaxKey() {
+  const g = D.gmax; if (!g || maxBtnOrigHTML == null) return;
+  g.innerHTML = maxBtnOrigHTML;
+  g.setAttribute('aria-label', G.lang === 'en' ? 'MAX finisher' : 'MAX 필살기');
+  maxBtnCtx = '';
+}
+function setMaxReadyUI(ready) {
+  if (!D.screen || !D.gmax) return;
+  D.screen.classList.toggle('maxready', ready);
+  D.gmax.classList.toggle('ready', ready);
+  D.gmax.setAttribute('aria-disabled', ready ? 'false' : 'true');
+  if (D.c2layer) D.c2layer.style.display = ready ? '' : 'none';
+  if (ready) {
+    const ctx = G.lang + '|' + G.char.id;
+    if (!D.gmax.querySelector('.c2-col') || maxBtnCtx !== ctx) { renderMaxChev(); renderMaxKey(); }
+  } else restoreMaxKey();
+}
+function clearMaxReadyUI() { lastHUD.maxReady = null; setMaxReadyUI(false); }
 function distToSeg(px, py, ax, ay, bx, by) {
   const dx = bx - ax, dy = by - ay; const L2 = dx * dx + dy * dy || 1e-6;
   let u = ((px - ax) * dx + (py - ay) * dy) / L2; u = u < 0 ? 0 : u > 1 ? 1 : u;
@@ -2050,8 +2198,10 @@ function cacheDom() {
     'tDex', 'tDexIcon', 'tDexCnt', 'v5row', 'diffChip', 'relicSlots', 'demoBadge', 'fullModal', 'fullClose', 'diffLockBadge', 'resumeBtn', 'resumeTxt',
     'dexModal', 'dexTrophy', 'dexCount', 'dexTabE', 'dexTabR', 'dexEC', 'dexRC', 'dexBody', 'dexClose',
     'relicModal', 'relCount', 'relBody', 'relFoot', 'relicClose',
-    'endingView', 'evBack', 'evClose', 'evTopIcon', 'evCount', 'evFrame', 'evImg', 'evNo', 'evNo2', 'evFace', 'evName', 'evTitleTxt', 'evEpi', 'evLine', 'evReward', 'evDexBtn', 'evTitleBtn'].forEach(id => { D[id] = $(id); });
+    'endingView', 'evBack', 'evClose', 'evTopIcon', 'evCount', 'evFrame', 'evImg', 'evNo', 'evNo2', 'evFace', 'evName', 'evTitleTxt', 'evEpi', 'evLine', 'evReward', 'evDexBtn', 'evTitleBtn',
+    'c2layer', 'c2chev'].forEach(id => { D[id] = $(id); });
   D.ctx = D.cv.getContext('2d'); D.ctx.imageSmoothingEnabled = false;
+  if (D.gmax) { maxBtnOrigHTML = D.gmax.innerHTML; maxBtnOrigAria = D.gmax.getAttribute('aria-label') || 'MAX 필살기'; }
 }
 function heartHtml(max, cur) {
   // v5: 최대 체력이 5칸 이상으로 늘어나도(유물 뿔·축복 체력 강화·영구 강화) 패널 폭 안에 맞게 축소
@@ -2073,8 +2223,7 @@ function syncHUD() {
   const maxReady = G.gauge >= 5 && G.scene === 'play' && !G.paused && !G.waveEnding && !G.iaido;
   if (maxReady !== lastHUD.maxReady) {
     lastHUD.maxReady = maxReady;
-    D.gmax.classList.toggle('ready', maxReady);
-    D.gmax.setAttribute('aria-disabled', maxReady ? 'false' : 'true');
+    setMaxReadyUI(maxReady);   // v6.7: 시안 2안 — 상단 MAX 키 확대 + TAP! 펄스 (원복 포함)
   }
   if (G.combo !== lastHUD.combo || (G.fever > 0) !== lastHUD.feverOn) {
     D.comboBox.classList.toggle('on', G.combo >= 2);
@@ -2332,6 +2481,7 @@ function applyLang() {
   S('guideT2', en ? 'Slash 3+ foes at once to charge the gauge' : '3마리 이상 엮어 베면 일섬 게이지 충전');
   S('guideChip', en ? 'DRAG TO SLASH' : '손가락 드래그');
   if (D.muteBtn2) D.muteBtn2.setAttribute('aria-label', en ? 'Sound' : '소리');
+  if (D.gmax) D.gmax.setAttribute('aria-label', en ? 'MAX finisher' : 'MAX 필살기');
   // 컷인
   S('cutBadge', en ? 'TRUE FLASH!' : '진·일섬!');
   S('cutMaxLb', en ? 'MAX FINISHER' : 'MAX 필살기');
@@ -2544,6 +2694,7 @@ function shakeStage() {
 }
 function showSelect(stageIdx) {
   G.scene = 'select'; G.paused = true; G.player.dash = null; G.boss = null; G.aim.active = false;
+  clearMaxReadyUI();   // v6.7: 화면 전환 즉시 MAX 키 원복
   D.hud.classList.add('hidden'); D.title.classList.add('hidden'); D.select.classList.remove('hidden');
   D.upgradeModal.classList.add('hidden'); D.overModal.classList.add('hidden'); D.metaModal.classList.add('hidden'); D.helpModal.classList.add('hidden');
   D.dexModal.classList.add('hidden'); D.relicModal.classList.add('hidden'); D.endingView.classList.add('hidden'); G.endingCtx = null;
@@ -2567,6 +2718,7 @@ function tryStart(idx, stageIdx) {
 }
 function showTitle() {
   G.scene = 'title'; G.paused = true; G.player.dash = null; G.boss = null; G.aim.active = false;
+  clearMaxReadyUI();   // v6.7: 화면 전환 즉시 MAX 키 원복
   D.hud.classList.add('hidden'); D.select.classList.add('hidden'); D.title.classList.remove('hidden');
   D.upgradeModal.classList.add('hidden'); D.overModal.classList.add('hidden'); D.metaModal.classList.add('hidden'); D.helpModal.classList.add('hidden');
   D.dexModal.classList.add('hidden'); D.relicModal.classList.add('hidden'); D.endingView.classList.add('hidden'); G.endingCtx = null;
@@ -2626,7 +2778,7 @@ function startRun(idx, stageIdx) {
   G.hitstop = 0; G.shake = 0; G.shakeT = 0; G.flash = 0; G.toastT = 0;
   G.hintShield = false; G.hintProp = false;
   G.stage = stageIdx; initAmbient();
-  lastHUD.score = -1; lastHUD.hearts = -1; lastHUD.gauge = -1; lastHUD.combo = -1; lastHUD.wave = ''; lastHUD.boss = -1; lastHUD.segsOn = -1;
+  lastHUD.score = -1; lastHUD.hearts = -1; lastHUD.gauge = -1; lastHUD.combo = -1; lastHUD.wave = ''; lastHUD.boss = -1; lastHUD.segsOn = -1; lastHUD.maxReady = null;
   D.title.classList.add('hidden'); D.select.classList.add('hidden'); D.overModal.classList.add('hidden'); D.upgradeModal.classList.add('hidden'); D.metaModal.classList.add('hidden'); D.helpModal.classList.add('hidden');
   D.dexModal.classList.add('hidden'); D.relicModal.classList.add('hidden'); D.endingView.classList.add('hidden');
   D.cutin.classList.remove('show'); G.cutinT = 0;
@@ -3654,6 +3806,7 @@ function gameOver() {
   if (G.scene !== 'play') return;
   clearResume();   // v6.6: 게임오버 — 이어하기 삭제(죽은 뒤 부활 이어하기 방지)
   G.scene = 'over'; G.paused = true; G.player.dash = null; G.aim.active = false;
+  clearMaxReadyUI();   // v6.7: 게임오버 즉시 MAX 키 원복
   D.cutin.classList.remove('show');
   G.iaido = null; hideIaido(); clearInterval(G.blessTimer); G.blessTimer = null;
   sfx('over');
@@ -3742,6 +3895,7 @@ function blessCardHtml(c, i) {
 }
 function openUpgrade() {
   G.paused = true;
+  clearMaxReadyUI();   // v6.7: 일시정지(축복 선택) 즉시 MAX 키 원복
   ensureAudio(); sfx('ui');
   D.bmBg.src = (ASSETS.img[STAGES[G.stage].bg] || '');
   D.bmKickTxt.textContent = LT('WAVE ' + G.wave + ' · BOSS 격파!', 'WAVE ' + G.wave + ' · BOSS DOWN!');
@@ -3875,6 +4029,7 @@ function openEnding(charId, from) {
   if (from === 'clear') {
     clearResume();   // v6.6: 엔딩 클리어 — 이어하기 삭제
     G.scene = 'ending'; G.paused = true; G.player.dash = null; G.aim.active = false;
+    clearMaxReadyUI();   // v6.7: 엔딩 전환 즉시 MAX 키 원복
     D.hud.classList.add('hidden'); D.title.classList.add('hidden'); D.select.classList.add('hidden');
     D.upgradeModal.classList.add('hidden'); D.dexModal.classList.add('hidden'); D.relicModal.classList.add('hidden'); D.metaModal.classList.add('hidden'); D.helpModal.classList.add('hidden'); D.overModal.classList.add('hidden');
     clearInterval(G.blessTimer); G.blessTimer = null;
@@ -3911,6 +4066,7 @@ function endingToDex() {
   D.endingView.classList.add('hidden'); G.endingCtx = null;
   if (G.scene === 'ending') {
     G.scene = 'select'; G.paused = true;
+    clearMaxReadyUI();
     D.hud.classList.add('hidden'); D.title.classList.add('hidden'); D.select.classList.remove('hidden');
     syncSelect();
     ensureAudio(); playBgm('bgm_title');
