@@ -2835,6 +2835,7 @@ function boot() {
   requestAnimationFrame(frame);
   loadImages().then(() => {
     buildFrameIndex(); G.ready = true; syncTitle();
+    if (G.scene === 'select') syncSelect();
     window.__ISSUM = { G, AU, CHARS, STAGES, SELCFG, ETYPES, FR, IMG, ANC, FAILED, stageOf, buildWaveQueue, startRun, startWave, spawnEnemy, spawnProp, triggerFever, triggerProp, triggerMax, startSlash, bossShatter, damageEnemy, killEnemy, addRing, burst, flashScreen, toast, showChain, showMax, showCutin, openUpgrade, applyUpgrade, gameOver, syncHUD, showTitle, syncTitle, showSelect, syncSelect, selectChar, setSelStage, openHelp, closeHelp, playVoice, haptic, hitFlash };
     if (G.pendingStart >= 0) { const i = G.pendingStart; G.pendingStart = -1; startRun(i, G.selStage); }
   });
