@@ -706,14 +706,15 @@ button.dextab.on{background:linear-gradient(180deg,#3a2b10,#1c1206);box-shadow:i
 #screen.en #select .tdex .cnt{font-size:9px}
 #screen.en #select .langbtn{font-size:9px}
 #screen.en #select .langbtn span{padding:0 3px}
-#select .topbar.tight{gap:3px;padding:0 5px}
+#select .topbar.tight{gap:2px;padding:0 4px}
 #select .topbar.tight .tt,#select .topbar.tight .lb,#select .topbar.tight .vl,#select .topbar.tight .n{font-size:10px}
 #select .topbar.tight .cnt{font-size:9px}
 #select .topbar.tight .langbtn{font-size:9px}
-#select .topbar.tight .langbtn span{padding:0 3px}
+#select .topbar.tight .langbtn span{padding:0 2px}
 #select .topbar.tight .tback{padding-left:0}
 #select .topbar.tight .tdex,#select .topbar.tight .thelp{padding-left:4px}
 #select .topbar.tight .tgem{padding-left:3px}
+#screen.en #select .topbar.tight .tt,#screen.en #select .topbar.tight .lb,#screen.en #select .topbar.tight .vl,#screen.en #select .topbar.tight .n{font-size:9px}
 #screen.en .toast{font-size:9.5px;line-height:12.5px;letter-spacing:0;white-space:normal;text-align:center;max-width:372px}
 #screen.en #select .cnline{font-size:30px;letter-spacing:0}
 #screen.en #select .trait .tt{font-size:12px}
@@ -2171,8 +2172,8 @@ function preloadStage(i) {
 function fitTopbar() {
   const tb = document.getElementById('topbar'); if (!tb) return;
   tb.classList.remove('tight');
-  const tbr = tb.getBoundingClientRect(); const sc = tb.querySelector('#tScore'); const vl = tb.querySelector('#selBest');
-  const bad = !!vl && vl.getBoundingClientRect().left < sc.getBoundingClientRect().left - 0.5 || Array.from(tb.children).some(el => el.getBoundingClientRect().right > tbr.right + 0.5);
+  const tbr = tb.getBoundingClientRect(); const sc = tb.querySelector('#tScore'); const first = sc ? sc.querySelector('#bestLb') : null;
+  const bad = !!first && first.getBoundingClientRect().left < sc.getBoundingClientRect().left - 0.5 || Array.from(tb.children).some(el => el.getBoundingClientRect().right > tbr.right + 0.5);
   if (bad) tb.classList.add('tight');
 }
 function selectChar(i) {
