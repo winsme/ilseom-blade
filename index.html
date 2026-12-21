@@ -3382,7 +3382,7 @@ function update(rdt) {
       e.spawnCd -= sdt; if (e.spawnCd <= 0) { e.spawnCd = 8; if (G.enemies.filter(x => x.minion && !x.dead).length < 3) { spawnEnemy(STAGES[G.stage].mobs[0], null, true); spawnEnemy(STAGES[G.stage].mobs[1] || 'yokai', null, true); } }
       if (!G.iaido) {
         e.ultCd = (e.ultCd == null ? 4.8 : e.ultCd) - sdt;
-        if (e.ultCd <= 0 && !e.dead && e.spawnT <= 0 && !G.player.dash && !G.slashes.length && G.scene === 'play' && !G.paused && !G.waveEnding) startIaido();
+        if (e.ultCd <= 0 && !e.dead && e.spawnT <= 0 && !G.player.dash && !G.slashes.length && G.scene === 'play' && !G.paused && !G.waveEnding && G.cutinT <= 0 && G.fever <= 0 && !G.bigsword && !G.phoenix) startIaido();
       }
     }
     updateOrbs(e, sdt);
