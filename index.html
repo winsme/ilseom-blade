@@ -182,74 +182,239 @@ body{font-family:'Galmuri11',monospace;-webkit-font-smoothing:none}
 .btnrow{display:flex;gap:8px;margin-top:12px}
 .btnrow .btn{flex:1 1 0;padding:12px 6px;font-size:14px}
 
-/* ── 타이틀 ─────────────────────────────────────────── */
-#title{position:absolute;inset:0;z-index:15;overflow:hidden}
-.tbg{position:absolute;left:-1px;top:0;width:395px;height:852px;display:block;image-rendering:pixelated;object-fit:cover}
-.tgrade{position:absolute;inset:0;background:
-  linear-gradient(180deg,rgba(4,5,12,.82) 0%,rgba(4,5,12,.42) 22%,rgba(4,5,12,.5) 50%,rgba(4,5,12,.9) 84%,rgba(4,5,12,.96) 100%)}
-.ttop{position:absolute;left:12px;right:12px;top:12px;height:108px}
-.tlogo{position:absolute;left:0;top:0;text-align:left}
-.tlogo-row{display:flex;align-items:center;gap:6px;line-height:1}
-.tlogo-row em{font-family:'Galmuri14';font-style:normal;font-size:56px;line-height:58px;color:#ffd24a;
-  text-shadow:4px 0 #0a0812,-4px 0 #0a0812,0 4px #0a0812,0 -4px #0a0812,4px 4px #0a0812,-4px 4px #0a0812,4px -4px #0a0812,-4px -4px #0a0812,0 8px #0a0812,4px 8px #0a0812}
-.tlogo-sub{font-family:'Galmuri11B';font-size:17px;letter-spacing:4px;color:#9fefff;margin-top:0;margin-left:4px;
-  text-shadow:2px 0 #06070f,-2px 0 #06070f,0 2px #06070f,0 -2px #06070f}
-.trec{position:absolute;right:0;top:6px;width:150px}
-.trec .panel{position:relative;width:150px;padding:6px 9px 6px}
-.trec .val{font-family:'Galmuri14';font-size:21px;line-height:22px;color:#ffd24a;margin-top:2px}
-.soulrow{margin-top:8px;display:flex;align-items:center;justify-content:flex-end;gap:4px;font-family:'Galmuri11B';font-size:11px;color:#b9e9ff;
-  text-shadow:2px 0 #06070f,-2px 0 #06070f,0 2px #06070f,0 -2px #06070f}
-.soulrow b{color:#ffe14a;font-family:'Galmuri11B';font-size:14px}
+/* ── 타이틀 v4 (90년대 아케이드 엠블럼 · 풀블리드 16비트 키아트) ─────── */
+#title{position:absolute;inset:0;z-index:15;overflow:hidden;font-family:'Galmuri11'}
+#title .tbg{position:absolute;left:0;top:0;width:393px;height:852px;display:block}
+#title .topscrim{position:absolute;left:0;top:0;width:393px;height:176px;
+  background:linear-gradient(180deg,rgba(7,5,18,.58) 0%,rgba(7,5,18,.34) 46%,rgba(7,5,18,0) 100%)}
+#title .vig{position:absolute;left:0;top:0;width:393px;height:852px;
+  background:radial-gradient(118% 74% at 50% 44%,rgba(0,0,0,0) 56%,rgba(4,2,10,.46) 100%)}
+.emblem{position:absolute;left:0;top:2px;width:393px;height:176px}
+.emblem svg.layer{position:absolute;left:0;top:0;width:393px;height:176px;overflow:visible;pointer-events:none}
+.word{position:absolute;left:0;top:4px;width:393px;height:122px;display:flex;align-items:center;justify-content:center}
+.wrot{position:relative;height:112px;transform:rotate(-3.5deg) skewX(-11deg)}
+.wtxt{position:relative;display:block;height:112px;font-family:'Galmuri11B';font-size:108px;line-height:112px;letter-spacing:6px;white-space:nowrap;padding-left:6px}
+.wtxt span{position:absolute;left:0;top:0;white-space:nowrap}
+.wtxt span.w-fill{position:relative}
+.w-glow{color:#14030a;-webkit-text-stroke:20px #14030a;transform:translate(0,9px);filter:blur(5px);opacity:.9}
+.w-deep{color:#1a0408;-webkit-text-stroke:13px #1a0408;transform:translate(0,6px)}
+.w-crim{color:#7e0f14;-webkit-text-stroke:9px #7e0f14;transform:translate(0,2px)}
+.w-out{color:#3a0508;-webkit-text-stroke:6px #3a0508}
+.w-gold{color:#ffd24a;-webkit-text-stroke:3px #ffe27a;transform:translate(0,1px)}
+.w-fill{position:relative;z-index:4;display:block;
+  background:linear-gradient(180deg,#ffffff 0%,#fff6b4 12%,#ffdc4a 30%,#ffa818 52%,#ef4a0e 72%,#c21a0c 84%,#ff7a1e 93%,#ffd659 100%);
+  -webkit-background-clip:text;background-clip:text;color:transparent}
+.sub{position:absolute;left:0;top:132px;width:393px;height:34px;display:flex;align-items:center;justify-content:center}
+.subplate{position:relative;height:30px;padding:0 30px;display:flex;align-items:center;gap:9px;transform:skewX(-22deg);
+  background:linear-gradient(180deg,#b5241a 0%,#7c1113 42%,#3d0710 100%);
+  box-shadow:0 0 0 2px #1a0408,0 3px 0 rgba(0,0,0,.55),0 0 18px rgba(255,90,40,.5)}
+.subplate:before{content:'';position:absolute;left:0;right:0;top:0;height:2px;background:linear-gradient(90deg,#ffd24a,#fff3b0,#ffd24a)}
+.subplate:after{content:'';position:absolute;left:0;right:0;bottom:0;height:2px;background:linear-gradient(90deg,#ffd24a,#fff3b0,#ffd24a)}
+.subplate .stxt{transform:skewX(22deg);font-family:'Galmuri11B';font-size:20px;line-height:20px;letter-spacing:1px;color:#fff6d2;
+  text-shadow:2px 0 0 #2a0408,-2px 0 0 #2a0408,0 2px 0 #2a0408,0 -2px 0 #2a0408,2px 2px 0 #2a0408;white-space:nowrap}
+.subplate .dia{filter:drop-shadow(1px 1px 0 #2a0408)}
 
-.tcatch{position:absolute;left:0;top:124px;width:393px;text-align:center;font-family:'Galmuri11B';font-size:16px;color:#fff3cf;
-  text-shadow:2px 0 #06070f,-2px 0 #06070f,0 2px #06070f,0 -2px #06070f}
-.tcatch b{color:#ffd24a}
-.tcards{position:absolute;left:8px;top:152px;width:377px;display:flex;flex-wrap:wrap;gap:6px}
-.ccard{position:relative;display:flex;align-items:center;gap:7px;width:185px;height:104px;border:0;cursor:pointer;text-align:left;
-  padding:6px 6px 6px 5px;color:#fff3cf;font-family:'Galmuri11';
-  background:linear-gradient(180deg,rgba(30,36,66,.95) 0%,rgba(12,15,32,.95) 50%,rgba(7,9,20,.96) 100%);
-  box-shadow:inset 0 0 0 2px #06070f,inset 0 0 0 4px #8d7a3c,0 0 0 2px #06070f,3px 3px 0 rgba(0,0,0,.55)}
-.ccard.wide{width:377px;height:92px;padding-right:10px}
-.ccard:active{transform:translateY(1px)}
-.ccard.sel{box-shadow:inset 0 0 0 2px #06070f,inset 0 0 0 4px #ffd24a,0 0 0 2px #06070f,0 0 18px rgba(255,210,74,.45),3px 3px 0 rgba(0,0,0,.55)}
-.ccard .cpre{flex:0 0 56px;height:88px;display:flex;align-items:flex-end;justify-content:center;overflow:hidden;padding-bottom:4px;
-  background:radial-gradient(120% 90% at 50% 30%,#27335c 0%,#10162e 62%,#080b18 100%);box-shadow:inset 0 0 0 2px #06070f,0 0 0 2px #3d466e}
-.ccard.wide .cpre{flex-basis:76px;height:76px}
-.ccard .cpre img{display:block;image-rendering:pixelated;-ms-interpolation-mode:nearest-neighbor;max-height:80px;max-width:80px}
-.ccard.wide .cpre img{max-height:70px;max-width:74px}
-.ccard .cinfo{flex:1 1 0;min-width:0}
-.ccard .cname{font-family:'Galmuri11B';font-size:14px;line-height:15px;color:#ffe9a8;white-space:nowrap}
-.ccard .cskill{margin-top:4px;font-family:'Galmuri11';font-size:9px;line-height:12px;color:#9fefff;height:24px;overflow:hidden}
-.ccard .cskill b{color:#ffd24a;font-family:'Galmuri11B'}
-.ccard .ctags{display:flex;gap:3px;margin-top:3px;flex-wrap:nowrap}
-.ccard .ctags i{font-style:normal;font-family:'Galmuri9';font-size:9px;line-height:9px;padding:2px 3px 1px;white-space:nowrap;
-  color:#ffe9a8;background:#1a1420;box-shadow:inset 0 0 0 1px #b08a2c}
-.ccard .ctags i.b{color:#d8fbff;background:#0a2030;box-shadow:inset 0 0 0 1px #3fb9dd}
-.thint{position:absolute;left:0;top:466px;width:393px;text-align:center;font-family:'Galmuri11B';font-size:12px;color:#ffe14a;
-  text-shadow:2px 0 #06070f,-2px 0 #06070f,0 2px #06070f,0 -2px #06070f;animation:hintBlink 1.1s steps(2) infinite}
-@keyframes hintBlink{50%{color:#fff6c0}}
-.thowto{position:absolute;left:10px;top:488px;width:373px;padding:7px 10px 6px}
-.thowto .hr{display:block;font-family:'Galmuri11';font-size:10px;line-height:14px;color:#d9e6ff;margin-top:3px;white-space:nowrap;text-align:left}
-.thowto .hr:first-child{margin-top:0}
-.thowto .hr b{font-family:'Galmuri11B';color:#ffd24a}
-.thowto .hr .k{display:inline-block;font-family:'Galmuri11B';font-size:9px;line-height:9px;padding:3px 5px 2px;margin-right:5px;color:#04141f;background:#59e6ff;vertical-align:1px}
-.tstagehint{position:absolute;left:10px;top:572px;width:373px;text-align:center;font-family:'Galmuri11';font-size:10px;line-height:12px;color:#ffe14a;
-  text-shadow:2px 0 #06070f,-2px 0 #06070f,0 2px #06070f,0 -2px #06070f}
-.tstagehint b{font-family:'Galmuri11B';color:#9fefff}
-.tstages{position:absolute;left:10px;top:590px;width:373px;display:grid;grid-template-columns:repeat(4,1fr);gap:5px}
-.tstage{position:relative;height:54px;border:0;cursor:pointer;padding:0;overflow:hidden;background:#0a0c1c;text-align:center;
-  box-shadow:inset 0 0 0 2px #06070f,0 0 0 2px #8d7a3c;font-family:'Galmuri11B'}
-.tstage img{position:absolute;left:0;top:-46px;width:100%;height:auto;image-rendering:pixelated;display:block}
-.tstage span{position:absolute;left:0;right:0;bottom:0;font-size:9px;line-height:9px;padding:3px 1px 3px;color:#fff3cf;background:rgba(6,7,15,.84);white-space:nowrap;text-shadow:1px 0 #000,-1px 0 #000}
-.tstage i{position:absolute;left:2px;top:2px;font-style:normal;font-size:9px;line-height:9px;color:#ffd24a;background:rgba(6,7,15,.82);padding:2px 4px 1px}
-.tstage.sel{box-shadow:inset 0 0 0 2px #06070f,inset 0 0 0 4px #ffd24a,0 0 0 2px #06070f,0 0 14px rgba(255,210,74,.55);z-index:1}
-.tstage.lock img{filter:grayscale(1) brightness(.32)}
-.tstage.lock span{color:#7f8aa8}
-.tstage.lock::after{content:'잠금';position:absolute;left:0;right:0;top:17px;font-size:10px;line-height:11px;color:#9aa4bf;text-shadow:1px 1px #000}
-.tbottom{position:absolute;left:10px;right:10px;bottom:calc(32px + env(safe-area-inset-bottom));display:flex;gap:8px}
-.tbottom .btn{flex:1 1 0}
-.tcopyright{position:absolute;left:0;bottom:calc(10px + env(safe-area-inset-bottom));width:393px;text-align:center;
-  font-family:'Galmuri9';font-size:8px;line-height:10px;color:#7f8aa8}
+/* 아케이드 금빛 버튼 (타이틀 게임 시작 · 선택 출격하기) */
+button.tbtn{position:absolute;display:flex;align-items:center;justify-content:center;border-radius:6px;cursor:pointer;
+  -webkit-appearance:none;appearance:none;font-family:'Galmuri11B';padding:0}
+button.tbtn.btn-gold{background:linear-gradient(180deg,#fff8bc 0%,#ffe467 15%,#ffc02c 44%,#f08410 74%,#ffcb44 100%);
+  border:4px solid #1c0408;color:#2a0806;
+  box-shadow:inset 0 3px 0 rgba(255,255,255,.78),inset 0 -4px 0 rgba(110,40,0,.55),
+   0 5px 0 #7a2c08,0 9px 0 #1a0408,0 10px 20px rgba(20,6,0,.55),0 0 30px 6px rgba(255,150,30,.5)}
+button.tbtn.btn-gold:active{transform:translateY(3px);
+  box-shadow:inset 0 3px 0 rgba(255,255,255,.78),inset 0 -4px 0 rgba(110,40,0,.55),
+   0 2px 0 #7a2c08,0 5px 0 #1a0408,0 6px 14px rgba(20,6,0,.55),0 0 26px 4px rgba(255,150,30,.45)}
+button.tbtn .ic{filter:drop-shadow(1.5px 0 0 #1a0408) drop-shadow(-1.5px 0 0 #1a0408) drop-shadow(0 1.5px 0 #1a0408) drop-shadow(0 -1.5px 0 #1a0408)}
+button.tbtn.disabled{filter:grayscale(.85) brightness(.62);cursor:not-allowed;
+  box-shadow:inset 0 3px 0 rgba(255,255,255,.25),inset 0 -4px 0 rgba(0,0,0,.35),0 5px 0 #2a2630,0 9px 0 #121016,0 10px 20px rgba(0,0,0,.5)}
+button.tbtn.disabled:active{transform:none}
+button.tbtn.lockgo .btxt{font-size:22px;line-height:24px;letter-spacing:1px;padding-left:2px;text-shadow:0 2px 0 rgba(255,255,255,.25)}
+.b-start{left:28px;top:704px;width:337px;height:64px;gap:12px;font-size:33px;line-height:33px;letter-spacing:3px;padding-left:6px;
+  text-shadow:0 2px 0 rgba(255,255,255,.55)}
+.b-start .ic{width:27px;height:27px}
+.b-start .btxt{display:inline-block}
+/* 밝은 금빛 버튼 뒤 은은한 화염 광채 — 검은 띠 대신 바닥과 어우러짐 */
+.floorglow{position:absolute;left:4px;top:676px;width:385px;height:176px;pointer-events:none;
+  background:radial-gradient(58% 46% at 50% 32%,rgba(255,150,40,.42) 0%,rgba(255,110,20,.20) 44%,rgba(255,90,10,0) 76%)}
+/* 슬림 보조 버튼 3종 */
+.slimrow{position:absolute;left:0;top:784px;width:393px;height:34px;display:flex;align-items:center;justify-content:center;gap:9px}
+button.slim{height:34px;padding:0 13px;display:flex;align-items:center;gap:6px;border-radius:10px;cursor:pointer;
+  -webkit-appearance:none;appearance:none;font-family:'Galmuri11B';font-size:14px;line-height:14px;letter-spacing:0;
+  background:linear-gradient(180deg,rgba(36,18,32,.72) 0%,rgba(18,9,22,.72) 100%);
+  border:2px solid rgba(255,205,90,.88);
+  box-shadow:0 2px 0 rgba(20,6,4,.7),inset 0 1px 0 rgba(255,220,150,.28),0 2px 10px rgba(0,0,0,.5);
+  color:#ffe9b8;text-shadow:1.5px 1.5px 0 #1a0408;white-space:nowrap}
+button.slim:active{transform:translateY(1px)}
+button.slim .ic{filter:drop-shadow(1px 1px 0 #1a0408)}
+button.slim.sq{padding:0;width:34px;justify-content:center;gap:0}
+button.slim.sq .ic{margin-right:-2px}
+button.slim.sq .ic.wv{width:5px;height:8px;margin-left:1px}
+button.slim.sq .ic.xx{display:none;margin-left:2px}
+button.slim.sq.off{opacity:.78}
+button.slim.sq.off .ic.wv{display:none}
+button.slim.sq.off .ic.xx{display:inline-block}
+/* 저작권 1줄 */
+#title .copy{position:absolute;left:0;top:826px;width:393px;height:13px;text-align:center;font-family:'Galmuri9';font-size:9px;line-height:10px;
+  letter-spacing:.3px;color:#f6ead2;
+  text-shadow:1px 0 0 #2a1206,-1px 0 0 #2a1206,0 1px 0 #2a1206,0 -1px 0 #2a1206,1px 1px 0 #2a1206,-1px 1px 0 #2a1206,1px -1px 0 #2a1206,-1px -1px 0 #2a1206,0 2px 3px rgba(0,0,0,.8)}
+
+/* ── 선택 화면 v4 (스포트라이트 무대 · 상자 0) ─────────────────────── */
+#select{position:absolute;inset:0;z-index:14;overflow:hidden;font-family:'Galmuri11'}
+#select .selbg{position:absolute;left:0;top:0;width:393px;height:852px;display:block;filter:brightness(.50) saturate(1.12) contrast(1.05)}
+#select .shade{position:absolute;left:0;top:0;width:393px;height:852px;
+  background:linear-gradient(180deg,rgba(5,6,17,.78) 0%,rgba(5,6,17,.42) 12%,rgba(5,6,17,.20) 34%,rgba(5,6,17,.46) 52%,rgba(4,4,13,.82) 68%,rgba(4,4,13,.92) 82%,rgba(3,3,11,.96) 100%)}
+#select .vig{position:absolute;left:0;top:0;width:393px;height:852px;
+  background:radial-gradient(125% 78% at 46% 36%,rgba(0,0,0,0) 46%,rgba(2,2,8,.62) 100%)}
+/* 대각선 일섬 빛줄기 (초상화 뒤) */
+#select .beam{position:absolute;pointer-events:none;mix-blend-mode:screen}
+#select .beam.b1{left:-120px;top:70px;width:640px;height:74px;transform:rotate(-29deg);transform-origin:50% 50%;
+  background:linear-gradient(90deg,rgba(255,255,255,0) 0%,var(--acc) 22%,rgba(255,255,255,.92) 48%,var(--acc) 74%,rgba(255,255,255,0) 100%);
+  filter:blur(11px);opacity:.34}
+#select .beam.b2{left:-90px;top:250px;width:600px;height:34px;transform:rotate(-29deg);transform-origin:50% 50%;
+  background:linear-gradient(90deg,rgba(255,255,255,0) 0%,var(--acc2) 24%,rgba(255,255,255,.95) 50%,var(--acc) 76%,rgba(255,255,255,0) 100%);
+  filter:blur(4px);opacity:.42}
+#select .beam.b3{left:-140px;top:410px;width:560px;height:10px;transform:rotate(-29deg);transform-origin:50% 50%;
+  background:linear-gradient(90deg,rgba(255,255,255,0) 0%,rgba(255,255,255,.9) 26%,var(--acc2) 52%,var(--acc) 78%,rgba(255,255,255,0) 100%);
+  filter:blur(1.2px);opacity:.7}
+#select .aura{position:absolute;left:-70px;top:30px;width:360px;height:420px;pointer-events:none;
+  background:radial-gradient(52% 50% at 46% 46%,var(--acc) 0%,rgba(0,0,0,0) 68%);opacity:.34;mix-blend-mode:screen}
+/* 상단 미니멀 바 (상자 없음) */
+#select .topbar{position:absolute;left:0;top:0;width:393px;height:44px;display:flex;align-items:center;padding:0 10px;gap:9px;
+  background:linear-gradient(180deg,rgba(5,6,16,.82) 0%,rgba(5,6,16,.42) 62%,rgba(5,6,16,0) 100%);z-index:5}
+button.tback{display:flex;align-items:center;gap:5px;flex:none;white-space:nowrap;border:0;background:none;padding:4px 2px 4px 0;cursor:pointer;font-family:'Galmuri11B'}
+button.tback:active{transform:translateY(1px)}
+.tback .tt{font-family:'Galmuri11B';font-size:14px;line-height:14px;color:#ffe9b8;text-shadow:1.5px 1.5px 0 #1a0408,0 0 6px rgba(0,0,0,.8)}
+.tback .ic{filter:drop-shadow(1px 1px 0 #1a0408)}
+.tscore{flex:1;min-width:0;display:flex;align-items:center;justify-content:flex-end;gap:5px;white-space:nowrap}
+.tscore .lb{font-family:'Galmuri11B';font-size:14px;line-height:14px;color:#7fe9ff;text-shadow:1.5px 1.5px 0 #0a1424,0 0 6px rgba(0,0,0,.8)}
+.tscore .vl{font-family:'Galmuri11B';font-size:14px;line-height:14px;color:#ffe14a;text-shadow:1.5px 1.5px 0 #1a0408,0 0 6px rgba(0,0,0,.8)}
+.tgem{display:flex;align-items:center;gap:4px;flex:none;white-space:nowrap;padding-left:9px}
+.tgem .ic{filter:drop-shadow(1px 1px 0 #0a1424)}
+.tgem .n{font-family:'Galmuri11B';font-size:14px;line-height:14px;color:#ffe14a;text-shadow:1.5px 1.5px 0 #1a0408,0 0 6px rgba(0,0,0,.8)}
+button.thelp{display:flex;align-items:center;gap:4px;flex:none;white-space:nowrap;padding:4px 0 4px 9px;border:0;background:none;cursor:pointer;font-family:'Galmuri11B'}
+button.thelp:active{transform:translateY(1px)}
+.thelp .tt{font-family:'Galmuri11B';font-size:14px;line-height:14px;color:#ffe9b8;text-shadow:1.5px 1.5px 0 #1a0408,0 0 6px rgba(0,0,0,.8)}
+.thelp .ic{filter:drop-shadow(1px 1px 0 #1a0408)}
+/* 확정 컷인 초상화: 액자 없이 누끼 그대로 */
+.cutwrap{position:absolute;pointer-events:none;overflow:hidden}
+.cutwrap img{display:block;position:absolute;top:0;z-index:2;
+  filter:drop-shadow(0 0 2px var(--acc)) drop-shadow(0 10px 12px rgba(0,0,0,.62));
+  -webkit-mask-image:linear-gradient(to right,#000 0%,#000 var(--mfade,80%),rgba(0,0,0,0) 100%),linear-gradient(to bottom,#000 0%,#000 88%,rgba(0,0,0,0) 100%);
+  -webkit-mask-composite:source-in;
+  mask-image:linear-gradient(to right,#000 0%,#000 var(--mfade,80%),rgba(0,0,0,0) 100%),linear-gradient(to bottom,#000 0%,#000 88%,rgba(0,0,0,0) 100%);
+  mask-composite:intersect}
+/* 우측 무대 바닥의 실제 16비트 도트 캐릭터 (2× · 4프레임 호흡) */
+.sprite{position:absolute}
+#select .sprite .cone{position:absolute;left:50%;margin-left:-84px;top:-122px;width:168px;height:356px;pointer-events:none;
+  background:linear-gradient(180deg,rgba(255,242,196,.42) 0%,rgba(255,238,180,.16) 55%,rgba(255,236,170,.04) 100%);
+  clip-path:polygon(45% 0,55% 0,94% 100%,6% 100%);filter:blur(1.6px);mix-blend-mode:screen}
+#select .sprite .floor{position:absolute;left:50%;margin-left:-80px;bottom:-6px;width:160px;height:26px;border-radius:50%;pointer-events:none;
+  background:radial-gradient(50% 50% at 50% 50%,var(--glow) 0%,rgba(255,210,120,.28) 46%,rgba(0,0,0,0) 74%);
+  border:2px solid rgba(255,224,140,.85);box-shadow:0 0 16px var(--glow),inset 0 0 10px var(--glow);z-index:1;
+  animation:floorPulse 1.8s ease-in-out infinite}
+@keyframes floorPulse{50%{filter:brightness(1.22)}}
+#select .dsprite{position:absolute;right:0;bottom:0;z-index:2;display:block;width:auto;image-rendering:pixelated;image-rendering:crisp-edges;
+  filter:drop-shadow(0 4px 3px rgba(0,0,0,.55))}
+#select .spark{position:absolute;z-index:3;filter:drop-shadow(0 0 5px var(--glow));animation:spkTw 1.4s steps(2) infinite}
+#select .spark.sp2{animation-delay:.45s}
+#select .spark.sp3{animation-delay:.9s}
+@keyframes spkTw{0%,100%{opacity:.5}50%{opacity:1}}
+/* 캐릭터명: 날렵한 사선 픽셀 타이포 */
+#select .cname{position:absolute;left:14px;top:398px;height:58px}
+#select .cnrot{position:relative;height:52px;transform:skewX(-9deg);display:inline-block;padding:0 8px 0 0}
+#select .cnline{position:relative;display:block;height:52px;font-family:'Galmuri11B';font-size:44px;line-height:52px;letter-spacing:1px;white-space:nowrap;padding-left:3px}
+#select .cnline span{position:absolute;left:0;top:0;white-space:nowrap}
+#select .cnline span.cn-fill{position:relative;display:block;z-index:4;
+  background:linear-gradient(180deg,#ffffff 0%,#fff6ba 16%,#ffdc4a 38%,#ffa818 58%,#ef5410 80%,#ff8a26 92%,#ffd659 100%);
+  -webkit-background-clip:text;background-clip:text;color:transparent}
+#select .cn-sh{color:#1a0408;-webkit-text-stroke:8px #1a0408;transform:translate(3px,4px);z-index:1}
+#select .cn-out{color:#2a0508;-webkit-text-stroke:5px #2a0508;z-index:2}
+#select .cn-rim{color:#ffe27a;-webkit-text-stroke:1.6px #ffe27a;transform:translate(0,-1px);z-index:3}
+#select .cnbar{position:absolute;left:0;top:53px;width:100%;height:5px;transform:skewX(-9deg);transform-origin:0 50%;
+  background:linear-gradient(90deg,var(--acc) 0%,var(--acc2) 46%,rgba(255,255,255,0) 100%);
+  box-shadow:0 0 10px var(--glow)}
+/* 특성: 상자 없이 다이아 불릿으로 */
+#select .traits{position:absolute;left:16px;top:466px;height:22px;display:flex;align-items:center;gap:16px;white-space:nowrap}
+#select .trait{display:flex;align-items:center;gap:6px}
+#select .trait .dia{filter:drop-shadow(0 0 5px var(--glow)) drop-shadow(1px 1px 0 #1a0408)}
+#select .trait .tt{font-family:'Galmuri11B';font-size:15px;line-height:15px;color:#fff4da;text-shadow:1.5px 1.5px 0 #1a0408,0 0 6px rgba(0,0,0,.85)}
+/* MAX 필살기: 상자 없이 타이포 그래픽 */
+#select .maxblk{position:absolute;left:14px;top:496px;width:368px;height:70px}
+#select .maxlbl{display:flex;align-items:center;gap:5px;height:14px;font-family:'Galmuri11B';font-size:13px;line-height:14px;letter-spacing:2px;
+  color:var(--acc2);text-shadow:1.5px 1.5px 0 #1a0408,0 0 8px var(--glow)}
+#select .maxlbl .ic{filter:drop-shadow(0 0 5px var(--glow))}
+#select .maxname{display:inline-block;margin-top:2px;height:32px;transform:skewX(-9deg);transform-origin:0 50%}
+#select .maxname .mn{position:relative;display:block;height:32px;font-family:'Galmuri11B';font-size:27px;line-height:32px;letter-spacing:1px;white-space:nowrap;padding-left:2px}
+#select .maxname .mn span{position:absolute;left:0;top:0;white-space:nowrap}
+#select .maxname .mn span.mn-fill{position:relative;display:block;z-index:3;
+  background:linear-gradient(180deg,#fffce8 0%,#ffef8a 20%,#ffd23c 46%,#ffa818 70%,#ef6a0e 90%,#ffc848 100%);
+  -webkit-background-clip:text;background-clip:text;color:transparent}
+#select .mn-sh{color:#1a0408;-webkit-text-stroke:6px #1a0408;transform:translate(2px,3px);z-index:1}
+#select .mn-out{color:#2a0508;-webkit-text-stroke:4px #2a0508;z-index:2}
+#select .maxsub{display:flex;align-items:center;gap:5px;margin-top:1px;height:14px;font-family:'Galmuri11B';font-size:13px;line-height:14px;letter-spacing:1px;
+  color:#9fefff;text-shadow:1.5px 1.5px 0 #0a1424,0 0 6px rgba(0,0,0,.85)}
+/* 스킬 한 줄: 상자 없이 */
+#select .skill{position:absolute;left:14px;top:572px;width:370px;height:26px;display:flex;align-items:center;gap:7px;white-space:nowrap}
+#select .skill .ic{filter:drop-shadow(0 0 6px var(--glow)) drop-shadow(1px 1px 0 #1a0408)}
+#select .skill .stxt{font-family:'Galmuri11B';font-size:19px;line-height:24px;text-shadow:1.5px 1.5px 0 #1a0408,0 0 8px rgba(0,0,0,.7)}
+#select .skill .skn{color:var(--acc2)}
+#select .skill .skd{color:#fff6dc}
+#select .skill .sbar{width:5px;height:18px;background:var(--acc);transform:skewX(-14deg);box-shadow:0 0 8px var(--glow);flex:none}
+#select .skill.long .stxt{font-size:17px}
+/* 5인 얼굴: 사선 슬림 바 (선택 칸만 금빛 발광) */
+#select .faces{position:absolute;left:0;top:614px;width:393px;height:74px;display:flex;align-items:center;justify-content:center;gap:11px;z-index:6}
+#select button.fwrap{position:relative;width:58px;height:66px;flex:none;border:0;background:none;padding:0;cursor:pointer;
+  -webkit-appearance:none;appearance:none;font-family:inherit}
+#select .fslot{position:absolute;left:0;top:0;width:58px;height:66px;transform:skewX(-16deg);overflow:hidden;
+  border:2px solid #3c4d74;border-radius:2px;background:#0a1022;box-shadow:0 3px 0 #04050c,inset 0 0 0 2px rgba(4,6,14,.8)}
+#select .fslot img{position:absolute;left:-4px;top:0;width:64px;height:64px;display:block;filter:brightness(.58) saturate(.72)}
+#select button.fwrap:active .fslot{transform:skewX(-16deg) translateY(1px)}
+#select .fwrap.sel{z-index:2}
+#select .fwrap.sel .fslot{width:66px;height:74px;left:-4px;top:-4px;border:2.5px solid #ffe27a;
+  box-shadow:0 0 0 2px #1a0408,0 0 16px rgba(255,205,70,.95),0 0 34px rgba(255,150,30,.6),inset 0 0 14px rgba(255,215,110,.28)}
+#select .fwrap.sel .fslot img{left:-3px;top:1px;filter:brightness(1.08) saturate(1.1)}
+#select .fwrap .selptr{display:none;position:absolute;left:50%;top:-13px;margin-left:-8px;width:0;height:0;border-left:8px solid transparent;border-right:8px solid transparent;border-top:11px solid #ffe14a;
+  filter:drop-shadow(0 0 6px rgba(255,200,60,.95)) drop-shadow(0 1px 0 #1a0408);z-index:3}
+#select .fwrap.sel .selptr{display:block}
+/* 7스테이지: 좌우 화살표 1줄 셀렉터 */
+#select .stagebar{position:absolute;left:0;top:700px;width:393px;height:48px;display:flex;align-items:center;justify-content:space-between;padding:0 10px;z-index:6}
+#select button.arrbtn{width:32px;height:44px;flex:none;display:flex;align-items:center;justify-content:center;border:0;background:none;padding:0;cursor:pointer;
+  -webkit-appearance:none;appearance:none}
+#select button.arrbtn:active{transform:translateY(2px)}
+#select .arr{filter:drop-shadow(0 0 7px rgba(255,200,60,.9)) drop-shadow(1.5px 1.5px 0 #1a0408)}
+#select .arr.r{transform:scaleX(-1)}
+#select .stcenter{flex:1;min-width:0;display:flex;align-items:center;justify-content:center;gap:8px;white-space:nowrap}
+#select .stnum{width:26px;height:26px;display:flex;align-items:center;justify-content:center;flex:none;transform:skewX(-12deg);
+  background:linear-gradient(180deg,#fff0a0 0%,#ffd24a 40%,#e8961a 100%);color:#2a0806;
+  font-family:'Galmuri11B';font-size:16px;line-height:16px;box-shadow:0 0 0 2px #1a0408,0 3px 0 #7a2c08,0 0 12px rgba(255,200,60,.65)}
+#select .stnum span{transform:skewX(12deg);display:flex;align-items:center;justify-content:center}
+#select .stname{font-family:'Galmuri11B';font-size:21px;line-height:24px;letter-spacing:0;color:#fff6dc;
+  text-shadow:2px 2px 0 #1a0408,0 0 12px rgba(255,200,60,.4),0 0 4px rgba(0,0,0,.9)}
+#select .stwave{font-family:'Galmuri11B';font-size:14px;line-height:14px;color:#7fe9ff;text-shadow:1.5px 1.5px 0 #0a1424,0 0 6px rgba(0,0,0,.85)}
+#select .stagebar.long .stname{font-size:19px;line-height:22px}
+#select .stagebar.lock .stnum{background:linear-gradient(180deg,#9aa4bc 0%,#6d7690 40%,#3d4458 100%);box-shadow:0 0 0 2px #1a0408,0 3px 0 #2a2f3c}
+#select .stagebar.lock .stname{color:#93a0b8;text-shadow:2px 2px 0 #10131d}
+#select .stagebar.lock .stwave{color:#8fa4b8}
+@keyframes selShake{0%,100%{transform:translateX(0)}25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+#select .stagebar.shake{animation:selShake .2s steps(2) 2}
+/* 1~7 점 인디케이터 */
+#select .dots{position:absolute;left:0;top:754px;width:393px;height:12px;display:flex;align-items:center;justify-content:center;gap:7px}
+#select .ddot{display:block;width:7px;height:7px;transform:rotate(45deg);background:#5a4830;box-shadow:0 0 0 1.5px #14090a}
+#select .ddot.on{width:18px;background:linear-gradient(180deg,#fff3b0 0%,#ffc233 55%,#f08a14 100%);box-shadow:0 0 0 1.5px #14090a,0 0 10px rgba(255,200,60,.95)}
+/* 아케이드 출격 버튼 */
+#select .glowring{position:absolute;left:8px;top:764px;width:377px;height:92px;border-radius:14px;pointer-events:none;
+  background:radial-gradient(58% 58% at 50% 50%,rgba(255,190,60,.34),rgba(255,190,60,0) 72%)}
+.b-go{left:24px;top:778px;width:345px;height:64px;gap:12px;font-size:32px;line-height:32px;letter-spacing:3px;padding-left:6px;
+  text-shadow:0 2px 0 rgba(255,255,255,.55)}
+.b-go .ic{width:27px;height:27px}
+.b-go .btxt{display:inline-block}
+
+/* ── 도움말 모달 (타이틀·선택 공용 · 기존 4줄 조작/취소/연쇄/기폭 안내) ── */
+.hrows{margin-top:10px}
+.hrows .hr{display:block;font-family:'Galmuri11';font-size:11px;line-height:16px;color:#d9e6ff;margin-top:8px;white-space:normal;text-align:left}
+.hrows .hr:first-child{margin-top:0}
+.hrows .hr b{font-family:'Galmuri11B';color:#ffd24a}
+.hrows .hr .k{display:inline-block;font-family:'Galmuri11B';font-size:9px;line-height:9px;padding:3px 5px 2px;margin-right:5px;color:#04141f;background:#59e6ff;vertical-align:1px}
 
 /* 영구 강화 행 */
 .mrow{display:flex;align-items:center;gap:8px;margin-top:8px;padding:7px 8px;background:linear-gradient(180deg,#161d3a,#0b1024);
@@ -354,39 +519,170 @@ body{font-family:'Galmuri11',monospace;-webkit-font-smoothing:none}
     </div>
   </div>
 
-  <!-- ════════════ 타이틀 ════════════ -->
+  <!-- ════════════ 타이틀 v4 (아케이드 엠블럼 · 풀블리드 16비트 키아트) ════════════ -->
   <div id="title">
-    <img class="tbg" id="titleBg" alt="">
-    <div class="tgrade"></div>
-    <div class="ttop">
-      <div class="tlogo">
-        <div class="tlogo-row"><span id="titleBolt"></span><em>일섬</em></div>
-        <div class="tlogo-sub">1초의 칼날</div>
-      </div>
-      <div class="trec">
-        <div class="panel rec">
-          <div class="lbl cyan">최고 점수</div>
-          <div class="val ol" id="bestVal">0</div>
+    <img class="tbg px" id="titleBg" alt="">
+    <div class="topscrim"></div>
+    <div class="vig"></div>
+
+    <!-- 일섬 엠블럼: 뒤편 카타나 일섬 궤적 + 각진 금빛 문자 + 앞을 가로지르는 섬광 -->
+    <div class="emblem" id="emblem">
+      <svg class="layer back" viewBox="0 0 393 176" aria-hidden="true">
+        <defs>
+          <linearGradient id="arcG" x1="0" y1="1" x2="1" y2="0">
+            <stop offset="0" stop-color="#ff3a12" stop-opacity="0"/>
+            <stop offset="0.18" stop-color="#ff5a1e" stop-opacity="0.55"/>
+            <stop offset="0.5" stop-color="#ffb42e" stop-opacity="0.95"/>
+            <stop offset="0.82" stop-color="#fff6c8" stop-opacity="1"/>
+            <stop offset="1" stop-color="#ffffff" stop-opacity="0.9"/>
+          </linearGradient>
+          <linearGradient id="arcH" x1="0" y1="1" x2="1" y2="0">
+            <stop offset="0" stop-color="#ffd24a" stop-opacity="0"/>
+            <stop offset="0.4" stop-color="#ffe27a" stop-opacity="0.8"/>
+            <stop offset="1" stop-color="#fffbe0" stop-opacity="1"/>
+          </linearGradient>
+          <radialGradient id="embGlow" cx="0.5" cy="0.5" r="0.5">
+            <stop offset="0" stop-color="#ff5a1e" stop-opacity="0.55"/>
+            <stop offset="0.55" stop-color="#c21a0c" stop-opacity="0.25"/>
+            <stop offset="1" stop-color="#7a0c10" stop-opacity="0"/>
+          </radialGradient>
+          <filter id="fblur6" x="-20%" y="-40%" width="140%" height="180%"><feGaussianBlur stdDeviation="6"/></filter>
+          <filter id="fblur2" x="-20%" y="-40%" width="140%" height="180%"><feGaussianBlur stdDeviation="2"/></filter>
+        </defs>
+        <ellipse cx="196" cy="92" rx="200" ry="86" fill="url(#embGlow)"/>
+        <path d="M 6 164 Q 200 172 390 10 Q 206 132 12 134 Z" fill="url(#arcG)" filter="url(#fblur6)" opacity="0.85"/>
+        <path d="M 8 158 Q 200 162 389 14 Q 204 124 14 132 Z" fill="url(#arcG)"/>
+        <path d="M 18 148 Q 198 146 380 22 Q 204 120 24 130 Z" fill="url(#arcH)" opacity="0.8" filter="url(#fblur2)"/>
+        <g shape-rendering="crispEdges" fill="#ffe27a">
+          <rect x="34" y="112" width="3" height="3"/><rect x="46" y="96" width="2" height="2"/>
+          <rect x="354" y="36" width="3" height="3"/><rect x="338" y="54" width="2" height="2"/>
+          <rect x="368" y="70" width="2" height="2"/><rect x="22" y="86" width="2" height="2"/>
+        </g>
+      </svg>
+
+      <div class="word">
+        <div class="wrot">
+          <div class="wtxt">
+            <span class="w-glow">일섬</span><span class="w-deep">일섬</span><span class="w-crim">일섬</span><span class="w-out">일섬</span><span class="w-gold">일섬</span><span class="w-fill">일섬</span>
+          </div>
         </div>
-        <div class="soulrow"><span id="soulGem"></span><span>영혼석</span><b id="soulVal">0</b></div>
+      </div>
+
+      <svg class="layer front" viewBox="0 0 393 176" aria-hidden="true">
+        <defs>
+          <linearGradient id="slG" gradientUnits="userSpaceOnUse" x1="6" y1="156" x2="388" y2="16">
+            <stop offset="0" stop-color="#ffffff" stop-opacity="0"/>
+            <stop offset="0.08" stop-color="#9fe8ff" stop-opacity="0.95"/>
+            <stop offset="0.36" stop-color="#ffffff" stop-opacity="1"/>
+            <stop offset="0.66" stop-color="#fff2a8" stop-opacity="1"/>
+            <stop offset="0.9" stop-color="#ffb02e" stop-opacity="0.95"/>
+            <stop offset="1" stop-color="#ff7a1e" stop-opacity="0"/>
+          </linearGradient>
+          <filter id="fblur3" x="-20%" y="-60%" width="140%" height="220%"><feGaussianBlur stdDeviation="3.4"/></filter>
+          <filter id="fblur1" x="-20%" y="-60%" width="140%" height="220%"><feGaussianBlur stdDeviation="0.9"/></filter>
+        </defs>
+        <g style="mix-blend-mode:screen">
+          <path d="M 6 156 Q 197 98 388 16" fill="none" stroke="url(#slG)" stroke-width="12" filter="url(#fblur3)" opacity="0.40"/>
+          <path d="M 6 156 Q 197 98 388 16" fill="none" stroke="url(#slG)" stroke-width="3" filter="url(#fblur1)" opacity="0.9"/>
+          <path d="M 6 156 Q 197 106 388 16 Q 197 91 6 156 Z" fill="url(#slG)" opacity="0.72"/>
+          <path d="M 9 153 Q 197 97.5 385 18.5" fill="none" stroke="#ffffff" stroke-width="1.5" opacity="0.95"/>
+          <rect x="84" y="136" width="3" height="3" fill="#ffffff"/><rect x="292" y="62" width="3" height="3" fill="#ffffff"/>
+          <rect x="330" y="38" width="2" height="2" fill="#fff6c8"/><rect x="142" y="120" width="2" height="2" fill="#9fe8ff"/>
+        </g>
+      </svg>
+
+      <div class="sub">
+        <div class="subplate" id="subplate"><span id="embDia1"></span><span class="stxt rtxt">1초의 칼날</span><span id="embDia2"></span></div>
       </div>
     </div>
-    <div class="tcatch">쭉— 그어 <b>한 번에 베세요!</b></div>
-    <div class="tcards" id="tcards"></div>
-    <div class="thint" id="thint">카드를 누르면 <span>바로 출격!</span></div>
-    <div class="panel cy thowto">
-      <div class="hr"><span class="k">조작</span>누르고 끌면 <b>0.25× 슬로우</b> — 떼는 순간 궤적 따라 <b>일섬!</b></div>
-      <div class="hr"><span class="k">취소</span>잘못 그렸으면 <b>시작점으로 되돌려 떼기</b> — 조준 취소</div>
-      <div class="hr"><span class="k">연쇄</span><b>3마리 이상</b> 베면 게이지 충전 · <b>MAX</b>로 전용 필살기!</div>
-      <div class="hr"><span class="k">기폭</span>화약통·번개석은 <b>연쇄 대폭발</b> · 방패는 <b>휘어서</b> 뒤를!</div>
+
+    <!-- 하단: 검은 띠 없이 바닥 위 금빛 아케이드 버튼 -->
+    <div class="floorglow"></div>
+    <button type="button" class="tbtn btn-gold b-start" id="bStart" aria-label="게임 시작"><span id="startIcon"></span><span class="btxt">게임 시작</span></button>
+
+    <div class="slimrow" id="slimrow">
+      <button type="button" class="slim" id="metaBtn"><span id="metaIcon"></span><span class="btxt">영구 강화</span></button>
+      <button type="button" class="slim" id="bHelp"><span id="helpIconT"></span><span class="btxt">도움말</span></button>
+      <button type="button" class="slim sq" id="bSnd" aria-label="소리"><span id="sndIcon"></span></button>
     </div>
-    <div class="tstagehint" id="stageHint">도달한 스테이지를 탭하면 <b>바로 그 스테이지부터 출격!</b></div>
-    <div class="tstages" id="tstages"></div>
-    <div class="tbottom">
-      <button class="btn" id="metaBtn">영구 강화</button>
-      <button class="btn cy" id="muteBtn">소리 켜짐</button>
+
+    <div class="copy" id="copy">© 2026 흑풍동자(wins1983). All rights reserved.</div>
+  </div>
+
+  <!-- ════════════ 선택 v4 (스포트라이트 무대 · 상자 0) ════════════ -->
+  <div id="select" class="hidden">
+    <img class="selbg px" id="selBg" alt="">
+    <div class="shade"></div>
+    <div class="vig"></div>
+
+    <!-- 대각선 일섬 빛줄기 (초상화 뒤) -->
+    <div class="aura"></div>
+    <div class="beam b1"></div>
+    <div class="beam b2"></div>
+    <div class="beam b3"></div>
+
+    <!-- 상단 미니멀 바 -->
+    <div class="topbar" id="topbar">
+      <button type="button" class="tback" id="selBack"><span id="selBackIcon"></span><span class="tt">타이틀</span></button>
+      <div class="tscore" id="tScore"><span class="lb">최고</span><span class="vl" id="selBest">0</span></div>
+      <div class="tgem" id="tGem"><span id="selGem"></span><span class="n">영혼석 <span id="selSoul">0</span></span></div>
+      <button type="button" class="thelp" id="selHelp"><span id="selHelpIcon"></span><span class="tt">도움말</span></button>
     </div>
-    <div class="tcopyright">© 2026 흑풍동자(wins1983). All rights reserved.</div>
+
+    <!-- 확정 컷인: 액자 없이 누끼 그대로 크게 -->
+    <div class="cutwrap" id="cutwrap"><img class="px" id="cutinImg" alt=""></div>
+
+    <!-- 우측 무대 바닥의 실제 도트 캐릭터 (2× · 4프레임 호흡) -->
+    <div class="sprite" id="sprite">
+      <div class="cone"></div>
+      <div class="floor"></div>
+      <img class="dsprite px" id="dsprite" alt="">
+      <span class="spark sp1" id="spk1" style="left:-14px;top:34px"></span>
+      <span class="spark sp2" id="spk2" style="left:182px;top:112px"></span>
+      <span class="spark sp3" id="spk3" style="left:8px;top:-22px"></span>
+    </div>
+
+    <!-- 캐릭터명 -->
+    <div class="cname" id="cname">
+      <div class="cnrot">
+        <div class="cnline"><span class="cn-sh" id="cnSh"></span><span class="cn-out" id="cnOut"></span><span class="cn-rim" id="cnRim"></span><span class="cn-fill" id="cnFill"></span></div>
+        <div class="cnbar"></div>
+      </div>
+    </div>
+
+    <!-- 특성 -->
+    <div class="traits" id="traits">
+      <div class="trait"><span id="trDia1"></span><span class="tt" id="trTag1"></span></div>
+      <div class="trait"><span id="trDia2"></span><span class="tt" id="trTag2"></span></div>
+    </div>
+
+    <!-- MAX 필살기 -->
+    <div class="maxblk" id="maxblk">
+      <div class="maxlbl"><span id="mxStar"></span><span>MAX 필살기</span></div>
+      <div class="maxname"><span class="mn"><span class="mn-sh" id="mxSh"></span><span class="mn-out" id="mxOut"></span><span class="mn-fill" id="mxFill"></span></span></div>
+      <div class="maxsub"><span id="mxDia"></span><span id="mxSub"></span></div>
+    </div>
+
+    <!-- 스킬 -->
+    <div class="skill" id="skill"><i class="sbar"></i><span class="stxt"><span class="skn" id="skName"></span><span class="skd" id="skDesc"></span></span></div>
+
+    <!-- 5인 얼굴 사선 슬림 바 -->
+    <div class="faces" id="faces"></div>
+
+    <!-- 7스테이지 좌우 셀렉터 -->
+    <div class="stagebar" id="stagebar">
+      <button type="button" class="arrbtn" id="stPrev" aria-label="이전 스테이지"></button>
+      <div class="stcenter" id="stcenter">
+        <div class="stnum"><span id="stNum">1</span></div>
+        <span class="stname" id="stName"></span>
+        <span class="stwave" id="stWave"></span>
+      </div>
+      <button type="button" class="arrbtn" id="stNext" aria-label="다음 스테이지"></button>
+    </div>
+    <div class="dots" id="selDots"></div>
+
+    <div class="glowring"></div>
+    <button type="button" class="tbtn btn-gold b-go" id="bGo"><span id="goIcon"></span><span class="btxt" id="goTxt">출격하기!</span></button>
   </div>
 
   <!-- ════════════ 강화 선택 ════════════ -->
@@ -426,9 +722,24 @@ body{font-family:'Galmuri11',monospace;-webkit-font-smoothing:none}
       <div class="btnrow"><button class="btn wide" id="metaClose">돌아가기</button></div>
     </div>
   </div>
+  <!-- ════════════ 도움말 모달 (타이틀·선택 공용) ════════════ -->
+  <div id="helpModal" class="modal hidden">
+    <div class="mbox cy">
+      <div class="mtitle">도움말</div>
+      <div class="msub">쭉— 그어 한 번에 베는 1초의 칼날</div>
+      <div class="hrows">
+        <div class="hr"><span class="k">조작</span>누르고 끌면 <b>0.25× 슬로우</b> — 떼는 순간 궤적 따라 <b>일섬!</b></div>
+        <div class="hr"><span class="k">취소</span>잘못 그렸으면 <b>시작점으로 되돌려 떼기</b> — 조준 취소</div>
+        <div class="hr"><span class="k">연쇄</span><b>3마리 이상</b> 베면 게이지 충전 · <b>MAX</b>로 전용 필살기!</div>
+        <div class="hr"><span class="k">기폭</span>화약통·번개석은 <b>연쇄 대폭발</b> · 방패는 <b>휘어서</b> 뒤를!</div>
+      </div>
+      <div class="btnrow"><button type="button" class="btn wide" id="helpClose">닫기</button></div>
+    </div>
+  </div>
 </div></div>
 <script>
-const ASSETS = {"base":"","img":{"boss_abyss_attack_1":"assets/img/f_boss_abyss_attack_1.png","boss_abyss_attack_2":"assets/img/f_boss_abyss_attack_2.png","boss_abyss_attack_3":"assets/img/f_boss_abyss_attack_3.png","boss_abyss_attack_4":"assets/img/f_boss_abyss_attack_4.png","boss_abyss_walk_1":"assets/img/f_boss_abyss_walk_1.png","boss_abyss_walk_2":"assets/img/f_boss_abyss_walk_2.png","boss_abyss_walk_3":"assets/img/f_boss_abyss_walk_3.png","boss_abyss_walk_4":"assets/img/f_boss_abyss_walk_4.png","boss_heaven_attack_1":"assets/img/f_boss_heaven_attack_1.png","boss_heaven_attack_2":"assets/img/f_boss_heaven_attack_2.png","boss_heaven_attack_3":"assets/img/f_boss_heaven_attack_3.png","boss_heaven_attack_4":"assets/img/f_boss_heaven_attack_4.png","boss_heaven_walk_1":"assets/img/f_boss_heaven_walk_1.png","boss_heaven_walk_2":"assets/img/f_boss_heaven_walk_2.png","boss_heaven_walk_3":"assets/img/f_boss_heaven_walk_3.png","boss_heaven_walk_4":"assets/img/f_boss_heaven_walk_4.png","boss_ice_attack_1":"assets/img/f_boss_ice_attack_1.png","boss_ice_attack_2":"assets/img/f_boss_ice_attack_2.png","boss_ice_attack_3":"assets/img/f_boss_ice_attack_3.png","boss_ice_attack_4":"assets/img/f_boss_ice_attack_4.png","boss_ice_walk_1":"assets/img/f_boss_ice_walk_1.png","boss_ice_walk_2":"assets/img/f_boss_ice_walk_2.png","boss_ice_walk_3":"assets/img/f_boss_ice_walk_3.png","boss_ice_walk_4":"assets/img/f_boss_ice_walk_4.png","boss_lava_attack_1":"assets/img/f_boss_lava_attack_1.png","boss_lava_attack_2":"assets/img/f_boss_lava_attack_2.png","boss_lava_attack_3":"assets/img/f_boss_lava_attack_3.png","boss_lava_attack_4":"assets/img/f_boss_lava_attack_4.png","boss_lava_walk_1":"assets/img/f_boss_lava_walk_1.png","boss_lava_walk_2":"assets/img/f_boss_lava_walk_2.png","boss_lava_walk_3":"assets/img/f_boss_lava_walk_3.png","boss_lava_walk_4":"assets/img/f_boss_lava_walk_4.png","boss_maple_attack_1":"assets/img/f_boss_maple_attack_1.png","boss_maple_attack_2":"assets/img/f_boss_maple_attack_2.png","boss_maple_attack_3":"assets/img/f_boss_maple_attack_3.png","boss_maple_attack_4":"assets/img/f_boss_maple_attack_4.png","boss_maple_walk_1":"assets/img/f_boss_maple_walk_1.png","boss_maple_walk_2":"assets/img/f_boss_maple_walk_2.png","boss_maple_walk_3":"assets/img/f_boss_maple_walk_3.png","boss_maple_walk_4":"assets/img/f_boss_maple_walk_4.png","boss_sky_attack_1":"assets/img/f_boss_sky_attack_1.png","boss_sky_attack_2":"assets/img/f_boss_sky_attack_2.png","boss_sky_attack_3":"assets/img/f_boss_sky_attack_3.png","boss_sky_attack_4":"assets/img/f_boss_sky_attack_4.png","boss_sky_walk_1":"assets/img/f_boss_sky_walk_1.png","boss_sky_walk_2":"assets/img/f_boss_sky_walk_2.png","boss_sky_walk_3":"assets/img/f_boss_sky_walk_3.png","boss_sky_walk_4":"assets/img/f_boss_sky_walk_4.png","enemy_boss_attack_1":"assets/img/f_enemy_boss_attack_1.png","enemy_boss_attack_2":"assets/img/f_enemy_boss_attack_2.png","enemy_boss_attack_3":"assets/img/f_enemy_boss_attack_3.png","enemy_boss_attack_4":"assets/img/f_enemy_boss_attack_4.png","enemy_boss_walk_1":"assets/img/f_enemy_boss_walk_1.png","enemy_boss_walk_2":"assets/img/f_enemy_boss_walk_2.png","enemy_boss_walk_3":"assets/img/f_enemy_boss_walk_3.png","enemy_boss_walk_4":"assets/img/f_enemy_boss_walk_4.png","enemy_fire_attack_1":"assets/img/f_enemy_fire_attack_1.png","enemy_fire_attack_2":"assets/img/f_enemy_fire_attack_2.png","enemy_fire_attack_3":"assets/img/f_enemy_fire_attack_3.png","enemy_fire_attack_4":"assets/img/f_enemy_fire_attack_4.png","enemy_fire_walk_1":"assets/img/f_enemy_fire_walk_1.png","enemy_fire_walk_2":"assets/img/f_enemy_fire_walk_2.png","enemy_fire_walk_3":"assets/img/f_enemy_fire_walk_3.png","enemy_fire_walk_4":"assets/img/f_enemy_fire_walk_4.png","enemy_shield_attack_1":"assets/img/f_enemy_shield_attack_1.png","enemy_shield_attack_2":"assets/img/f_enemy_shield_attack_2.png","enemy_shield_attack_3":"assets/img/f_enemy_shield_attack_3.png","enemy_shield_attack_4":"assets/img/f_enemy_shield_attack_4.png","enemy_shield_walk_1":"assets/img/f_enemy_shield_walk_1.png","enemy_shield_walk_2":"assets/img/f_enemy_shield_walk_2.png","enemy_shield_walk_3":"assets/img/f_enemy_shield_walk_3.png","enemy_shield_walk_4":"assets/img/f_enemy_shield_walk_4.png","enemy_skeleton_attack_1":"assets/img/f_enemy_skeleton_attack_1.png","enemy_skeleton_attack_2":"assets/img/f_enemy_skeleton_attack_2.png","enemy_skeleton_attack_3":"assets/img/f_enemy_skeleton_attack_3.png","enemy_skeleton_attack_4":"assets/img/f_enemy_skeleton_attack_4.png","enemy_skeleton_walk_1":"assets/img/f_enemy_skeleton_walk_1.png","enemy_skeleton_walk_2":"assets/img/f_enemy_skeleton_walk_2.png","enemy_skeleton_walk_3":"assets/img/f_enemy_skeleton_walk_3.png","enemy_skeleton_walk_4":"assets/img/f_enemy_skeleton_walk_4.png","enemy_yokai_attack_1":"assets/img/f_enemy_yokai_attack_1.png","enemy_yokai_attack_2":"assets/img/f_enemy_yokai_attack_2.png","enemy_yokai_attack_3":"assets/img/f_enemy_yokai_attack_3.png","enemy_yokai_attack_4":"assets/img/f_enemy_yokai_attack_4.png","enemy_yokai_walk_1":"assets/img/f_enemy_yokai_walk_1.png","enemy_yokai_walk_2":"assets/img/f_enemy_yokai_walk_2.png","enemy_yokai_walk_3":"assets/img/f_enemy_yokai_walk_3.png","enemy_yokai_walk_4":"assets/img/f_enemy_yokai_walk_4.png","hero1_idle_1":"assets/img/f_hero1_idle_1.png","hero1_idle_2":"assets/img/f_hero1_idle_2.png","hero1_idle_3":"assets/img/f_hero1_idle_3.png","hero1_idle_4":"assets/img/f_hero1_idle_4.png","hero1_slash_1":"assets/img/f_hero1_slash_1.png","hero1_slash_2":"assets/img/f_hero1_slash_2.png","hero1_slash_3":"assets/img/f_hero1_slash_3.png","hero1_slash_4":"assets/img/f_hero1_slash_4.png","hero1_sprint_1":"assets/img/f_hero1_sprint_1.png","hero1_sprint_2":"assets/img/f_hero1_sprint_2.png","hero1_sprint_3":"assets/img/f_hero1_sprint_3.png","hero1_sprint_4":"assets/img/f_hero1_sprint_4.png","hero2_idle_1":"assets/img/f_hero2_idle_1.png","hero2_idle_2":"assets/img/f_hero2_idle_2.png","hero2_idle_3":"assets/img/f_hero2_idle_3.png","hero2_idle_4":"assets/img/f_hero2_idle_4.png","hero2_slash_1":"assets/img/f_hero2_slash_1.png","hero2_slash_2":"assets/img/f_hero2_slash_2.png","hero2_slash_3":"assets/img/f_hero2_slash_3.png","hero2_slash_4":"assets/img/f_hero2_slash_4.png","hero2_sprint_1":"assets/img/f_hero2_sprint_1.png","hero2_sprint_2":"assets/img/f_hero2_sprint_2.png","hero2_sprint_3":"assets/img/f_hero2_sprint_3.png","hero2_sprint_4":"assets/img/f_hero2_sprint_4.png","hero3_idle_1":"assets/img/f_hero3_idle_1.png","hero3_idle_2":"assets/img/f_hero3_idle_2.png","hero3_idle_3":"assets/img/f_hero3_idle_3.png","hero3_idle_4":"assets/img/f_hero3_idle_4.png","hero3_slash_1":"assets/img/f_hero3_slash_1.png","hero3_slash_2":"assets/img/f_hero3_slash_2.png","hero3_slash_3":"assets/img/f_hero3_slash_3.png","hero3_slash_4":"assets/img/f_hero3_slash_4.png","hero3_sprint_1":"assets/img/f_hero3_sprint_1.png","hero3_sprint_2":"assets/img/f_hero3_sprint_2.png","hero3_sprint_3":"assets/img/f_hero3_sprint_3.png","hero3_sprint_4":"assets/img/f_hero3_sprint_4.png","hero4_idle_1":"assets/img/f_hero4_idle_1.png","hero4_idle_2":"assets/img/f_hero4_idle_2.png","hero4_idle_3":"assets/img/f_hero4_idle_3.png","hero4_idle_4":"assets/img/f_hero4_idle_4.png","hero4_slash_1":"assets/img/f_hero4_slash_1.png","hero4_slash_2":"assets/img/f_hero4_slash_2.png","hero4_slash_3":"assets/img/f_hero4_slash_3.png","hero4_slash_4":"assets/img/f_hero4_slash_4.png","hero4_sprint_1":"assets/img/f_hero4_sprint_1.png","hero4_sprint_2":"assets/img/f_hero4_sprint_2.png","hero4_sprint_3":"assets/img/f_hero4_sprint_3.png","hero4_sprint_4":"assets/img/f_hero4_sprint_4.png","hero5_idle_1":"assets/img/f_hero5_idle_1.png","hero5_idle_2":"assets/img/f_hero5_idle_2.png","hero5_idle_3":"assets/img/f_hero5_idle_3.png","hero5_idle_4":"assets/img/f_hero5_idle_4.png","hero5_slash_1":"assets/img/f_hero5_slash_1.png","hero5_slash_2":"assets/img/f_hero5_slash_2.png","hero5_slash_3":"assets/img/f_hero5_slash_3.png","hero5_slash_4":"assets/img/f_hero5_slash_4.png","hero5_sprint_1":"assets/img/f_hero5_sprint_1.png","hero5_sprint_2":"assets/img/f_hero5_sprint_2.png","hero5_sprint_3":"assets/img/f_hero5_sprint_3.png","hero5_sprint_4":"assets/img/f_hero5_sprint_4.png","mob_abyss_attack_1":"assets/img/f_mob_abyss_attack_1.png","mob_abyss_attack_2":"assets/img/f_mob_abyss_attack_2.png","mob_abyss_attack_3":"assets/img/f_mob_abyss_attack_3.png","mob_abyss_attack_4":"assets/img/f_mob_abyss_attack_4.png","mob_abyss_walk_1":"assets/img/f_mob_abyss_walk_1.png","mob_abyss_walk_2":"assets/img/f_mob_abyss_walk_2.png","mob_abyss_walk_3":"assets/img/f_mob_abyss_walk_3.png","mob_abyss_walk_4":"assets/img/f_mob_abyss_walk_4.png","mob_crow_attack_1":"assets/img/f_mob_crow_attack_1.png","mob_crow_attack_2":"assets/img/f_mob_crow_attack_2.png","mob_crow_attack_3":"assets/img/f_mob_crow_attack_3.png","mob_crow_attack_4":"assets/img/f_mob_crow_attack_4.png","mob_crow_walk_1":"assets/img/f_mob_crow_walk_1.png","mob_crow_walk_2":"assets/img/f_mob_crow_walk_2.png","mob_crow_walk_3":"assets/img/f_mob_crow_walk_3.png","mob_crow_walk_4":"assets/img/f_mob_crow_walk_4.png","mob_frost_attack_1":"assets/img/f_mob_frost_attack_1.png","mob_frost_attack_2":"assets/img/f_mob_frost_attack_2.png","mob_frost_attack_3":"assets/img/f_mob_frost_attack_3.png","mob_frost_attack_4":"assets/img/f_mob_frost_attack_4.png","mob_frost_walk_1":"assets/img/f_mob_frost_walk_1.png","mob_frost_walk_2":"assets/img/f_mob_frost_walk_2.png","mob_frost_walk_3":"assets/img/f_mob_frost_walk_3.png","mob_frost_walk_4":"assets/img/f_mob_frost_walk_4.png","mob_golem_attack_1":"assets/img/f_mob_golem_attack_1.png","mob_golem_attack_2":"assets/img/f_mob_golem_attack_2.png","mob_golem_attack_3":"assets/img/f_mob_golem_attack_3.png","mob_golem_attack_4":"assets/img/f_mob_golem_attack_4.png","mob_golem_walk_1":"assets/img/f_mob_golem_walk_1.png","mob_golem_walk_2":"assets/img/f_mob_golem_walk_2.png","mob_golem_walk_3":"assets/img/f_mob_golem_walk_3.png","mob_golem_walk_4":"assets/img/f_mob_golem_walk_4.png","mob_heaven_attack_1":"assets/img/f_mob_heaven_attack_1.png","mob_heaven_attack_2":"assets/img/f_mob_heaven_attack_2.png","mob_heaven_attack_3":"assets/img/f_mob_heaven_attack_3.png","mob_heaven_attack_4":"assets/img/f_mob_heaven_attack_4.png","mob_heaven_walk_1":"assets/img/f_mob_heaven_walk_1.png","mob_heaven_walk_2":"assets/img/f_mob_heaven_walk_2.png","mob_heaven_walk_3":"assets/img/f_mob_heaven_walk_3.png","mob_heaven_walk_4":"assets/img/f_mob_heaven_walk_4.png","mob_ronin_attack_1":"assets/img/f_mob_ronin_attack_1.png","mob_ronin_attack_2":"assets/img/f_mob_ronin_attack_2.png","mob_ronin_attack_3":"assets/img/f_mob_ronin_attack_3.png","mob_ronin_attack_4":"assets/img/f_mob_ronin_attack_4.png","mob_ronin_walk_1":"assets/img/f_mob_ronin_walk_1.png","mob_ronin_walk_2":"assets/img/f_mob_ronin_walk_2.png","mob_ronin_walk_3":"assets/img/f_mob_ronin_walk_3.png","mob_ronin_walk_4":"assets/img/f_mob_ronin_walk_4.png","mob_sky_attack_1":"assets/img/f_mob_sky_attack_1.png","mob_sky_attack_2":"assets/img/f_mob_sky_attack_2.png","mob_sky_attack_3":"assets/img/f_mob_sky_attack_3.png","mob_sky_attack_4":"assets/img/f_mob_sky_attack_4.png","mob_sky_walk_1":"assets/img/f_mob_sky_walk_1.png","mob_sky_walk_2":"assets/img/f_mob_sky_walk_2.png","mob_sky_walk_3":"assets/img/f_mob_sky_walk_3.png","mob_sky_walk_4":"assets/img/f_mob_sky_walk_4.png","bg_abyss":"assets/img/bg_abyss.png","bg_arena":"assets/img/bg_arena.png","bg_heaven":"assets/img/bg_heaven.png","bg_ice":"assets/img/bg_ice.png","bg_lava":"assets/img/bg_lava.png","bg_maple":"assets/img/bg_maple.png","bg_sky":"assets/img/bg_sky.png","cutin_hero1":"assets/img/cutin_hero1.png","cutin_hero2":"assets/img/cutin_hero2.png","cutin_hero3":"assets/img/cutin_hero3.png","cutin_hero4":"assets/img/cutin_hero4.png","cutin_hero5":"assets/img/cutin_hero5.png","prop_barrel":"assets/img/prop_barrel.png","prop_stone":"assets/img/prop_stone.png"},"snd":{"bgm_abyss":"assets/snd/bgm_abyss.mp3","bgm_arena":"assets/snd/bgm_arena.mp3","bgm_heaven":"assets/snd/bgm_heaven.mp3","bgm_ice":"assets/snd/bgm_ice.mp3","bgm_lava":"assets/snd/bgm_lava.mp3","bgm_maple":"assets/snd/bgm_maple.mp3","bgm_sky":"assets/snd/bgm_sky.mp3","bgm_title":"assets/snd/bgm_title.mp3","v_bushi_hurt":"assets/snd/v_bushi_hurt.mp3","v_bushi_max":"assets/snd/v_bushi_max.mp3","v_bushi_slash1":"assets/snd/v_bushi_slash1.mp3","v_bushi_slash2":"assets/snd/v_bushi_slash2.mp3","v_bushi_slash3":"assets/snd/v_bushi_slash3.mp3","v_bushi_start":"assets/snd/v_bushi_start.mp3","v_kensei_hurt":"assets/snd/v_kensei_hurt.mp3","v_kensei_max":"assets/snd/v_kensei_max.mp3","v_kensei_slash1":"assets/snd/v_kensei_slash1.mp3","v_kensei_slash2":"assets/snd/v_kensei_slash2.mp3","v_kensei_slash3":"assets/snd/v_kensei_slash3.mp3","v_kensei_start":"assets/snd/v_kensei_start.mp3","v_knight_hurt":"assets/snd/v_knight_hurt.mp3","v_knight_max":"assets/snd/v_knight_max.mp3","v_knight_slash1":"assets/snd/v_knight_slash1.mp3","v_knight_slash2":"assets/snd/v_knight_slash2.mp3","v_knight_slash3":"assets/snd/v_knight_slash3.mp3","v_knight_start":"assets/snd/v_knight_start.mp3","v_mage_hurt":"assets/snd/v_mage_hurt.mp3","v_mage_max":"assets/snd/v_mage_max.mp3","v_mage_slash1":"assets/snd/v_mage_slash1.mp3","v_mage_slash2":"assets/snd/v_mage_slash2.mp3","v_mage_slash3":"assets/snd/v_mage_slash3.mp3","v_mage_start":"assets/snd/v_mage_start.mp3","v_ninja_hurt":"assets/snd/v_ninja_hurt.mp3","v_ninja_max":"assets/snd/v_ninja_max.mp3","v_ninja_slash1":"assets/snd/v_ninja_slash1.mp3","v_ninja_slash2":"assets/snd/v_ninja_slash2.mp3","v_ninja_slash3":"assets/snd/v_ninja_slash3.mp3","v_ninja_start":"assets/snd/v_ninja_start.mp3"},"anc":{"boss_abyss_attack_1":0.409,"boss_abyss_attack_2":0.434,"boss_abyss_attack_3":0.614,"boss_abyss_attack_4":0.618,"boss_abyss_walk_1":0.617,"boss_abyss_walk_2":0.511,"boss_abyss_walk_3":0.536,"boss_abyss_walk_4":0.544,"boss_heaven_attack_1":0.44,"boss_heaven_attack_2":0.369,"boss_heaven_attack_3":0.617,"boss_heaven_attack_4":0.358,"boss_heaven_walk_1":0.543,"boss_heaven_walk_2":0.553,"boss_heaven_walk_3":0.543,"boss_heaven_walk_4":0.517,"boss_ice_attack_1":0.535,"boss_ice_attack_2":0.479,"boss_ice_attack_3":0.489,"boss_ice_attack_4":0.394,"boss_ice_walk_1":0.557,"boss_ice_walk_2":0.506,"boss_ice_walk_3":0.56,"boss_ice_walk_4":0.54,"boss_lava_attack_1":0.353,"boss_lava_attack_2":0.417,"boss_lava_attack_3":0.564,"boss_lava_attack_4":0.394,"boss_lava_walk_1":0.577,"boss_lava_walk_2":0.596,"boss_lava_walk_3":0.675,"boss_lava_walk_4":0.575,"boss_maple_attack_1":0.499,"boss_maple_attack_2":0.376,"boss_maple_attack_3":0.625,"boss_maple_attack_4":0.411,"boss_maple_walk_1":0.532,"boss_maple_walk_2":0.537,"boss_maple_walk_3":0.559,"boss_maple_walk_4":0.547,"boss_sky_attack_1":0.59,"boss_sky_attack_2":0.587,"boss_sky_attack_3":0.639,"boss_sky_attack_4":0.289,"boss_sky_walk_1":0.452,"boss_sky_walk_2":0.426,"boss_sky_walk_3":0.509,"boss_sky_walk_4":0.439,"enemy_boss_attack_1":0.488,"enemy_boss_attack_2":0.521,"enemy_boss_attack_3":0.601,"enemy_boss_attack_4":0.473,"enemy_boss_walk_1":0.499,"enemy_boss_walk_2":0.574,"enemy_boss_walk_3":0.54,"enemy_boss_walk_4":0.5,"enemy_fire_attack_1":0.392,"enemy_fire_attack_2":0.43,"enemy_fire_attack_3":0.295,"enemy_fire_attack_4":0.182,"enemy_fire_walk_1":0.353,"enemy_fire_walk_2":0.335,"enemy_fire_walk_3":0.335,"enemy_fire_walk_4":0.416,"enemy_shield_attack_1":0.556,"enemy_shield_attack_2":0.592,"enemy_shield_attack_3":0.649,"enemy_shield_attack_4":0.589,"enemy_shield_walk_1":0.542,"enemy_shield_walk_2":0.592,"enemy_shield_walk_3":0.543,"enemy_shield_walk_4":0.595,"enemy_skeleton_attack_1":0.542,"enemy_skeleton_attack_2":0.544,"enemy_skeleton_attack_3":0.666,"enemy_skeleton_attack_4":0.671,"enemy_skeleton_walk_1":0.503,"enemy_skeleton_walk_2":0.526,"enemy_skeleton_walk_3":0.52,"enemy_skeleton_walk_4":0.448,"enemy_yokai_attack_1":0.396,"enemy_yokai_attack_2":0.438,"enemy_yokai_attack_3":0.656,"enemy_yokai_attack_4":0.445,"enemy_yokai_walk_1":0.567,"enemy_yokai_walk_2":0.63,"enemy_yokai_walk_3":0.624,"enemy_yokai_walk_4":0.554,"hero1_idle_1":0.477,"hero1_idle_2":0.467,"hero1_idle_3":0.473,"hero1_idle_4":0.476,"hero1_slash_1":0.623,"hero1_slash_2":0.347,"hero1_slash_3":0.318,"hero1_slash_4":0.313,"hero1_sprint_1":0.855,"hero1_sprint_2":0.833,"hero1_sprint_3":0.215,"hero1_sprint_4":0.302,"hero2_idle_1":0.531,"hero2_idle_2":0.543,"hero2_idle_3":0.544,"hero2_idle_4":0.535,"hero2_slash_1":0.675,"hero2_slash_2":0.6,"hero2_slash_3":0.397,"hero2_slash_4":0.416,"hero2_sprint_1":0.308,"hero2_sprint_2":0.325,"hero2_sprint_3":0.889,"hero2_sprint_4":0.26,"hero3_idle_1":0.5,"hero3_idle_2":0.51,"hero3_idle_3":0.502,"hero3_idle_4":0.499,"hero3_slash_1":0.575,"hero3_slash_2":0.367,"hero3_slash_3":0.411,"hero3_slash_4":0.501,"hero3_sprint_1":0.284,"hero3_sprint_2":0.185,"hero3_sprint_3":0.098,"hero3_sprint_4":0.838,"hero4_idle_1":0.338,"hero4_idle_2":0.338,"hero4_idle_3":0.342,"hero4_idle_4":0.33,"hero4_slash_1":0.647,"hero4_slash_2":0.274,"hero4_slash_3":0.276,"hero4_slash_4":0.274,"hero4_sprint_1":0.684,"hero4_sprint_2":0.238,"hero4_sprint_3":0.27,"hero4_sprint_4":0.705,"hero5_idle_1":0.547,"hero5_idle_2":0.556,"hero5_idle_3":0.504,"hero5_idle_4":0.553,"hero5_slash_1":0.537,"hero5_slash_2":0.326,"hero5_slash_3":0.461,"hero5_slash_4":0.482,"hero5_sprint_1":0.408,"hero5_sprint_2":0.46,"hero5_sprint_3":0.532,"hero5_sprint_4":0.408,"mob_abyss_attack_1":0.515,"mob_abyss_attack_2":0.6,"mob_abyss_attack_3":0.578,"mob_abyss_attack_4":0.555,"mob_abyss_walk_1":0.443,"mob_abyss_walk_2":0.545,"mob_abyss_walk_3":0.53,"mob_abyss_walk_4":0.542,"mob_crow_attack_1":0.578,"mob_crow_attack_2":0.488,"mob_crow_attack_3":0.494,"mob_crow_attack_4":0.452,"mob_crow_walk_1":0.409,"mob_crow_walk_2":0.707,"mob_crow_walk_3":0.703,"mob_crow_walk_4":0.415,"mob_frost_attack_1":0.538,"mob_frost_attack_2":0.554,"mob_frost_attack_3":0.553,"mob_frost_attack_4":0.621,"mob_frost_walk_1":0.474,"mob_frost_walk_2":0.548,"mob_frost_walk_3":0.431,"mob_frost_walk_4":0.508,"mob_golem_attack_1":0.569,"mob_golem_attack_2":0.566,"mob_golem_attack_3":0.609,"mob_golem_attack_4":0.417,"mob_golem_walk_1":0.518,"mob_golem_walk_2":0.537,"mob_golem_walk_3":0.526,"mob_golem_walk_4":0.526,"mob_heaven_attack_1":0.468,"mob_heaven_attack_2":0.459,"mob_heaven_attack_3":0.584,"mob_heaven_attack_4":0.564,"mob_heaven_walk_1":0.452,"mob_heaven_walk_2":0.482,"mob_heaven_walk_3":0.45,"mob_heaven_walk_4":0.461,"mob_ronin_attack_1":0.466,"mob_ronin_attack_2":0.556,"mob_ronin_attack_3":0.653,"mob_ronin_attack_4":0.658,"mob_ronin_walk_1":0.494,"mob_ronin_walk_2":0.575,"mob_ronin_walk_3":0.462,"mob_ronin_walk_4":0.482,"mob_sky_attack_1":0.522,"mob_sky_attack_2":0.576,"mob_sky_attack_3":0.645,"mob_sky_attack_4":0.636,"mob_sky_walk_1":0.488,"mob_sky_walk_2":0.527,"mob_sky_walk_3":0.486,"mob_sky_walk_4":0.502}};
+
+const ASSETS = {"base":"","img":{"boss_abyss_attack_1":"assets/img/f_boss_abyss_attack_1.png","boss_abyss_attack_2":"assets/img/f_boss_abyss_attack_2.png","boss_abyss_attack_3":"assets/img/f_boss_abyss_attack_3.png","boss_abyss_attack_4":"assets/img/f_boss_abyss_attack_4.png","boss_abyss_walk_1":"assets/img/f_boss_abyss_walk_1.png","boss_abyss_walk_2":"assets/img/f_boss_abyss_walk_2.png","boss_abyss_walk_3":"assets/img/f_boss_abyss_walk_3.png","boss_abyss_walk_4":"assets/img/f_boss_abyss_walk_4.png","boss_heaven_attack_1":"assets/img/f_boss_heaven_attack_1.png","boss_heaven_attack_2":"assets/img/f_boss_heaven_attack_2.png","boss_heaven_attack_3":"assets/img/f_boss_heaven_attack_3.png","boss_heaven_attack_4":"assets/img/f_boss_heaven_attack_4.png","boss_heaven_walk_1":"assets/img/f_boss_heaven_walk_1.png","boss_heaven_walk_2":"assets/img/f_boss_heaven_walk_2.png","boss_heaven_walk_3":"assets/img/f_boss_heaven_walk_3.png","boss_heaven_walk_4":"assets/img/f_boss_heaven_walk_4.png","boss_ice_attack_1":"assets/img/f_boss_ice_attack_1.png","boss_ice_attack_2":"assets/img/f_boss_ice_attack_2.png","boss_ice_attack_3":"assets/img/f_boss_ice_attack_3.png","boss_ice_attack_4":"assets/img/f_boss_ice_attack_4.png","boss_ice_walk_1":"assets/img/f_boss_ice_walk_1.png","boss_ice_walk_2":"assets/img/f_boss_ice_walk_2.png","boss_ice_walk_3":"assets/img/f_boss_ice_walk_3.png","boss_ice_walk_4":"assets/img/f_boss_ice_walk_4.png","boss_lava_attack_1":"assets/img/f_boss_lava_attack_1.png","boss_lava_attack_2":"assets/img/f_boss_lava_attack_2.png","boss_lava_attack_3":"assets/img/f_boss_lava_attack_3.png","boss_lava_attack_4":"assets/img/f_boss_lava_attack_4.png","boss_lava_walk_1":"assets/img/f_boss_lava_walk_1.png","boss_lava_walk_2":"assets/img/f_boss_lava_walk_2.png","boss_lava_walk_3":"assets/img/f_boss_lava_walk_3.png","boss_lava_walk_4":"assets/img/f_boss_lava_walk_4.png","boss_maple_attack_1":"assets/img/f_boss_maple_attack_1.png","boss_maple_attack_2":"assets/img/f_boss_maple_attack_2.png","boss_maple_attack_3":"assets/img/f_boss_maple_attack_3.png","boss_maple_attack_4":"assets/img/f_boss_maple_attack_4.png","boss_maple_walk_1":"assets/img/f_boss_maple_walk_1.png","boss_maple_walk_2":"assets/img/f_boss_maple_walk_2.png","boss_maple_walk_3":"assets/img/f_boss_maple_walk_3.png","boss_maple_walk_4":"assets/img/f_boss_maple_walk_4.png","boss_sky_attack_1":"assets/img/f_boss_sky_attack_1.png","boss_sky_attack_2":"assets/img/f_boss_sky_attack_2.png","boss_sky_attack_3":"assets/img/f_boss_sky_attack_3.png","boss_sky_attack_4":"assets/img/f_boss_sky_attack_4.png","boss_sky_walk_1":"assets/img/f_boss_sky_walk_1.png","boss_sky_walk_2":"assets/img/f_boss_sky_walk_2.png","boss_sky_walk_3":"assets/img/f_boss_sky_walk_3.png","boss_sky_walk_4":"assets/img/f_boss_sky_walk_4.png","enemy_boss_attack_1":"assets/img/f_enemy_boss_attack_1.png","enemy_boss_attack_2":"assets/img/f_enemy_boss_attack_2.png","enemy_boss_attack_3":"assets/img/f_enemy_boss_attack_3.png","enemy_boss_attack_4":"assets/img/f_enemy_boss_attack_4.png","enemy_boss_walk_1":"assets/img/f_enemy_boss_walk_1.png","enemy_boss_walk_2":"assets/img/f_enemy_boss_walk_2.png","enemy_boss_walk_3":"assets/img/f_enemy_boss_walk_3.png","enemy_boss_walk_4":"assets/img/f_enemy_boss_walk_4.png","enemy_fire_attack_1":"assets/img/f_enemy_fire_attack_1.png","enemy_fire_attack_2":"assets/img/f_enemy_fire_attack_2.png","enemy_fire_attack_3":"assets/img/f_enemy_fire_attack_3.png","enemy_fire_attack_4":"assets/img/f_enemy_fire_attack_4.png","enemy_fire_walk_1":"assets/img/f_enemy_fire_walk_1.png","enemy_fire_walk_2":"assets/img/f_enemy_fire_walk_2.png","enemy_fire_walk_3":"assets/img/f_enemy_fire_walk_3.png","enemy_fire_walk_4":"assets/img/f_enemy_fire_walk_4.png","enemy_shield_attack_1":"assets/img/f_enemy_shield_attack_1.png","enemy_shield_attack_2":"assets/img/f_enemy_shield_attack_2.png","enemy_shield_attack_3":"assets/img/f_enemy_shield_attack_3.png","enemy_shield_attack_4":"assets/img/f_enemy_shield_attack_4.png","enemy_shield_walk_1":"assets/img/f_enemy_shield_walk_1.png","enemy_shield_walk_2":"assets/img/f_enemy_shield_walk_2.png","enemy_shield_walk_3":"assets/img/f_enemy_shield_walk_3.png","enemy_shield_walk_4":"assets/img/f_enemy_shield_walk_4.png","enemy_skeleton_attack_1":"assets/img/f_enemy_skeleton_attack_1.png","enemy_skeleton_attack_2":"assets/img/f_enemy_skeleton_attack_2.png","enemy_skeleton_attack_3":"assets/img/f_enemy_skeleton_attack_3.png","enemy_skeleton_attack_4":"assets/img/f_enemy_skeleton_attack_4.png","enemy_skeleton_walk_1":"assets/img/f_enemy_skeleton_walk_1.png","enemy_skeleton_walk_2":"assets/img/f_enemy_skeleton_walk_2.png","enemy_skeleton_walk_3":"assets/img/f_enemy_skeleton_walk_3.png","enemy_skeleton_walk_4":"assets/img/f_enemy_skeleton_walk_4.png","enemy_yokai_attack_1":"assets/img/f_enemy_yokai_attack_1.png","enemy_yokai_attack_2":"assets/img/f_enemy_yokai_attack_2.png","enemy_yokai_attack_3":"assets/img/f_enemy_yokai_attack_3.png","enemy_yokai_attack_4":"assets/img/f_enemy_yokai_attack_4.png","enemy_yokai_walk_1":"assets/img/f_enemy_yokai_walk_1.png","enemy_yokai_walk_2":"assets/img/f_enemy_yokai_walk_2.png","enemy_yokai_walk_3":"assets/img/f_enemy_yokai_walk_3.png","enemy_yokai_walk_4":"assets/img/f_enemy_yokai_walk_4.png","hero1_idle_1":"assets/img/f_hero1_idle_1.png","hero1_idle_2":"assets/img/f_hero1_idle_2.png","hero1_idle_3":"assets/img/f_hero1_idle_3.png","hero1_idle_4":"assets/img/f_hero1_idle_4.png","hero1_slash_1":"assets/img/f_hero1_slash_1.png","hero1_slash_2":"assets/img/f_hero1_slash_2.png","hero1_slash_3":"assets/img/f_hero1_slash_3.png","hero1_slash_4":"assets/img/f_hero1_slash_4.png","hero1_sprint_1":"assets/img/f_hero1_sprint_1.png","hero1_sprint_2":"assets/img/f_hero1_sprint_2.png","hero1_sprint_3":"assets/img/f_hero1_sprint_3.png","hero1_sprint_4":"assets/img/f_hero1_sprint_4.png","hero2_idle_1":"assets/img/f_hero2_idle_1.png","hero2_idle_2":"assets/img/f_hero2_idle_2.png","hero2_idle_3":"assets/img/f_hero2_idle_3.png","hero2_idle_4":"assets/img/f_hero2_idle_4.png","hero2_slash_1":"assets/img/f_hero2_slash_1.png","hero2_slash_2":"assets/img/f_hero2_slash_2.png","hero2_slash_3":"assets/img/f_hero2_slash_3.png","hero2_slash_4":"assets/img/f_hero2_slash_4.png","hero2_sprint_1":"assets/img/f_hero2_sprint_1.png","hero2_sprint_2":"assets/img/f_hero2_sprint_2.png","hero2_sprint_3":"assets/img/f_hero2_sprint_3.png","hero2_sprint_4":"assets/img/f_hero2_sprint_4.png","hero3_idle_1":"assets/img/f_hero3_idle_1.png","hero3_idle_2":"assets/img/f_hero3_idle_2.png","hero3_idle_3":"assets/img/f_hero3_idle_3.png","hero3_idle_4":"assets/img/f_hero3_idle_4.png","hero3_slash_1":"assets/img/f_hero3_slash_1.png","hero3_slash_2":"assets/img/f_hero3_slash_2.png","hero3_slash_3":"assets/img/f_hero3_slash_3.png","hero3_slash_4":"assets/img/f_hero3_slash_4.png","hero3_sprint_1":"assets/img/f_hero3_sprint_1.png","hero3_sprint_2":"assets/img/f_hero3_sprint_2.png","hero3_sprint_3":"assets/img/f_hero3_sprint_3.png","hero3_sprint_4":"assets/img/f_hero3_sprint_4.png","hero4_idle_1":"assets/img/f_hero4_idle_1.png","hero4_idle_2":"assets/img/f_hero4_idle_2.png","hero4_idle_3":"assets/img/f_hero4_idle_3.png","hero4_idle_4":"assets/img/f_hero4_idle_4.png","hero4_slash_1":"assets/img/f_hero4_slash_1.png","hero4_slash_2":"assets/img/f_hero4_slash_2.png","hero4_slash_3":"assets/img/f_hero4_slash_3.png","hero4_slash_4":"assets/img/f_hero4_slash_4.png","hero4_sprint_1":"assets/img/f_hero4_sprint_1.png","hero4_sprint_2":"assets/img/f_hero4_sprint_2.png","hero4_sprint_3":"assets/img/f_hero4_sprint_3.png","hero4_sprint_4":"assets/img/f_hero4_sprint_4.png","hero5_idle_1":"assets/img/f_hero5_idle_1.png","hero5_idle_2":"assets/img/f_hero5_idle_2.png","hero5_idle_3":"assets/img/f_hero5_idle_3.png","hero5_idle_4":"assets/img/f_hero5_idle_4.png","hero5_slash_1":"assets/img/f_hero5_slash_1.png","hero5_slash_2":"assets/img/f_hero5_slash_2.png","hero5_slash_3":"assets/img/f_hero5_slash_3.png","hero5_slash_4":"assets/img/f_hero5_slash_4.png","hero5_sprint_1":"assets/img/f_hero5_sprint_1.png","hero5_sprint_2":"assets/img/f_hero5_sprint_2.png","hero5_sprint_3":"assets/img/f_hero5_sprint_3.png","hero5_sprint_4":"assets/img/f_hero5_sprint_4.png","mob_abyss_attack_1":"assets/img/f_mob_abyss_attack_1.png","mob_abyss_attack_2":"assets/img/f_mob_abyss_attack_2.png","mob_abyss_attack_3":"assets/img/f_mob_abyss_attack_3.png","mob_abyss_attack_4":"assets/img/f_mob_abyss_attack_4.png","mob_abyss_walk_1":"assets/img/f_mob_abyss_walk_1.png","mob_abyss_walk_2":"assets/img/f_mob_abyss_walk_2.png","mob_abyss_walk_3":"assets/img/f_mob_abyss_walk_3.png","mob_abyss_walk_4":"assets/img/f_mob_abyss_walk_4.png","mob_crow_attack_1":"assets/img/f_mob_crow_attack_1.png","mob_crow_attack_2":"assets/img/f_mob_crow_attack_2.png","mob_crow_attack_3":"assets/img/f_mob_crow_attack_3.png","mob_crow_attack_4":"assets/img/f_mob_crow_attack_4.png","mob_crow_walk_1":"assets/img/f_mob_crow_walk_1.png","mob_crow_walk_2":"assets/img/f_mob_crow_walk_2.png","mob_crow_walk_3":"assets/img/f_mob_crow_walk_3.png","mob_crow_walk_4":"assets/img/f_mob_crow_walk_4.png","mob_frost_attack_1":"assets/img/f_mob_frost_attack_1.png","mob_frost_attack_2":"assets/img/f_mob_frost_attack_2.png","mob_frost_attack_3":"assets/img/f_mob_frost_attack_3.png","mob_frost_attack_4":"assets/img/f_mob_frost_attack_4.png","mob_frost_walk_1":"assets/img/f_mob_frost_walk_1.png","mob_frost_walk_2":"assets/img/f_mob_frost_walk_2.png","mob_frost_walk_3":"assets/img/f_mob_frost_walk_3.png","mob_frost_walk_4":"assets/img/f_mob_frost_walk_4.png","mob_golem_attack_1":"assets/img/f_mob_golem_attack_1.png","mob_golem_attack_2":"assets/img/f_mob_golem_attack_2.png","mob_golem_attack_3":"assets/img/f_mob_golem_attack_3.png","mob_golem_attack_4":"assets/img/f_mob_golem_attack_4.png","mob_golem_walk_1":"assets/img/f_mob_golem_walk_1.png","mob_golem_walk_2":"assets/img/f_mob_golem_walk_2.png","mob_golem_walk_3":"assets/img/f_mob_golem_walk_3.png","mob_golem_walk_4":"assets/img/f_mob_golem_walk_4.png","mob_heaven_attack_1":"assets/img/f_mob_heaven_attack_1.png","mob_heaven_attack_2":"assets/img/f_mob_heaven_attack_2.png","mob_heaven_attack_3":"assets/img/f_mob_heaven_attack_3.png","mob_heaven_attack_4":"assets/img/f_mob_heaven_attack_4.png","mob_heaven_walk_1":"assets/img/f_mob_heaven_walk_1.png","mob_heaven_walk_2":"assets/img/f_mob_heaven_walk_2.png","mob_heaven_walk_3":"assets/img/f_mob_heaven_walk_3.png","mob_heaven_walk_4":"assets/img/f_mob_heaven_walk_4.png","mob_ronin_attack_1":"assets/img/f_mob_ronin_attack_1.png","mob_ronin_attack_2":"assets/img/f_mob_ronin_attack_2.png","mob_ronin_attack_3":"assets/img/f_mob_ronin_attack_3.png","mob_ronin_attack_4":"assets/img/f_mob_ronin_attack_4.png","mob_ronin_walk_1":"assets/img/f_mob_ronin_walk_1.png","mob_ronin_walk_2":"assets/img/f_mob_ronin_walk_2.png","mob_ronin_walk_3":"assets/img/f_mob_ronin_walk_3.png","mob_ronin_walk_4":"assets/img/f_mob_ronin_walk_4.png","mob_sky_attack_1":"assets/img/f_mob_sky_attack_1.png","mob_sky_attack_2":"assets/img/f_mob_sky_attack_2.png","mob_sky_attack_3":"assets/img/f_mob_sky_attack_3.png","mob_sky_attack_4":"assets/img/f_mob_sky_attack_4.png","mob_sky_walk_1":"assets/img/f_mob_sky_walk_1.png","mob_sky_walk_2":"assets/img/f_mob_sky_walk_2.png","mob_sky_walk_3":"assets/img/f_mob_sky_walk_3.png","mob_sky_walk_4":"assets/img/f_mob_sky_walk_4.png","bg_abyss":"assets/img/bg_abyss.png","bg_arena":"assets/img/bg_arena.png","bg_heaven":"assets/img/bg_heaven.png","bg_ice":"assets/img/bg_ice.png","bg_lava":"assets/img/bg_lava.png","bg_maple":"assets/img/bg_maple.png","bg_sky":"assets/img/bg_sky.png","cutin_hero1":"assets/img/cutin_hero1.png","cutin_hero2":"assets/img/cutin_hero2.png","cutin_hero3":"assets/img/cutin_hero3.png","cutin_hero4":"assets/img/cutin_hero4.png","cutin_hero5":"assets/img/cutin_hero5.png","face_bushi":"assets/img/face_bushi.png","face_kensei":"assets/img/face_kensei.png","face_knight":"assets/img/face_knight.png","face_mage":"assets/img/face_mage.png","face_ninja":"assets/img/face_ninja.png","prop_barrel":"assets/img/prop_barrel.png","prop_stone":"assets/img/prop_stone.png","title_bg_dots":"assets/img/title_bg_dots.png"},"snd":{"bgm_abyss":"assets/snd/bgm_abyss.mp3","bgm_arena":"assets/snd/bgm_arena.mp3","bgm_heaven":"assets/snd/bgm_heaven.mp3","bgm_ice":"assets/snd/bgm_ice.mp3","bgm_lava":"assets/snd/bgm_lava.mp3","bgm_maple":"assets/snd/bgm_maple.mp3","bgm_sky":"assets/snd/bgm_sky.mp3","bgm_title":"assets/snd/bgm_title.mp3","v_bushi_hurt":"assets/snd/v_bushi_hurt.mp3","v_bushi_max":"assets/snd/v_bushi_max.mp3","v_bushi_slash1":"assets/snd/v_bushi_slash1.mp3","v_bushi_slash2":"assets/snd/v_bushi_slash2.mp3","v_bushi_slash3":"assets/snd/v_bushi_slash3.mp3","v_bushi_start":"assets/snd/v_bushi_start.mp3","v_kensei_hurt":"assets/snd/v_kensei_hurt.mp3","v_kensei_max":"assets/snd/v_kensei_max.mp3","v_kensei_slash1":"assets/snd/v_kensei_slash1.mp3","v_kensei_slash2":"assets/snd/v_kensei_slash2.mp3","v_kensei_slash3":"assets/snd/v_kensei_slash3.mp3","v_kensei_start":"assets/snd/v_kensei_start.mp3","v_knight_hurt":"assets/snd/v_knight_hurt.mp3","v_knight_max":"assets/snd/v_knight_max.mp3","v_knight_slash1":"assets/snd/v_knight_slash1.mp3","v_knight_slash2":"assets/snd/v_knight_slash2.mp3","v_knight_slash3":"assets/snd/v_knight_slash3.mp3","v_knight_start":"assets/snd/v_knight_start.mp3","v_mage_hurt":"assets/snd/v_mage_hurt.mp3","v_mage_max":"assets/snd/v_mage_max.mp3","v_mage_slash1":"assets/snd/v_mage_slash1.mp3","v_mage_slash2":"assets/snd/v_mage_slash2.mp3","v_mage_slash3":"assets/snd/v_mage_slash3.mp3","v_mage_start":"assets/snd/v_mage_start.mp3","v_ninja_hurt":"assets/snd/v_ninja_hurt.mp3","v_ninja_max":"assets/snd/v_ninja_max.mp3","v_ninja_slash1":"assets/snd/v_ninja_slash1.mp3","v_ninja_slash2":"assets/snd/v_ninja_slash2.mp3","v_ninja_slash3":"assets/snd/v_ninja_slash3.mp3","v_ninja_start":"assets/snd/v_ninja_start.mp3"},"anc":{"boss_abyss_attack_1":0.409,"boss_abyss_attack_2":0.434,"boss_abyss_attack_3":0.614,"boss_abyss_attack_4":0.618,"boss_abyss_walk_1":0.617,"boss_abyss_walk_2":0.511,"boss_abyss_walk_3":0.536,"boss_abyss_walk_4":0.544,"boss_heaven_attack_1":0.44,"boss_heaven_attack_2":0.369,"boss_heaven_attack_3":0.617,"boss_heaven_attack_4":0.358,"boss_heaven_walk_1":0.543,"boss_heaven_walk_2":0.553,"boss_heaven_walk_3":0.543,"boss_heaven_walk_4":0.517,"boss_ice_attack_1":0.535,"boss_ice_attack_2":0.479,"boss_ice_attack_3":0.489,"boss_ice_attack_4":0.394,"boss_ice_walk_1":0.557,"boss_ice_walk_2":0.506,"boss_ice_walk_3":0.56,"boss_ice_walk_4":0.54,"boss_lava_attack_1":0.353,"boss_lava_attack_2":0.417,"boss_lava_attack_3":0.564,"boss_lava_attack_4":0.394,"boss_lava_walk_1":0.577,"boss_lava_walk_2":0.596,"boss_lava_walk_3":0.675,"boss_lava_walk_4":0.575,"boss_maple_attack_1":0.499,"boss_maple_attack_2":0.376,"boss_maple_attack_3":0.625,"boss_maple_attack_4":0.411,"boss_maple_walk_1":0.532,"boss_maple_walk_2":0.537,"boss_maple_walk_3":0.559,"boss_maple_walk_4":0.547,"boss_sky_attack_1":0.59,"boss_sky_attack_2":0.587,"boss_sky_attack_3":0.639,"boss_sky_attack_4":0.289,"boss_sky_walk_1":0.452,"boss_sky_walk_2":0.426,"boss_sky_walk_3":0.509,"boss_sky_walk_4":0.439,"enemy_boss_attack_1":0.488,"enemy_boss_attack_2":0.521,"enemy_boss_attack_3":0.601,"enemy_boss_attack_4":0.473,"enemy_boss_walk_1":0.499,"enemy_boss_walk_2":0.574,"enemy_boss_walk_3":0.54,"enemy_boss_walk_4":0.5,"enemy_fire_attack_1":0.392,"enemy_fire_attack_2":0.43,"enemy_fire_attack_3":0.295,"enemy_fire_attack_4":0.182,"enemy_fire_walk_1":0.353,"enemy_fire_walk_2":0.335,"enemy_fire_walk_3":0.335,"enemy_fire_walk_4":0.416,"enemy_shield_attack_1":0.556,"enemy_shield_attack_2":0.592,"enemy_shield_attack_3":0.649,"enemy_shield_attack_4":0.589,"enemy_shield_walk_1":0.542,"enemy_shield_walk_2":0.592,"enemy_shield_walk_3":0.543,"enemy_shield_walk_4":0.595,"enemy_skeleton_attack_1":0.542,"enemy_skeleton_attack_2":0.544,"enemy_skeleton_attack_3":0.666,"enemy_skeleton_attack_4":0.671,"enemy_skeleton_walk_1":0.503,"enemy_skeleton_walk_2":0.526,"enemy_skeleton_walk_3":0.52,"enemy_skeleton_walk_4":0.448,"enemy_yokai_attack_1":0.396,"enemy_yokai_attack_2":0.438,"enemy_yokai_attack_3":0.656,"enemy_yokai_attack_4":0.445,"enemy_yokai_walk_1":0.567,"enemy_yokai_walk_2":0.63,"enemy_yokai_walk_3":0.624,"enemy_yokai_walk_4":0.554,"hero1_idle_1":0.477,"hero1_idle_2":0.467,"hero1_idle_3":0.473,"hero1_idle_4":0.476,"hero1_slash_1":0.623,"hero1_slash_2":0.347,"hero1_slash_3":0.318,"hero1_slash_4":0.313,"hero1_sprint_1":0.855,"hero1_sprint_2":0.833,"hero1_sprint_3":0.215,"hero1_sprint_4":0.302,"hero2_idle_1":0.531,"hero2_idle_2":0.543,"hero2_idle_3":0.544,"hero2_idle_4":0.535,"hero2_slash_1":0.675,"hero2_slash_2":0.6,"hero2_slash_3":0.397,"hero2_slash_4":0.416,"hero2_sprint_1":0.308,"hero2_sprint_2":0.325,"hero2_sprint_3":0.889,"hero2_sprint_4":0.26,"hero3_idle_1":0.5,"hero3_idle_2":0.51,"hero3_idle_3":0.502,"hero3_idle_4":0.499,"hero3_slash_1":0.575,"hero3_slash_2":0.367,"hero3_slash_3":0.411,"hero3_slash_4":0.501,"hero3_sprint_1":0.284,"hero3_sprint_2":0.185,"hero3_sprint_3":0.098,"hero3_sprint_4":0.838,"hero4_idle_1":0.338,"hero4_idle_2":0.338,"hero4_idle_3":0.342,"hero4_idle_4":0.33,"hero4_slash_1":0.647,"hero4_slash_2":0.274,"hero4_slash_3":0.276,"hero4_slash_4":0.274,"hero4_sprint_1":0.684,"hero4_sprint_2":0.238,"hero4_sprint_3":0.27,"hero4_sprint_4":0.705,"hero5_idle_1":0.547,"hero5_idle_2":0.556,"hero5_idle_3":0.504,"hero5_idle_4":0.553,"hero5_slash_1":0.537,"hero5_slash_2":0.326,"hero5_slash_3":0.461,"hero5_slash_4":0.482,"hero5_sprint_1":0.408,"hero5_sprint_2":0.46,"hero5_sprint_3":0.532,"hero5_sprint_4":0.408,"mob_abyss_attack_1":0.515,"mob_abyss_attack_2":0.6,"mob_abyss_attack_3":0.578,"mob_abyss_attack_4":0.555,"mob_abyss_walk_1":0.443,"mob_abyss_walk_2":0.545,"mob_abyss_walk_3":0.53,"mob_abyss_walk_4":0.542,"mob_crow_attack_1":0.578,"mob_crow_attack_2":0.488,"mob_crow_attack_3":0.494,"mob_crow_attack_4":0.452,"mob_crow_walk_1":0.409,"mob_crow_walk_2":0.707,"mob_crow_walk_3":0.703,"mob_crow_walk_4":0.415,"mob_frost_attack_1":0.538,"mob_frost_attack_2":0.554,"mob_frost_attack_3":0.553,"mob_frost_attack_4":0.621,"mob_frost_walk_1":0.474,"mob_frost_walk_2":0.548,"mob_frost_walk_3":0.431,"mob_frost_walk_4":0.508,"mob_golem_attack_1":0.569,"mob_golem_attack_2":0.566,"mob_golem_attack_3":0.609,"mob_golem_attack_4":0.417,"mob_golem_walk_1":0.518,"mob_golem_walk_2":0.537,"mob_golem_walk_3":0.526,"mob_golem_walk_4":0.526,"mob_heaven_attack_1":0.468,"mob_heaven_attack_2":0.459,"mob_heaven_attack_3":0.584,"mob_heaven_attack_4":0.564,"mob_heaven_walk_1":0.452,"mob_heaven_walk_2":0.482,"mob_heaven_walk_3":0.45,"mob_heaven_walk_4":0.461,"mob_ronin_attack_1":0.466,"mob_ronin_attack_2":0.556,"mob_ronin_attack_3":0.653,"mob_ronin_attack_4":0.658,"mob_ronin_walk_1":0.494,"mob_ronin_walk_2":0.575,"mob_ronin_walk_3":0.462,"mob_ronin_walk_4":0.482,"mob_sky_attack_1":0.522,"mob_sky_attack_2":0.576,"mob_sky_attack_3":0.645,"mob_sky_attack_4":0.636,"mob_sky_walk_1":0.488,"mob_sky_walk_2":0.527,"mob_sky_walk_3":0.486,"mob_sky_walk_4":0.502}};
 </script>
 <script>
 'use strict';
@@ -546,6 +857,55 @@ function ic(name, px) {
   }
   return '<svg class="pxi" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ' + w + ' ' + rows.length + '" width="' + (w * px) + '" height="' + (rows.length * px) + '" shape-rendering="crispEdges">' + rects + '</svg>';
 }
+
+/* ── v4 픽셀 아이콘(SVG) — v4 시안 icons_v4 그대로 (crispEdges rect) ── */
+const V4I = {
+  gem: ['0 0 12 10', [[3, 0, 6, 1], [2, 1, 1, 1], [3, 1, 1, 1], [4, 1, 5, 1], [9, 1, 1, 1], [1, 2, 1, 1], [2, 2, 2, 1], [4, 2, 6, 1], [10, 2, 1, 1], [0, 3, 1, 1], [1, 3, 2, 1], [3, 3, 8, 1], [11, 3, 1, 1], [1, 4, 10, 1], [11, 4, 1, 1], [2, 5, 8, 1], [10, 5, 1, 1], [3, 6, 6, 1], [9, 6, 1, 1], [4, 7, 4, 1], [8, 7, 1, 1], [5, 8, 2, 1], [7, 8, 1, 1], [6, 9, 1, 1]]],
+  q: ['0 0 9 11', [[2, 0, 5, 1], [1, 1, 7, 1], [1, 2, 2, 1], [6, 2, 2, 1], [6, 3, 2, 1], [5, 4, 2, 1], [4, 5, 2, 1], [3, 6, 2, 1], [3, 7, 2, 1], [3, 9, 2, 1], [3, 10, 2, 1]]],
+  speaker: ['0 0 11 10', [[4, 0, 2, 1], [3, 1, 3, 1], [2, 2, 4, 1], [1, 3, 5, 1], [0, 4, 6, 1], [0, 5, 6, 1], [1, 6, 5, 1], [2, 7, 4, 1], [3, 8, 3, 1], [4, 9, 2, 1]]],
+  wave: ['0 0 5 8', [[2, 0, 1, 1], [3, 1, 1, 1], [4, 2, 1, 1], [4, 3, 1, 2], [4, 5, 1, 1], [3, 6, 1, 1], [2, 7, 1, 1]]],
+  star: ['0 0 9 9', [[4, 0, 1, 1], [3, 1, 3, 1], [3, 2, 1, 1], [4, 2, 1, 1], [5, 2, 1, 1], [1, 3, 2, 1], [3, 3, 3, 1], [6, 3, 2, 1], [0, 4, 2, 1], [2, 4, 5, 1], [7, 4, 2, 1], [1, 5, 2, 1], [3, 5, 3, 1], [6, 5, 2, 1], [3, 6, 1, 1], [4, 6, 1, 1], [5, 6, 1, 1], [3, 7, 3, 1], [4, 8, 1, 1]]],
+  dia: ['0 0 5 5', [[2, 0, 1, 1], [1, 1, 1, 1], [2, 1, 1, 1], [3, 1, 1, 1], [0, 2, 1, 1], [1, 2, 3, 1], [4, 2, 1, 1], [1, 3, 1, 1], [2, 3, 1, 1], [3, 3, 1, 1], [2, 4, 1, 1]]],
+  arrL: ['0 0 7 12', [[6, 0, 1, 1], [5, 1, 1, 1], [4, 2, 1, 1], [3, 3, 1, 1], [2, 4, 1, 1], [1, 5, 1, 1], [0, 6, 1, 1], [1, 7, 1, 1], [2, 8, 1, 1], [3, 9, 1, 1], [4, 10, 1, 1], [5, 11, 1, 1]]],
+  x: ['0 0 7 7', [[0, 0, 1, 1], [1, 1, 1, 1], [2, 2, 1, 1], [3, 3, 1, 1], [4, 4, 1, 1], [5, 5, 1, 1], [6, 6, 1, 1], [6, 0, 1, 1], [5, 1, 1, 1], [4, 2, 1, 1], [2, 4, 1, 1], [1, 5, 1, 1], [0, 6, 1, 1]]],
+};
+function v4icon(name, w, h, fill, cls) {
+  const d = V4I[name]; if (!d) return '';
+  let rs = ''; for (const c of d[1]) rs += '<rect x="' + c[0] + '" y="' + c[1] + '" width="' + c[2] + '" height="' + c[3] + '" fill="' + fill + '"/>';
+  return '<svg' + (cls ? ' class="' + cls + '"' : '') + ' xmlns="http://www.w3.org/2000/svg" viewBox="' + d[0] + '" width="' + w + '" height="' + h + '" shape-rendering="crispEdges">' + rs + '</svg>';
+}
+function crossedSwords(w, h, cls) {
+  const W_ = '#fffbe8', H_ = '#ff9a2a', G_ = '#ffd24a'; const cells = {};
+  for (let i = 1; i <= 10; i++) { cells[i + ',' + i] = W_; cells[(14 - i) + ',' + i] = W_; }
+  [[11, 11], [12, 12], [13, 13], [3, 11], [2, 12], [1, 13]].forEach(c => { cells[c[0] + ',' + c[1]] = H_; });
+  [[10, 10], [4, 10], [8, 12], [9, 11], [11, 9], [12, 8], [6, 12], [5, 11], [3, 9], [2, 8]].forEach(c => { cells[c[0] + ',' + c[1]] = G_; });
+  const ks = Object.keys(cells).sort((a, b) => { const A = a.split(','), B = b.split(','); return (A[1] - B[1]) || (A[0] - B[0]); });
+  let rs = ''; for (const k of ks) { const p = k.split(','); rs += '<rect x="' + p[0] + '" y="' + p[1] + '" width="1" height="1" fill="' + cells[k] + '"/>'; }
+  return '<svg' + (cls ? ' class="' + cls + '"' : '') + ' xmlns="http://www.w3.org/2000/svg" viewBox="0 0 15 15" width="' + (w || 24) + '" height="' + (h || 24) + '" shape-rendering="crispEdges">' + rs + '</svg>';
+}
+function lockIcon(w, h, cls) {
+  const body = [[3, 0, 6, 1], [2, 1, 1, 1], [9, 1, 1, 1], [2, 2, 1, 1], [9, 2, 1, 1], [2, 3, 1, 1], [9, 3, 1, 1], [1, 4, 10, 1], [0, 5, 12, 9]];
+  let rs = ''; for (const c of body) rs += '<rect x="' + c[0] + '" y="' + c[1] + '" width="' + c[2] + '" height="' + c[3] + '" fill="#ffe14a"/>';
+  rs += '<rect x="5" y="8" width="2" height="4" fill="#1a0408"/>';
+  return '<svg' + (cls ? ' class="' + cls + '"' : '') + ' xmlns="http://www.w3.org/2000/svg" viewBox="0 0 12 14" width="' + w + '" height="' + h + '" shape-rendering="crispEdges">' + rs + '</svg>';
+}
+function stageArrowSvg(flip) {
+  const W_ = 18, H_ = 22; let rs = '';
+  for (let y = 0; y < H_; y++) {
+    const xs = Math.round(Math.abs(y - (H_ - 1) / 2) * 1.60);
+    if (xs < W_) { const w = W_ - xs; const x = flip ? 0 : xs; rs += '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="1" fill="#ffe14a"/>'; }
+  }
+  return '<svg class="pxi px arr" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 18 22" width="18" height="22" shape-rendering="crispEdges">' + rs + '</svg>';
+}
+/* ── v4 선택 화면 캐릭터별 연출 설정 (컷인 넘침·페더·액센트·스킬 한 줄) ── */
+const SELCFG = {
+  bushi:  { over: 10, mfade: '70%', acc: '#59e6ff', acc2: '#ffd24a', glow: '#59e6ff', skill2: '잔류 번개' },
+  kensei: { over: 0,  mfade: '75%', acc: '#ff5a2e', acc2: '#ffd24a', glow: '#ff7a3c', skill2: '화염 회오리 폭발' },
+  ninja:  { over: 22, mfade: '62%', acc: '#b06cff', acc2: '#6fd0ff', glow: '#b06cff', skill2: '분신 2연타' },
+  knight: { over: 16, mfade: '66%', acc: '#ffd24a', acc2: '#fff6c0', glow: '#ffd24a', skill2: '충격파 기절' },
+  mage:   { over: 20, mfade: '84%', acc: '#4fc8ff', acc2: '#d488ff', glow: '#7fe9ff', skill2: '1.5초 빙결' },
+};
+const SEL_MAXSUB = '점수 2배';
 
 /* ── 유틸 ─────────────────────────────────────────────────────── */
 const clamp = (v, a, b) => v < a ? a : (v > b ? b : v);
@@ -773,8 +1133,8 @@ function setMute(m) {
   save('issum.mute', AU.muted ? '1' : '0'); syncMuteUI();
 }
 function syncMuteUI() {
-  const a = $('muteBtn'), b = $('muteBtn2'); if (a) a.textContent = AU.muted ? '소리 꺼짐' : '소리 켜짐';
-  if (b) { b.classList.toggle('off', AU.muted); b.textContent = AU.muted ? '✕' : '♪'; }
+  const b = $('muteBtn2'); if (b) { b.classList.toggle('off', AU.muted); b.textContent = AU.muted ? '✕' : '♪'; }
+  const s = $('bSnd'); if (s) { s.classList.toggle('off', AU.muted); s.setAttribute('aria-label', AU.muted ? '소리 꺼짐' : '소리 켜짐'); }
 }
 function tone(freq, dur, type, vol, slideTo, delay) {
   if (!AU.ctx || AU.muted) return;
@@ -825,6 +1185,7 @@ function sfx(name, arg) {
     case 'ice': for (let i = 0; i < 5; i++) tone(1400 + i * 380, 0.26, 'sine', 0.045, 1650 + i * 400, i * 0.03); noise(0.3, 0.11, 5400, 2600, 0, 1, 'highpass'); break;
     case 'hurt': tone(220, 0.3, 'sawtooth', 0.14, 58); noise(0.2, 0.2, 720, 200, 0, 0.8, 'lowpass'); break;
     case 'ui': tone(700, 0.06, 'square', 0.055, 920); break;
+    case 'deny': tone(190, 0.11, 'square', 0.075, 140); tone(120, 0.16, 'square', 0.075, 86, 0.09); break;
     case 'upgrade': [523, 659, 784, 1046].forEach((f, i) => tone(f, 0.17, 'triangle', 0.09, null, i * 0.06)); break;
     case 'wave': [392, 523, 659, 784].forEach((f, i) => tone(f, 0.2, 'triangle', 0.085, null, i * 0.07)); break;
     case 'fever': [440, 554, 659, 880, 1108, 1318].forEach((f, i) => tone(f, 0.13, 'square', 0.065, null, i * 0.045)); noise(0.5, 0.15, 1300, 4200, 0, 1, 'bandpass'); break;
@@ -860,8 +1221,13 @@ function cacheDom() {
   ['cv', 'screen', 'hud', 'title', 'titleBg', 'scoreVal', 'hearts', 'segs', 'gmax', 'waveChip', 'comboBox', 'comboNum', 'comboBar',
     'bossBar', 'bossName', 'bossHp', 'bossFill', 'chainPop', 'chainNum', 'chainTxt', 'chainSub', 'chainBolt', 'maxPop', 'maxPop1', 'maxPop2',
     'toast', 'guideHand', 'guideArrow', 'upgradeModal', 'upTitle', 'upCards', 'overModal', 'overScore', 'newRec', 'overBest', 'overWave', 'overSouls', 'overSub',
-    'retryBtn', 'changeBtn', 'metaModal', 'metaRows', 'metaSouls', 'metaClose', 'metaBtn', 'muteBtn', 'muteBtn2', 'tcards', 'bestVal', 'soulVal',
-    'soulGem', 'titleBolt', 'logoBolt', 'tstages', 'stageHint', 'thint', 'stageFlash', 'cutin', 'cutPanel', 'cutBolt', 'cutImg', 'cutName', 'cutSkill', 'cutSub'].forEach(id => { D[id] = $(id); });
+    'retryBtn', 'changeBtn', 'metaModal', 'metaRows', 'metaSouls', 'metaClose', 'metaBtn', 'muteBtn2', 'stageFlash', 'cutin', 'cutPanel', 'cutBolt', 'cutImg', 'cutName', 'cutSkill', 'cutSub',
+    'bStart', 'startIcon', 'metaIcon', 'helpIconT', 'bHelp', 'bSnd', 'sndIcon', 'embDia1', 'embDia2',
+    'select', 'selBg', 'selBack', 'selBackIcon', 'selBest', 'selGem', 'selSoul', 'selHelp', 'selHelpIcon',
+    'cutwrap', 'cutinImg', 'sprite', 'dsprite', 'spk1', 'spk2', 'spk3', 'cnSh', 'cnOut', 'cnRim', 'cnFill',
+    'trDia1', 'trTag1', 'trDia2', 'trTag2', 'mxStar', 'mxSh', 'mxOut', 'mxFill', 'mxDia', 'mxSub', 'skName', 'skDesc', 'skill',
+    'faces', 'stagebar', 'stPrev', 'stNext', 'stNum', 'stName', 'stWave', 'selDots', 'goIcon', 'goTxt', 'bGo',
+    'helpModal', 'helpClose', 'logoBolt'].forEach(id => { D[id] = $(id); });
   D.ctx = D.cv.getContext('2d'); D.ctx.imageSmoothingEnabled = false;
 }
 function heartHtml(max, cur) {
@@ -938,41 +1304,37 @@ function toast(msg, dur) {
 }
 function flashScreen(col, a) { G.flash = a || 0.3; G.flashCol = col || '#fff'; }
 
-/* ── 타이틀 ───────────────────────────────────────────────────── */
-const CARD_IMG = [];
+/* ── 타이틀 v4 · 선택 v4 (스포트라이트 무대) ───────────────────── */
+let selFrameT = 0;
 function buildTitle() {
-  D.titleBg.src = ASSETS.img.bg_arena;
-  D.soulGem.innerHTML = ic('gem', 2); D.titleBolt.innerHTML = ic('bolt', 4); D.logoBolt.innerHTML = ic('bolt', 2);
+  D.titleBg.src = ASSETS.img.title_bg_dots || ASSETS.img.bg_arena;
+  D.startIcon.innerHTML = crossedSwords(27, 27, 'pxi ic');
+  D.metaIcon.innerHTML = v4icon('gem', 16, 13, '#7fe9ff', 'pxi ic');
+  D.helpIconT.innerHTML = v4icon('q', 10, 12, '#ffe14a', 'pxi ic');
+  D.sndIcon.innerHTML = v4icon('speaker', 12, 11, '#ffe9a8', 'pxi ic') + v4icon('wave', 5, 8, '#ffe9a8', 'pxi ic wv') + v4icon('x', 7, 7, '#ffb0a0', 'pxi ic xx');
+  D.embDia1.innerHTML = v4icon('dia', 7, 7, '#ffe27a', 'pxi dia');
+  D.embDia2.innerHTML = v4icon('dia', 7, 7, '#ffe27a', 'pxi dia');
+  D.logoBolt.innerHTML = ic('bolt', 2);
   D.chainBolt.innerHTML = ic('bolt', 3);
   D.guideHand.innerHTML = ic('hand', 1.6);
   D.guideArrow.innerHTML = dragArrowSvg();
-  let h = '';
+  // 선택 화면 상단·무대 아이콘
+  D.selBackIcon.innerHTML = v4icon('arrL', 7, 12, '#ffe14a', 'pxi ic');
+  D.selGem.innerHTML = v4icon('gem', 15, 12, '#7fe9ff', 'pxi ic');
+  D.selHelpIcon.innerHTML = v4icon('q', 9, 11, '#ffe14a', 'pxi ic');
+  D.stPrev.innerHTML = stageArrowSvg(false);
+  D.stNext.innerHTML = stageArrowSvg(true);
+  // 5인 사선 얼굴 바
+  let fh = '';
   CHARS.forEach((c, i) => {
-    h += '<button class="ccard' + (i === 4 ? ' wide' : '') + (i === G.charIdx ? ' sel' : '') + '" data-idx="' + i + '">' +
-      '<div class="cpre"><img data-ci="' + i + '" src="' + ASSETS.img[c.hero + '_idle_1'] + '" alt=""></div>' +
-      '<div class="cinfo"><div class="cname">' + c.name + '</div>' +
-      '<div class="cskill"><b>' + c.skill + '</b> · ' + c.skillLine + '</div>' +
-      '<div class="ctags"><i>' + c.tag1 + '</i><i class="b">' + c.tag2 + '</i></div></div></button>';
+    fh += '<button type="button" class="fwrap" data-idx="' + i + '" title="' + c.name + '" aria-label="' + c.name + '">' +
+      '<span class="fslot"><img class="px" src="' + ASSETS.img['face_' + c.id] + '" alt=""></span><span class="selptr"></span></button>';
   });
-  D.tcards.innerHTML = h;
-  CARD_IMG.length = 0;
-  D.tcards.querySelectorAll('.cpre img').forEach(im => CARD_IMG.push(im));
-  D.tcards.querySelectorAll('.ccard').forEach(btn => {
-    btn.addEventListener('click', ev => { ev.stopPropagation(); ensureAudio(); sfx('ui'); tryStart(parseInt(btn.dataset.idx, 10), G.selStage); });
-  });
-  // 7대 스테이지 선택 그리드
-  let s = '';
-  const bgs = ['bg_arena', 'bg_lava', 'bg_ice', 'bg_maple', 'bg_sky', 'bg_abyss', 'bg_heaven'];
-  for (let i = 0; i < STAGES.length; i++) {
-    s += '<button class="tstage" data-si="' + i + '"><img src="' + ASSETS.img[bgs[i]] + '" alt=""><i>' + (i + 1) + '</i><span>' + STAGE_SHORT[i] + '</span></button>';
-  }
-  D.tstages.innerHTML = s;
-  D.tstages.querySelectorAll('.tstage').forEach(b => b.addEventListener('click', ev => {
-    ev.stopPropagation(); ensureAudio();
-    const i = parseInt(b.dataset.si, 10);
-    if (i > G.unlock) { sfx('ui'); return; }
-    G.selStage = i; sfx('upgrade'); syncTitle();
-  }));
+  D.faces.innerHTML = fh;
+  D.faces.querySelectorAll('.fwrap').forEach(b => b.addEventListener('click', ev => { ev.stopPropagation(); selectChar(parseInt(b.dataset.idx, 10)); }));
+  // 1~7 점 인디케이터
+  let dh = ''; for (let i = 0; i < STAGES.length; i++) dh += '<i class="ddot" data-di="' + i + '"></i>';
+  D.selDots.innerHTML = dh;
   syncTitle();
 }
 function dragArrowSvg() {
@@ -986,17 +1348,96 @@ function dragArrowSvg() {
   return '<svg class="darrow" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 130 14" width="260" height="28" shape-rendering="crispEdges">' + rects + '</svg>';
 }
 function syncTitle() {
-  D.bestVal.textContent = G.best.toLocaleString('ko-KR');
-  D.soulVal.textContent = G.soul.toLocaleString('ko-KR');
   syncMuteUI();
-  D.tcards.querySelectorAll('.ccard').forEach(b => b.classList.toggle('sel', parseInt(b.dataset.idx, 10) === G.charIdx));
-  D.tstages.querySelectorAll('.tstage').forEach(b => {
-    const i = parseInt(b.dataset.si, 10);
-    b.classList.toggle('lock', i > G.unlock);
-    b.classList.toggle('sel', i === G.selStage);
-  });
-  D.stageHint.innerHTML = '선택 <b>' + (G.selStage + 1) + '. ' + STAGES[G.selStage].name + ' · WAVE ' + (G.selStage * 4 + 1) + '부터 출격!</b> (해금 ' + (G.unlock + 1) + '/7)';
-  D.thint.innerHTML = G.ready ? '카드를 누르면 <span>바로 출격!</span>' : '로딩 중…';
+}
+function openHelp() { sfx('ui'); D.helpModal.classList.remove('hidden'); }
+function closeHelp() { sfx('ui'); D.helpModal.classList.add('hidden'); }
+function setSelectFrame(f) {
+  const fr = frames(G.char.hero + '_idle'); if (!fr) return;
+  const u = ASSETS.img[fr[((f % fr.length) + fr.length) % fr.length]];
+  if (u && D.dsprite.getAttribute('src') !== u) D.dsprite.src = u;
+}
+function syncSelect() {
+  const c = G.char, cf = SELCFG[c.id] || SELCFG.bushi;
+  const st = G.selStage, S = STAGES[st], locked = st > G.unlock;
+  D.select.style.setProperty('--acc', cf.acc);
+  D.select.style.setProperty('--acc2', cf.acc2);
+  D.select.style.setProperty('--glow', cf.glow);
+  D.selBg.src = ASSETS.img[S.bg];
+  // 확정 컷인: 누끼 그대로 + 오른쪽·아래 페더 마스크 (캐릭터별 넘침·페더)
+  const cutKey = 'cutin_' + c.hero, cutIm = IMG[cutKey];
+  const cutW = (cutIm && cutIm.naturalWidth) ? cutIm.naturalWidth : 244, cutH = 344;
+  D.cutwrap.style.left = '0px'; D.cutwrap.style.top = '52px';
+  D.cutwrap.style.width = (cutW - cf.over) + 'px'; D.cutwrap.style.height = cutH + 'px';
+  if (D.cutinImg.getAttribute('src') !== ASSETS.img[cutKey]) D.cutinImg.src = ASSETS.img[cutKey];
+  D.cutinImg.style.left = (-cf.over) + 'px'; D.cutinImg.style.width = cutW + 'px'; D.cutinImg.style.height = cutH + 'px';
+  D.cutinImg.style.setProperty('--mfade', cf.mfade);
+  // 2× 스포트라이트 도트 캐릭터 (1프레임 기준 박스 · 오른쪽·아래 정렬 → 4프레임 호흡은 setSelectFrame)
+  const fr1 = frames(c.hero + '_idle'); const k1 = fr1 ? fr1[0] : null; const im1 = k1 ? IMG[k1] : null;
+  const w1 = (im1 && im1.naturalWidth) ? im1.naturalWidth : 91, h1 = (im1 && im1.naturalHeight) ? im1.naturalHeight : 118;
+  D.sprite.style.left = (392 - w1 * 2) + 'px'; D.sprite.style.top = (396 - h1 * 2) + 'px';
+  D.sprite.style.width = (w1 * 2) + 'px'; D.sprite.style.height = (h1 * 2) + 'px';
+  D.dsprite.style.height = (h1 * 2) + 'px';
+  D.spk2.style.left = (w1 * 2) + 'px';
+  setSelectFrame(Math.floor(G.t / 0.22));
+  // 이름 · 특성 · MAX 필살기 · 스킬 한 줄 (전부 상자 없는 타이포)
+  D.cnSh.textContent = c.name; D.cnOut.textContent = c.name; D.cnRim.textContent = c.name; D.cnFill.textContent = c.name;
+  D.trTag1.textContent = c.tag1; D.trTag2.textContent = c.tag2;
+  D.mxSh.textContent = c.maxName; D.mxOut.textContent = c.maxName; D.mxFill.textContent = c.maxName;
+  D.mxSub.textContent = SEL_MAXSUB;
+  D.skName.textContent = c.skill; D.skDesc.textContent = ' — ' + cf.skill2;
+  D.skill.classList.toggle('long', (c.skill.length + cf.skill2.length) >= 15);
+  D.trDia1.innerHTML = v4icon('dia', 9, 9, cf.acc, 'pxi dia');
+  D.trDia2.innerHTML = v4icon('dia', 9, 9, cf.acc2, 'pxi dia');
+  D.mxStar.innerHTML = v4icon('star', 12, 12, cf.acc2, 'pxi ic');
+  D.mxDia.innerHTML = v4icon('dia', 7, 7, '#7fe9ff', 'pxi');
+  D.spk1.innerHTML = v4icon('star', 12, 12, cf.acc2, 'pxi ic');
+  D.spk2.innerHTML = v4icon('dia', 7, 7, cf.acc2, 'pxi');
+  D.spk3.innerHTML = v4icon('dia', 7, 7, cf.acc2, 'pxi');
+  // 5인 얼굴 바 선택 표시
+  D.faces.querySelectorAll('.fwrap').forEach(b => b.classList.toggle('sel', parseInt(b.dataset.idx, 10) === G.charIdx));
+  // 상단 미니멀 바
+  D.selBest.textContent = G.best.toLocaleString('ko-KR');
+  D.selSoul.textContent = G.soul.toLocaleString('ko-KR');
+  // 7스테이지 셀렉터 (해금/잠금)
+  D.stagebar.classList.remove('shake');
+  D.stagebar.classList.toggle('lock', locked);
+  D.stagebar.classList.toggle('long', S.name.length >= 9);
+  D.stNum.innerHTML = locked ? '<span class="lk">' + lockIcon(11, 13) + '</span>' : '<span>' + (st + 1) + '</span>';
+  D.stName.textContent = S.name;
+  D.stWave.textContent = '· W' + (st * 4 + 1) + '~' + (st * 4 + 4);
+  D.selDots.querySelectorAll('.ddot').forEach((d, i) => d.classList.toggle('on', i === st));
+  // 출격 버튼: 해금 스테이지 = 출격하기! / 미해금 = 잠금 표시 + 비활성 + 안내
+  D.bGo.classList.toggle('disabled', locked);
+  D.bGo.classList.toggle('lockgo', locked);
+  D.bGo.setAttribute('aria-disabled', locked ? 'true' : 'false');
+  if (locked) { D.goIcon.innerHTML = lockIcon(22, 24, 'pxi ic'); D.goTxt.textContent = '스테이지 ' + st + ' 돌파 시 해금'; }
+  else { D.goIcon.innerHTML = crossedSwords(27, 27, 'pxi ic'); D.goTxt.textContent = '출격하기!'; }
+  syncMuteUI();
+}
+function selectChar(i) {
+  i = clamp(i | 0, 0, CHARS.length - 1);
+  G.charIdx = i; G.char = CHARS[i]; save('issum.char', i);
+  ensureAudio(); sfx('ui'); syncSelect();
+  if (G.scene === 'select') playVoice(CHARS[i].id, 'start');
+}
+function setSelStage(i) {
+  const n = STAGES.length; G.selStage = ((i % n) + n) % n;
+  ensureAudio(); sfx('ui'); syncSelect();
+}
+function shakeStage() {
+  D.stagebar.classList.remove('shake'); void D.stagebar.offsetWidth; D.stagebar.classList.add('shake');
+  clearTimeout(G.selShakeTimer); G.selShakeTimer = setTimeout(() => { D.stagebar.classList.remove('shake'); }, 520);
+}
+function showSelect(stageIdx) {
+  G.scene = 'select'; G.paused = true; G.player.dash = null; G.boss = null; G.aim.active = false;
+  D.hud.classList.add('hidden'); D.title.classList.add('hidden'); D.select.classList.remove('hidden');
+  D.upgradeModal.classList.add('hidden'); D.overModal.classList.add('hidden'); D.metaModal.classList.add('hidden'); D.helpModal.classList.add('hidden');
+  D.cutin.classList.remove('show'); G.cutinT = 0;
+  if (stageIdx != null) G.selStage = clamp(stageIdx | 0, 0, STAGES.length - 1);
+  clearRun();
+  selFrameT = 0; syncSelect();
+  if (AU.ctx) { ensureAudio(); playBgm('bgm_title'); }
 }
 function tryStart(idx, stageIdx) {
   if (!G.ready) { G.pendingStart = idx; return; }
@@ -1004,8 +1445,8 @@ function tryStart(idx, stageIdx) {
 }
 function showTitle() {
   G.scene = 'title'; G.paused = true; G.player.dash = null; G.boss = null; G.aim.active = false;
-  D.hud.classList.add('hidden'); D.title.classList.remove('hidden');
-  D.upgradeModal.classList.add('hidden'); D.overModal.classList.add('hidden'); D.metaModal.classList.add('hidden');
+  D.hud.classList.add('hidden'); D.select.classList.add('hidden'); D.title.classList.remove('hidden');
+  D.upgradeModal.classList.add('hidden'); D.overModal.classList.add('hidden'); D.metaModal.classList.add('hidden'); D.helpModal.classList.add('hidden');
   D.cutin.classList.remove('show'); G.cutinT = 0;
   clearRun();
   syncTitle();
@@ -1052,7 +1493,7 @@ function startRun(idx, stageIdx) {
   G.hintShield = false; G.hintProp = false;
   G.stage = stageIdx; initAmbient();
   lastHUD.score = -1; lastHUD.hearts = -1; lastHUD.gauge = -1; lastHUD.combo = -1; lastHUD.wave = ''; lastHUD.boss = -1; lastHUD.segsOn = -1;
-  D.title.classList.add('hidden'); D.overModal.classList.add('hidden'); D.upgradeModal.classList.add('hidden'); D.metaModal.classList.add('hidden');
+  D.title.classList.add('hidden'); D.select.classList.add('hidden'); D.overModal.classList.add('hidden'); D.upgradeModal.classList.add('hidden'); D.metaModal.classList.add('hidden'); D.helpModal.classList.add('hidden');
   D.cutin.classList.remove('show'); G.cutinT = 0;
   D.hud.classList.remove('hidden');
   syncHUD();
@@ -1625,7 +2066,7 @@ function update(rdt) {
   if (G.shakeT > 0) G.shakeT -= rdt;
   if (G.flash > 0) G.flash = Math.max(0, G.flash - rdt * 1.8);
   updateAmbient(rdt);
-  if (G.scene === 'title') return;
+  if (G.scene === 'title' || G.scene === 'select') return;
   if (G.scene === 'over') { updateFx(rdt); return; }
   if (G.paused) { return; }
   for (let i = G.timers.length - 1; i >= 0; i--) {
@@ -1982,10 +2423,11 @@ function draw() {
   ctx.clearRect(0, 0, W, H);
   const sh = G.shakeT > 0 ? Math.round(G.shake * Math.min(1, G.shakeT / 0.15) * 0.5) : 0;
   if (sh > 0) ctx.translate(Math.round(rand(-sh, sh)), Math.round(rand(-sh, sh)));
-  const bgKey = G.scene === 'title' ? STAGES[0].bg : STAGES[G.stage].bg;
+  const onMenu = G.scene === 'title' || G.scene === 'select';
+  const bgKey = onMenu ? STAGES[0].bg : STAGES[G.stage].bg;
   if (IMG[bgKey]) ctx.drawImage(IMG[bgKey], 0, 0);
-  drawGlows(ctx, G.scene === 'title' ? 0 : G.stage);
-  if (G.scene === 'title') { ctx.setTransform(1, 0, 0, 1, 0, 0); return; }
+  drawGlows(ctx, onMenu ? 0 : G.stage);
+  if (onMenu) { ctx.setTransform(1, 0, 0, 1, 0, 0); return; }
 
   // 환경 입자 (뒤)
   ctx.save();
@@ -2333,22 +2775,16 @@ function draw() {
 }
 
 /* ── 메인 루프 ────────────────────────────────────────────────── */
-let lastT = 0, cardFrameT = 0;
+let lastT = 0;
 function frame(ts) {
   if (!lastT) lastT = ts;
   let rdt = (ts - lastT) / 1000; lastT = ts;
   if (rdt > 0.05) rdt = 0.05; if (rdt < 0) rdt = 0;
   try { update(rdt); draw(); } catch (e) { if (window.console && console.error) console.error('frame err', e); }
-  // 타이틀 캐릭터 카드 대기 호흡 4프레임 애니메이션
-  if (G.scene === 'title' && G.ready) {
-    cardFrameT += rdt;
-    if (cardFrameT > 0.22) {
-      cardFrameT = 0; const f = Math.floor(G.t / 0.22) % 4;
-      for (let i = 0; i < CARD_IMG.length; i++) {
-        const fr = frames(CHARS[i].hero + '_idle');
-        if (fr) { const u = ASSETS.img[fr[f % fr.length]]; if (u && CARD_IMG[i].getAttribute('src') !== u) CARD_IMG[i].src = u; }
-      }
-    }
+  // 선택 화면 스포트라이트 도트 캐릭터 대기 호흡 4프레임 애니메이션
+  if (G.scene === 'select' && G.ready) {
+    selFrameT += rdt;
+    if (selFrameT > 0.22) { selFrameT = 0; setSelectFrame(Math.floor(G.t / 0.22)); }
   }
   requestAnimationFrame(frame);
 }
@@ -2365,13 +2801,30 @@ function bindEvents() {
   window.addEventListener('pointerup', ev => { aimUp(ev); }, { passive: false });
   window.addEventListener('pointercancel', ev => { aimUp(ev); }, { passive: false });
   window.addEventListener('resize', fitScreen);
-  $('muteBtn').addEventListener('click', ev => { ev.stopPropagation(); ensureAudio(); setMute(!AU.muted); });
+  // 타이틀 v4
+  D.bStart.addEventListener('click', ev => { ev.stopPropagation(); ensureAudio(); sfx('ui'); showSelect(); });
+  D.bSnd.addEventListener('click', ev => { ev.stopPropagation(); ensureAudio(); setMute(!AU.muted); });
+  D.bHelp.addEventListener('click', ev => { ev.stopPropagation(); ensureAudio(); openHelp(); });
+  D.metaBtn.addEventListener('click', ev => { ev.stopPropagation(); ensureAudio(); sfx('ui'); renderMeta(); D.metaModal.classList.remove('hidden'); });
+  D.metaClose.addEventListener('click', ev => { ev.stopPropagation(); sfx('ui'); D.metaModal.classList.add('hidden'); syncTitle(); if (G.scene === 'select') syncSelect(); });
+  // 선택 v4
+  D.selBack.addEventListener('click', ev => { ev.stopPropagation(); sfx('ui'); showTitle(); });
+  D.selHelp.addEventListener('click', ev => { ev.stopPropagation(); ensureAudio(); openHelp(); });
+  D.stPrev.addEventListener('click', ev => { ev.stopPropagation(); setSelStage(G.selStage - 1); });
+  D.stNext.addEventListener('click', ev => { ev.stopPropagation(); setSelStage(G.selStage + 1); });
+  D.bGo.addEventListener('click', ev => {
+    ev.stopPropagation(); ensureAudio();
+    if (G.selStage > G.unlock) { sfx('deny'); shakeStage(); return; }
+    sfx('ui'); tryStart(G.charIdx, G.selStage);
+  });
+  // 도움말 모달
+  D.helpClose.addEventListener('click', ev => { ev.stopPropagation(); closeHelp(); });
+  D.helpModal.addEventListener('click', ev => { if (ev.target === D.helpModal) closeHelp(); });
+  // HUD·게임오버
   $('muteBtn2').addEventListener('click', ev => { ev.stopPropagation(); ensureAudio(); setMute(!AU.muted); });
-  $('metaBtn').addEventListener('click', ev => { ev.stopPropagation(); sfx('ui'); ensureAudio(); renderMeta(); D.metaModal.classList.remove('hidden'); });
-  $('metaClose').addEventListener('click', ev => { ev.stopPropagation(); sfx('ui'); D.metaModal.classList.add('hidden'); syncTitle(); });
   $('retryBtn').addEventListener('click', ev => { ev.stopPropagation(); ensureAudio(); sfx('ui'); tryStart(G.charIdx, G.startStage); });
-  $('changeBtn').addEventListener('click', ev => { ev.stopPropagation(); sfx('ui'); showTitle(); });
-  const unlock = () => { ensureAudio(); if (G.scene === 'title') playBgm('bgm_title'); };
+  $('changeBtn').addEventListener('click', ev => { ev.stopPropagation(); sfx('ui'); showSelect(G.startStage); });
+  const unlock = () => { ensureAudio(); if (G.scene === 'title' || G.scene === 'select') playBgm('bgm_title'); };
   window.addEventListener('pointerdown', unlock, { once: true });
 }
 function boot() {
@@ -2382,7 +2835,7 @@ function boot() {
   requestAnimationFrame(frame);
   loadImages().then(() => {
     buildFrameIndex(); G.ready = true; syncTitle();
-    window.__ISSUM = { G, AU, CHARS, STAGES, ETYPES, FR, IMG, ANC, FAILED, stageOf, buildWaveQueue, startRun, startWave, spawnEnemy, spawnProp, triggerFever, triggerProp, triggerMax, startSlash, bossShatter, damageEnemy, killEnemy, addRing, burst, flashScreen, toast, showChain, showMax, showCutin, openUpgrade, applyUpgrade, gameOver, syncHUD, showTitle, syncTitle, playVoice, haptic, hitFlash };
+    window.__ISSUM = { G, AU, CHARS, STAGES, SELCFG, ETYPES, FR, IMG, ANC, FAILED, stageOf, buildWaveQueue, startRun, startWave, spawnEnemy, spawnProp, triggerFever, triggerProp, triggerMax, startSlash, bossShatter, damageEnemy, killEnemy, addRing, burst, flashScreen, toast, showChain, showMax, showCutin, openUpgrade, applyUpgrade, gameOver, syncHUD, showTitle, syncTitle, showSelect, syncSelect, selectChar, setSelStage, openHelp, closeHelp, playVoice, haptic, hitFlash };
     if (G.pendingStart >= 0) { const i = G.pendingStart; G.pendingStart = -1; startRun(i, G.selStage); }
   });
 }
