@@ -686,6 +686,70 @@ button.dextab.on{background:linear-gradient(180deg,#3a2b10,#1c1206);box-shadow:i
 #endingView .ev-reward b{color:#ffe14a}
 #endingView .ev-btns{display:flex;gap:8px;margin-top:10px}
 #endingView .ev-btns .btn{flex:1 1 0;min-height:44px;font-size:13px;padding:10px 6px}
+
+/* ── KO / EN 언어 토글 ── */
+.langbtn{position:absolute;right:8px;top:8px;z-index:30;display:flex;align-items:center;height:26px;padding:0;border:0;cursor:pointer;font-family:'Galmuri11B';font-size:11px;line-height:11px;letter-spacing:.5px;background:rgba(8,10,24,.84);box-shadow:inset 0 0 0 2px #05060f,inset 0 0 0 3px #8d7a3c,0 0 0 2px #05060f;color:#8f97b2;-webkit-appearance:none;appearance:none}
+.langbtn span{display:flex;align-items:center;height:100%;padding:0 6px}
+.langbtn .lko.on,.langbtn .len.on{background:linear-gradient(180deg,#ffe9a8 0%,#ffb234 42%,#e8681a 100%);color:#2a0806}
+.langbtn .lsep{color:#5d6478;padding:0 1px}
+#select .langbtn{position:static;flex:none;height:22px;font-size:10px;letter-spacing:0;margin-left:1px}
+#select .langbtn span{padding:0 4px}
+
+/* ── English (EN) typography fit ── */
+#screen.en .wtxt{font-size:42px;line-height:112px;letter-spacing:2px;padding-left:2px}
+#screen.en .subplate .stxt{font-size:18px;letter-spacing:.5px}
+#screen.en .b-start .btxt{font-size:29px;letter-spacing:2px}
+#screen.en .b-go .btxt{font-size:28px;letter-spacing:2px}
+#screen.en .b-go.lockgo .btxt{font-size:16px;letter-spacing:0}
+#screen.en #select .topbar{gap:4px;padding:0 6px}
+#screen.en #select .tback .tt,#screen.en #select .tscore .lb,#screen.en #select .tscore .vl,#screen.en #select .tgem .n,#screen.en #select .tdex .tt,#screen.en #select .thelp .tt{font-size:10px}
+#screen.en #select .tdex .cnt{font-size:9px}
+#screen.en #select .langbtn{font-size:9px}
+#screen.en #select .langbtn span{padding:0 3px}
+#select .topbar.tight{gap:3px;padding:0 5px}
+#select .topbar.tight .tt,#select .topbar.tight .lb,#select .topbar.tight .vl,#select .topbar.tight .n{font-size:10px}
+#select .topbar.tight .cnt{font-size:9px}
+#select .topbar.tight .langbtn{font-size:9px}
+#select .topbar.tight .langbtn span{padding:0 3px}
+#select .topbar.tight .tback{padding-left:0}
+#select .topbar.tight .tdex,#select .topbar.tight .thelp{padding-left:4px}
+#select .topbar.tight .tgem{padding-left:3px}
+#screen.en .toast{font-size:9.5px;line-height:12.5px;letter-spacing:0;white-space:normal;text-align:center;max-width:372px}
+#screen.en #select .cnline{font-size:30px;letter-spacing:0}
+#screen.en #select .trait .tt{font-size:12px}
+#screen.en #select .maxname .mn{font-size:20px}
+#screen.en #select .maxsub{font-size:11px;letter-spacing:0}
+#screen.en #select .skill .stxt{font-size:15px}
+#screen.en #select .skill.long .stxt{font-size:12.5px}
+#screen.en #select .stname{font-size:18px}
+#screen.en #select .stagebar.long .stname{font-size:14.5px}
+#screen.en #select .v5lb{font-size:9px;letter-spacing:0}
+#screen.en #select .diffchip .dopt{font-size:10px;letter-spacing:0;padding:0 5px}
+#screen.en .logo-row b{font-size:15px;letter-spacing:0}
+#screen.en .logo-sub{font-size:7px;letter-spacing:0}
+#screen.en .drag .dt1{font-size:15px}
+#screen.en .drag .dt2{font-size:10px}
+#screen.en #cutMaxLb{letter-spacing:0}
+#screen.en #iaido .ia-badge .btxt{font-size:12px}
+#screen.en #iaido .ia-subchip{font-size:8.5px;letter-spacing:0}
+#screen.en #iaido .slitLabel .sname{font-size:18px}
+#screen.en #iaido .slitLabel .ssub{font-size:8.5px}
+#screen.en #upgradeModal .bm-tline{font-size:33px;letter-spacing:1px}
+#screen.en #upgradeModal .bm-sub{font-size:9px;letter-spacing:0}
+#screen.en #upgradeModal .bm-nm{font-size:12px}
+#screen.en #upgradeModal .bm-nm.big{font-size:14px;line-height:19px}
+#screen.en #upgradeModal .bm-desc{font-size:8px;line-height:12px}
+#screen.en #upgradeModal .bm-stat{font-size:7.5px}
+#screen.en #upgradeModal .bm-rar{letter-spacing:0}
+#screen.en .relcard .rsrc{white-space:normal;line-height:10px}
+#screen.en .relcard .rname{font-size:10px}
+#screen.en .dexrow .dtt{white-space:normal;line-height:12px}
+#screen.en #endingView .ev-char{font-size:16px}
+#screen.en .cut-l1{font-size:10px}
+#screen.en .overgrid .k{letter-spacing:0}
+#screen.en .hrows .hr .k{letter-spacing:0}
+#screen.en .drag .darrow{width:236px;height:25px}
+#screen.en .dchip{font-size:9px}
 </style>
 </head>
 <body>
@@ -708,9 +772,9 @@ button.dextab.on{background:linear-gradient(180deg,#3a2b10,#1c1206);box-shadow:i
       <svg class="ia-embers" id="iaEmbers" viewBox="0 0 393 852" shape-rendering="crispEdges"></svg>
       <svg class="ia-ring" id="iaRing" viewBox="0 0 393 852"></svg>
       <svg class="ia-gold" id="iaGold" viewBox="0 0 393 852"></svg>
-      <div class="ia-badge" id="iaBadge"><span id="iaBolt1"></span><span class="btxt"><b>1초 발도 결투!</b> 선을 그어 튕겨내라!</span><span id="iaBolt2"></span></div>
-      <div class="ia-subchip" id="iaSubChip"><span id="iaDia"></span><span><b>제한 0.8초</b> · 시작 원에서 화살표 끝까지 한 번에 긋기</span></div>
-      <div class="ia-ulttag" id="iaUltTag"><span id="iaFlame"></span><span>필살기 준비!</span></div>
+      <div class="ia-badge" id="iaBadge"><span id="iaBolt1"></span><span class="btxt"><b id="iaBadgeB">1초 발도 결투!</b> <span id="iaBadgeS">선을 그어 튕겨내라!</span></span><span id="iaBolt2"></span></div>
+      <div class="ia-subchip" id="iaSubChip"><span id="iaDia"></span><span><b id="iaSubB">제한 0.8초</b><span id="iaSubS"> · 시작 원에서 화살표 끝까지 한 번에 긋기</span></span></div>
+      <div class="ia-ulttag" id="iaUltTag"><span id="iaFlame"></span><span id="iaUltTxt">필살기 준비!</span></div>
       <div class="ia-timechip" id="iaTimeChip"><span id="iaClock"></span><span class="ttime" id="iaTimeTxt">0.8초</span></div>
       <div class="ia-starttag" id="iaStartTag">시작</div>
     </div>
@@ -735,7 +799,7 @@ button.dextab.on{background:linear-gradient(180deg,#3a2b10,#1c1206);box-shadow:i
           <svg class="slitBolt" id="iaSlitBolt" viewBox="0 0 425 88"></svg>
         </div></div>
         <div class="slitLabel">
-          <span class="sbadge">발도 간파!</span>
+          <span class="sbadge" id="iaSlitBadge">발도 간파!</span>
           <span class="sname" id="iaSlitName">번개 무사</span>
           <span class="ssub" id="iaSlitSub">눈빛으로 1초를 가른다!</span>
         </div>
@@ -757,7 +821,7 @@ button.dextab.on{background:linear-gradient(180deg,#3a2b10,#1c1206);box-shadow:i
       </div>
     </div>
     <div class="cut-plate">
-      <div class="cut-l1"><span class="cut-badge">진·일섬!</span>MAX 필살기 <b id="cutName"></b></div>
+      <div class="cut-l1"><span class="cut-badge" id="cutBadge">진·일섬!</span><span id="cutMaxLb">MAX 필살기</span> <b id="cutName"></b></div>
       <div class="cut-l2" id="cutSkill"></div>
       <div class="cut-l3" id="cutSub"></div>
     </div>
@@ -770,15 +834,15 @@ button.dextab.on{background:linear-gradient(180deg,#3a2b10,#1c1206);box-shadow:i
       <div class="val ol" id="scoreVal">0</div>
     </div>
     <div class="logo">
-      <div class="logo-row"><span id="logoBolt"></span><b class="ol">일섬</b></div>
-      <div class="logo-sub">1초의 칼날</div>
+      <div class="logo-row"><span id="logoBolt"></span><b class="ol" id="logoMain">일섬</b></div>
+      <div class="logo-sub" id="logoSub">1초의 칼날</div>
     </div>
     <div class="panel p-hp">
-      <div class="lbl cyan">체력</div>
+      <div class="lbl cyan" id="hpLb">체력</div>
       <div class="hearts" id="hearts"></div>
     </div>
     <div class="gauge">
-      <span class="glabel">일섬 게이지</span>
+      <span class="glabel" id="gaugeLb">일섬 게이지</span>
       <span class="segs" id="segs"><i></i><i></i><i></i><i></i><i></i></span>
       <span class="gmax" id="gmax">MAX</span>
     </div>
@@ -804,12 +868,12 @@ button.dextab.on{background:linear-gradient(180deg,#3a2b10,#1c1206);box-shadow:i
     <div class="panel cy drag">
       <div class="drag-top">
         <span id="guideHand"></span>
-        <div class="dt1 ol">쭉— 그어 <b>한 번에 베세요!</b></div>
+        <div class="dt1 ol" id="guideT1">쭉— 그어 <b>한 번에 베세요!</b></div>
       </div>
-      <div class="dt2 ol">3마리 이상 엮어 베면 일섬 게이지 충전</div>
+      <div class="dt2 ol" id="guideT2">3마리 이상 엮어 베면 일섬 게이지 충전</div>
       <div class="drag-bot">
         <span id="guideArrow"></span>
-        <span class="dchip">손가락 드래그</span>
+        <span class="dchip" id="guideChip">손가락 드래그</span>
       </div>
     </div>
   </div>
@@ -857,7 +921,7 @@ button.dextab.on{background:linear-gradient(180deg,#3a2b10,#1c1206);box-shadow:i
 
       <div class="word">
         <div class="wrot">
-          <div class="wtxt">
+          <div class="wtxt" id="embWord">
             <span class="w-glow">일섬</span><span class="w-deep">일섬</span><span class="w-crim">일섬</span><span class="w-out">일섬</span><span class="w-gold">일섬</span><span class="w-fill">일섬</span>
           </div>
         </div>
@@ -887,17 +951,18 @@ button.dextab.on{background:linear-gradient(180deg,#3a2b10,#1c1206);box-shadow:i
       </svg>
 
       <div class="sub">
-        <div class="subplate" id="subplate"><span id="embDia1"></span><span class="stxt rtxt">1초의 칼날</span><span id="embDia2"></span></div>
+        <div class="subplate" id="subplate"><span id="embDia1"></span><span class="stxt rtxt" id="embSub">1초의 칼날</span><span id="embDia2"></span></div>
       </div>
     </div>
 
     <!-- 하단: 검은 띠 없이 바닥 위 금빛 아케이드 버튼 -->
     <div class="floorglow"></div>
-    <button type="button" class="tbtn btn-gold b-start" id="bStart" aria-label="게임 시작"><span id="startIcon"></span><span class="btxt">게임 시작</span></button>
+    <button type="button" id="langTitle" class="langbtn" aria-label="Language"><span class="lko on">KO</span><span class="lsep">/</span><span class="len">EN</span></button>
+    <button type="button" class="tbtn btn-gold b-start" id="bStart" aria-label="게임 시작"><span id="startIcon"></span><span class="btxt" id="startTxt">게임 시작</span></button>
 
     <div class="slimrow" id="slimrow">
-      <button type="button" class="slim" id="metaBtn"><span id="metaIcon"></span><span class="btxt">영구 강화</span></button>
-      <button type="button" class="slim" id="bHelp"><span id="helpIconT"></span><span class="btxt">도움말</span></button>
+      <button type="button" class="slim" id="metaBtn"><span id="metaIcon"></span><span class="btxt" id="metaTxt">영구 강화</span></button>
+      <button type="button" class="slim" id="bHelp"><span id="helpIconT"></span><span class="btxt" id="helpTxt">도움말</span></button>
       <button type="button" class="slim sq" id="bSnd" aria-label="소리"><span id="sndIcon"></span></button>
     </div>
 
@@ -918,11 +983,12 @@ button.dextab.on{background:linear-gradient(180deg,#3a2b10,#1c1206);box-shadow:i
 
     <!-- 상단 미니멀 바 -->
     <div class="topbar" id="topbar">
-      <button type="button" class="tback" id="selBack"><span id="selBackIcon"></span><span class="tt">타이틀</span></button>
-      <div class="tscore" id="tScore"><span class="lb">최고</span><span class="vl" id="selBest">0</span></div>
-      <div class="tgem" id="tGem"><span id="selGem"></span><span class="n">영혼석 <span id="selSoul">0</span></span></div>
-      <button type="button" class="tdex" id="tDex" aria-label="도감"><span id="tDexIcon"></span><span class="tt">도감</span><span class="cnt" id="tDexCnt">0/5</span></button>
-      <button type="button" class="thelp" id="selHelp"><span id="selHelpIcon"></span><span class="tt">도움말</span></button>
+      <button type="button" class="tback" id="selBack"><span id="selBackIcon"></span><span class="tt" id="selBackTxt">타이틀</span></button>
+      <div class="tscore" id="tScore"><span class="lb" id="bestLb">최고</span><span class="vl" id="selBest">0</span></div>
+      <div class="tgem" id="tGem"><span id="selGem"></span><span class="n"><span id="soulLb">영혼석</span> <span id="selSoul">0</span></span></div>
+      <button type="button" class="tdex" id="tDex" aria-label="도감"><span id="tDexIcon"></span><span class="tt" id="dexTxt">도감</span><span class="cnt" id="tDexCnt">0/5</span></button>
+      <button type="button" class="thelp" id="selHelp"><span id="selHelpIcon"></span><span class="tt" id="selHelpTxt">도움말</span></button>
+      <button type="button" id="langSelect" class="langbtn" aria-label="Language"><span class="lko on">KO</span><span class="lsep">/</span><span class="len">EN</span></button>
     </div>
 
     <!-- 확정 컷인: 액자 없이 누끼 그대로 크게 -->
@@ -954,7 +1020,7 @@ button.dextab.on{background:linear-gradient(180deg,#3a2b10,#1c1206);box-shadow:i
 
     <!-- MAX 필살기 -->
     <div class="maxblk" id="maxblk">
-      <div class="maxlbl"><span id="mxStar"></span><span>MAX 필살기</span></div>
+      <div class="maxlbl"><span id="mxStar"></span><span id="maxLbl">MAX 필살기</span></div>
       <div class="maxname"><span class="mn"><span class="mn-sh" id="mxSh"></span><span class="mn-out" id="mxOut"></span><span class="mn-fill" id="mxFill"></span></span></div>
       <div class="maxsub"><span id="mxDia"></span><span id="mxSub"></span></div>
     </div>
@@ -964,13 +1030,13 @@ button.dextab.on{background:linear-gradient(180deg,#3a2b10,#1c1206);box-shadow:i
 
     <!-- v5 한 줄: 난이도 칩 + 유물 2칸 미니 슬롯 -->
     <div class="v5row" id="v5row">
-      <span class="v5lb">난이도</span>
+      <span class="v5lb" id="diffLb">난이도</span>
       <div class="diffchip" id="diffChip">
         <button type="button" class="dopt" data-d="0">일반</button>
         <button type="button" class="dopt" data-d="1">수라</button>
         <button type="button" class="dopt hell" data-d="2">지옥</button>
       </div>
-      <span class="v5lb">유물</span>
+      <span class="v5lb" id="relicLb">유물</span>
       <button type="button" class="relicslots" id="relicSlots" aria-label="유물 장착"><span class="rslot empty" data-slot="0"><img class="px" alt=""></span><span class="rslot empty" data-slot="1"><img class="px" alt=""></span></button>
     </div>
 
@@ -1002,17 +1068,17 @@ button.dextab.on{background:linear-gradient(180deg,#3a2b10,#1c1206);box-shadow:i
       <div class="bm-head">
         <div class="bm-kick" id="upTitle"><span id="bmDia1"></span><span id="bmKickTxt">WAVE 4 · BOSS 격파!</span><span id="bmDia2"></span></div>
         <div class="bm-title"><div class="bm-trot">
-          <div class="bm-tline"><span class="bm-tsh">축복 선택</span><span class="bm-tout">축복 선택</span><span class="bm-trim">축복 선택</span><span class="bm-fill">축복 선택</span></div>
+          <div class="bm-tline" id="bmTline"><span class="bm-tsh">축복 선택</span><span class="bm-tout">축복 선택</span><span class="bm-trim">축복 선택</span><span class="bm-fill">축복 선택</span></div>
         </div></div>
-        <div class="bm-sub">세 축복 중 하나를 골라 일섬에 새기세요</div>
+        <div class="bm-sub" id="bmSub">세 축복 중 하나를 골라 일섬에 새기세요</div>
       </div>
       <div class="bm-cards" id="upCards"></div>
       <div class="bm-have">
-        <div class="bm-hhead"><i class="sbar"></i><span class="htitle">현재 보유 축복</span><span class="hcnt" id="bmHaveCnt">0 / 6</span></div>
+        <div class="bm-hhead"><i class="sbar"></i><span class="htitle" id="bmHaveTitle">현재 보유 축복</span><span class="hcnt" id="bmHaveCnt">0 / 6</span></div>
         <div class="bm-chips" id="bmChips"></div>
       </div>
-      <div class="bm-timer"><span class="tlb">선택 시간</span><div class="tbar"><i id="bmTimerBar"></i></div><span class="tval" id="bmTimerVal">12</span></div>
-      <div class="bm-foot">카드를 탭해 축복을 선택하세요</div>
+      <div class="bm-timer"><span class="tlb" id="bmTimeLb">선택 시간</span><div class="tbar"><i id="bmTimerBar"></i></div><span class="tval" id="bmTimerVal">12</span></div>
+      <div class="bm-foot" id="bmFoot">카드를 탭해 축복을 선택하세요</div>
       <div class="bm-copy">© 2026 흑풍동자(wins1983). All rights reserved.</div>
     </div>
   </div>
@@ -1020,10 +1086,10 @@ button.dextab.on{background:linear-gradient(180deg,#3a2b10,#1c1206);box-shadow:i
   <!-- ════════════ v5 도감 모달 (엔딩 5 · 유물 7) ════════════ -->
   <div id="dexModal" class="modal hidden">
     <div class="mbox cy dexbox">
-      <div class="dexhead"><span id="dexTrophy"></span><span class="dext">도감</span><span class="dexc" id="dexCount">엔딩 0/5 · 유물 0/7</span></div>
+      <div class="dexhead"><span id="dexTrophy"></span><span class="dext" id="dexTitle">도감</span><span class="dexc" id="dexCount">엔딩 0/5 · 유물 0/7</span></div>
       <div class="dextabs">
-        <button type="button" class="dextab on" id="dexTabE">🏆 엔딩 <b id="dexEC">0/5</b></button>
-        <button type="button" class="dextab" id="dexTabR">◆ 유물 <b id="dexRC">0/7</b></button>
+        <button type="button" class="dextab on" id="dexTabE">🏆 <span id="dexTabET">엔딩</span> <b id="dexEC">0/5</b></button>
+        <button type="button" class="dextab" id="dexTabR">◆ <span id="dexTabRT">유물</span> <b id="dexRC">0/7</b></button>
       </div>
       <div class="dexbody" id="dexBody"></div>
       <div class="btnrow"><button type="button" class="btn wide" id="dexClose">닫기</button></div>
@@ -1033,8 +1099,8 @@ button.dextab.on{background:linear-gradient(180deg,#3a2b10,#1c1206);box-shadow:i
   <!-- ════════════ v5 유물 장착 모달 ════════════ -->
   <div id="relicModal" class="modal hidden">
     <div class="mbox cy dexbox">
-      <div class="relmodaltitle">유물 장착<span id="relCount">0 / 7</span></div>
-      <div class="msub">보스 첫 격파 시 영구 해금 · 2칸까지 장착 · 같은 유물 중복 불가</div>
+      <div class="relmodaltitle"><span id="relTitle">유물 장착</span><span id="relCount">0 / 7</span></div>
+      <div class="msub" id="relSub">보스 첫 격파 시 영구 해금 · 2칸까지 장착 · 같은 유물 중복 불가</div>
       <div class="relbody" id="relBody"></div>
       <div class="relfoot" id="relFoot">7 / 7 수집 완성 시 칭호 「유물 수집가」</div>
       <div class="btnrow"><button type="button" class="btn wide" id="relicClose">닫기</button></div>
@@ -1046,13 +1112,13 @@ button.dextab.on{background:linear-gradient(180deg,#3a2b10,#1c1206);box-shadow:i
     <div class="ev-inner">
       <div class="ev-top">
         <button type="button" class="ev-btn" id="evBack">‹ 도감</button>
-        <div class="ev-mid"><span id="evTopIcon"></span> 엔딩 컬렉션 <b id="evCount">0/5</b></div>
+        <div class="ev-mid"><span id="evTopIcon"></span> <span id="evCollLb">엔딩 컬렉션</span> <b id="evCount">0/5</b></div>
         <button type="button" class="ev-btn" id="evClose">닫기</button>
       </div>
       <div class="ev-frame" id="evFrame">
         <img id="evImg" alt="">
         <div class="ev-no" id="evNo">ENDING <b>01</b></div>
-        <div class="ev-lock">황혼의 천신 격파</div>
+        <div class="ev-lock" id="evLock">황혼의 천신 격파</div>
       </div>
       <div class="ev-meta">
         <div class="ev-face"><img id="evFace" alt=""></div>
@@ -1077,9 +1143,9 @@ button.dextab.on{background:linear-gradient(180deg,#3a2b10,#1c1206);box-shadow:i
       <div class="overtitle">GAME OVER</div>
       <div class="overscore"><span id="overScore">0</span><span class="newrec hidden" id="newRec">NEW RECORD!</span></div>
       <div class="overgrid">
-        <div><div class="k">최고 점수</div><div class="v gold" id="overBest">0</div></div>
-        <div><div class="k">도달 웨이브</div><div class="v" id="overWave">1</div></div>
-        <div><div class="k">영혼석</div><div class="v gold" id="overSouls">+0</div></div>
+        <div><div class="k" id="overLb1">최고 점수</div><div class="v gold" id="overBest">0</div></div>
+        <div><div class="k" id="overLb2">도달 웨이브</div><div class="v" id="overWave">1</div></div>
+        <div><div class="k" id="overLb3">영혼석</div><div class="v gold" id="overSouls">+0</div></div>
       </div>
       <div class="msub" id="overSub">다시 도전해 볼까요?</div>
       <div class="btnrow">
@@ -1092,19 +1158,19 @@ button.dextab.on{background:linear-gradient(180deg,#3a2b10,#1c1206);box-shadow:i
   <!-- ════════════ 영구 강화 ════════════ -->
   <div id="metaModal" class="modal hidden">
     <div class="mbox cy">
-      <div class="mtitle">영구 강화</div>
-      <div class="msub">영혼석으로 영구히 강해지세요</div>
+      <div class="mtitle" id="metaTitle">영구 강화</div>
+      <div class="msub" id="metaSub">영혼석으로 영구히 강해지세요</div>
       <div id="metaRows"></div>
-      <div class="msouls">보유 영혼석 <b id="metaSouls">0</b></div>
+      <div class="msouls"><span id="metaSoulsLb">보유 영혼석</span> <b id="metaSouls">0</b></div>
       <div class="btnrow"><button class="btn wide" id="metaClose">돌아가기</button></div>
     </div>
   </div>
   <!-- ════════════ 도움말 모달 (타이틀·선택 공용) ════════════ -->
   <div id="helpModal" class="modal hidden">
     <div class="mbox cy">
-      <div class="mtitle">도움말</div>
-      <div class="msub">쭉— 그어 한 번에 베는 1초의 칼날</div>
-      <div class="hrows">
+      <div class="mtitle" id="helpTitle">도움말</div>
+      <div class="msub" id="helpSub">쭉— 그어 한 번에 베는 1초의 칼날</div>
+      <div class="hrows" id="helpRows">
         <div class="hr"><span class="k">조작</span>누르고 끌면 <b>0.25× 슬로우</b> — 떼는 순간 궤적 따라 <b>일섬!</b></div>
         <div class="hr"><span class="k">취소</span>잘못 그렸으면 <b>시작점으로 되돌려 떼기</b> — 조준 취소</div>
         <div class="hr"><span class="k">연쇄</span><b>3마리 이상</b> 베면 게이지 충전 · <b>MAX</b>로 전용 필살기!</div>
@@ -1116,7 +1182,7 @@ button.dextab.on{background:linear-gradient(180deg,#3a2b10,#1c1206);box-shadow:i
 </div></div>
 <script>
 
-const ASSETS = {"base":"","img":{"boss_abyss_attack_1":"assets/img/f_boss_abyss_attack_1.png","boss_abyss_attack_2":"assets/img/f_boss_abyss_attack_2.png","boss_abyss_attack_3":"assets/img/f_boss_abyss_attack_3.png","boss_abyss_attack_4":"assets/img/f_boss_abyss_attack_4.png","boss_abyss_walk_1":"assets/img/f_boss_abyss_walk_1.png","boss_abyss_walk_2":"assets/img/f_boss_abyss_walk_2.png","boss_abyss_walk_3":"assets/img/f_boss_abyss_walk_3.png","boss_abyss_walk_4":"assets/img/f_boss_abyss_walk_4.png","boss_heaven_attack_1":"assets/img/f_boss_heaven_attack_1.png","boss_heaven_attack_2":"assets/img/f_boss_heaven_attack_2.png","boss_heaven_attack_3":"assets/img/f_boss_heaven_attack_3.png","boss_heaven_attack_4":"assets/img/f_boss_heaven_attack_4.png","boss_heaven_walk_1":"assets/img/f_boss_heaven_walk_1.png","boss_heaven_walk_2":"assets/img/f_boss_heaven_walk_2.png","boss_heaven_walk_3":"assets/img/f_boss_heaven_walk_3.png","boss_heaven_walk_4":"assets/img/f_boss_heaven_walk_4.png","boss_ice_attack_1":"assets/img/f_boss_ice_attack_1.png","boss_ice_attack_2":"assets/img/f_boss_ice_attack_2.png","boss_ice_attack_3":"assets/img/f_boss_ice_attack_3.png","boss_ice_attack_4":"assets/img/f_boss_ice_attack_4.png","boss_ice_walk_1":"assets/img/f_boss_ice_walk_1.png","boss_ice_walk_2":"assets/img/f_boss_ice_walk_2.png","boss_ice_walk_3":"assets/img/f_boss_ice_walk_3.png","boss_ice_walk_4":"assets/img/f_boss_ice_walk_4.png","boss_lava_attack_1":"assets/img/f_boss_lava_attack_1.png","boss_lava_attack_2":"assets/img/f_boss_lava_attack_2.png","boss_lava_attack_3":"assets/img/f_boss_lava_attack_3.png","boss_lava_attack_4":"assets/img/f_boss_lava_attack_4.png","boss_lava_walk_1":"assets/img/f_boss_lava_walk_1.png","boss_lava_walk_2":"assets/img/f_boss_lava_walk_2.png","boss_lava_walk_3":"assets/img/f_boss_lava_walk_3.png","boss_lava_walk_4":"assets/img/f_boss_lava_walk_4.png","boss_maple_attack_1":"assets/img/f_boss_maple_attack_1.png","boss_maple_attack_2":"assets/img/f_boss_maple_attack_2.png","boss_maple_attack_3":"assets/img/f_boss_maple_attack_3.png","boss_maple_attack_4":"assets/img/f_boss_maple_attack_4.png","boss_maple_walk_1":"assets/img/f_boss_maple_walk_1.png","boss_maple_walk_2":"assets/img/f_boss_maple_walk_2.png","boss_maple_walk_3":"assets/img/f_boss_maple_walk_3.png","boss_maple_walk_4":"assets/img/f_boss_maple_walk_4.png","boss_sky_attack_1":"assets/img/f_boss_sky_attack_1.png","boss_sky_attack_2":"assets/img/f_boss_sky_attack_2.png","boss_sky_attack_3":"assets/img/f_boss_sky_attack_3.png","boss_sky_attack_4":"assets/img/f_boss_sky_attack_4.png","boss_sky_walk_1":"assets/img/f_boss_sky_walk_1.png","boss_sky_walk_2":"assets/img/f_boss_sky_walk_2.png","boss_sky_walk_3":"assets/img/f_boss_sky_walk_3.png","boss_sky_walk_4":"assets/img/f_boss_sky_walk_4.png","enemy_boss_attack_1":"assets/img/f_enemy_boss_attack_1.png","enemy_boss_attack_2":"assets/img/f_enemy_boss_attack_2.png","enemy_boss_attack_3":"assets/img/f_enemy_boss_attack_3.png","enemy_boss_attack_4":"assets/img/f_enemy_boss_attack_4.png","enemy_boss_walk_1":"assets/img/f_enemy_boss_walk_1.png","enemy_boss_walk_2":"assets/img/f_enemy_boss_walk_2.png","enemy_boss_walk_3":"assets/img/f_enemy_boss_walk_3.png","enemy_boss_walk_4":"assets/img/f_enemy_boss_walk_4.png","enemy_fire_attack_1":"assets/img/f_enemy_fire_attack_1.png","enemy_fire_attack_2":"assets/img/f_enemy_fire_attack_2.png","enemy_fire_attack_3":"assets/img/f_enemy_fire_attack_3.png","enemy_fire_attack_4":"assets/img/f_enemy_fire_attack_4.png","enemy_fire_walk_1":"assets/img/f_enemy_fire_walk_1.png","enemy_fire_walk_2":"assets/img/f_enemy_fire_walk_2.png","enemy_fire_walk_3":"assets/img/f_enemy_fire_walk_3.png","enemy_fire_walk_4":"assets/img/f_enemy_fire_walk_4.png","enemy_shield_attack_1":"assets/img/f_enemy_shield_attack_1.png","enemy_shield_attack_2":"assets/img/f_enemy_shield_attack_2.png","enemy_shield_attack_3":"assets/img/f_enemy_shield_attack_3.png","enemy_shield_attack_4":"assets/img/f_enemy_shield_attack_4.png","enemy_shield_walk_1":"assets/img/f_enemy_shield_walk_1.png","enemy_shield_walk_2":"assets/img/f_enemy_shield_walk_2.png","enemy_shield_walk_3":"assets/img/f_enemy_shield_walk_3.png","enemy_shield_walk_4":"assets/img/f_enemy_shield_walk_4.png","enemy_skeleton_attack_1":"assets/img/f_enemy_skeleton_attack_1.png","enemy_skeleton_attack_2":"assets/img/f_enemy_skeleton_attack_2.png","enemy_skeleton_attack_3":"assets/img/f_enemy_skeleton_attack_3.png","enemy_skeleton_attack_4":"assets/img/f_enemy_skeleton_attack_4.png","enemy_skeleton_walk_1":"assets/img/f_enemy_skeleton_walk_1.png","enemy_skeleton_walk_2":"assets/img/f_enemy_skeleton_walk_2.png","enemy_skeleton_walk_3":"assets/img/f_enemy_skeleton_walk_3.png","enemy_skeleton_walk_4":"assets/img/f_enemy_skeleton_walk_4.png","enemy_yokai_attack_1":"assets/img/f_enemy_yokai_attack_1.png","enemy_yokai_attack_2":"assets/img/f_enemy_yokai_attack_2.png","enemy_yokai_attack_3":"assets/img/f_enemy_yokai_attack_3.png","enemy_yokai_attack_4":"assets/img/f_enemy_yokai_attack_4.png","enemy_yokai_walk_1":"assets/img/f_enemy_yokai_walk_1.png","enemy_yokai_walk_2":"assets/img/f_enemy_yokai_walk_2.png","enemy_yokai_walk_3":"assets/img/f_enemy_yokai_walk_3.png","enemy_yokai_walk_4":"assets/img/f_enemy_yokai_walk_4.png","hero1_idle_1":"assets/img/f_hero1_idle_1.png","hero1_idle_2":"assets/img/f_hero1_idle_2.png","hero1_idle_3":"assets/img/f_hero1_idle_3.png","hero1_idle_4":"assets/img/f_hero1_idle_4.png","hero1_slash_1":"assets/img/f_hero1_slash_1.png","hero1_slash_2":"assets/img/f_hero1_slash_2.png","hero1_slash_3":"assets/img/f_hero1_slash_3.png","hero1_slash_4":"assets/img/f_hero1_slash_4.png","hero1_sprint_1":"assets/img/f_hero1_sprint_1.png","hero1_sprint_2":"assets/img/f_hero1_sprint_2.png","hero1_sprint_3":"assets/img/f_hero1_sprint_3.png","hero1_sprint_4":"assets/img/f_hero1_sprint_4.png","hero2_idle_1":"assets/img/f_hero2_idle_1.png","hero2_idle_2":"assets/img/f_hero2_idle_2.png","hero2_idle_3":"assets/img/f_hero2_idle_3.png","hero2_idle_4":"assets/img/f_hero2_idle_4.png","hero2_slash_1":"assets/img/f_hero2_slash_1.png","hero2_slash_2":"assets/img/f_hero2_slash_2.png","hero2_slash_3":"assets/img/f_hero2_slash_3.png","hero2_slash_4":"assets/img/f_hero2_slash_4.png","hero2_sprint_1":"assets/img/f_hero2_sprint_1.png","hero2_sprint_2":"assets/img/f_hero2_sprint_2.png","hero2_sprint_3":"assets/img/f_hero2_sprint_3.png","hero2_sprint_4":"assets/img/f_hero2_sprint_4.png","hero3_idle_1":"assets/img/f_hero3_idle_1.png","hero3_idle_2":"assets/img/f_hero3_idle_2.png","hero3_idle_3":"assets/img/f_hero3_idle_3.png","hero3_idle_4":"assets/img/f_hero3_idle_4.png","hero3_slash_1":"assets/img/f_hero3_slash_1.png","hero3_slash_2":"assets/img/f_hero3_slash_2.png","hero3_slash_3":"assets/img/f_hero3_slash_3.png","hero3_slash_4":"assets/img/f_hero3_slash_4.png","hero3_sprint_1":"assets/img/f_hero3_sprint_1.png","hero3_sprint_2":"assets/img/f_hero3_sprint_2.png","hero3_sprint_3":"assets/img/f_hero3_sprint_3.png","hero3_sprint_4":"assets/img/f_hero3_sprint_4.png","hero4_idle_1":"assets/img/f_hero4_idle_1.png","hero4_idle_2":"assets/img/f_hero4_idle_2.png","hero4_idle_3":"assets/img/f_hero4_idle_3.png","hero4_idle_4":"assets/img/f_hero4_idle_4.png","hero4_slash_1":"assets/img/f_hero4_slash_1.png","hero4_slash_2":"assets/img/f_hero4_slash_2.png","hero4_slash_3":"assets/img/f_hero4_slash_3.png","hero4_slash_4":"assets/img/f_hero4_slash_4.png","hero4_sprint_1":"assets/img/f_hero4_sprint_1.png","hero4_sprint_2":"assets/img/f_hero4_sprint_2.png","hero4_sprint_3":"assets/img/f_hero4_sprint_3.png","hero4_sprint_4":"assets/img/f_hero4_sprint_4.png","hero5_idle_1":"assets/img/f_hero5_idle_1.png","hero5_idle_2":"assets/img/f_hero5_idle_2.png","hero5_idle_3":"assets/img/f_hero5_idle_3.png","hero5_idle_4":"assets/img/f_hero5_idle_4.png","hero5_slash_1":"assets/img/f_hero5_slash_1.png","hero5_slash_2":"assets/img/f_hero5_slash_2.png","hero5_slash_3":"assets/img/f_hero5_slash_3.png","hero5_slash_4":"assets/img/f_hero5_slash_4.png","hero5_sprint_1":"assets/img/f_hero5_sprint_1.png","hero5_sprint_2":"assets/img/f_hero5_sprint_2.png","hero5_sprint_3":"assets/img/f_hero5_sprint_3.png","hero5_sprint_4":"assets/img/f_hero5_sprint_4.png","mob_abyss_attack_1":"assets/img/f_mob_abyss_attack_1.png","mob_abyss_attack_2":"assets/img/f_mob_abyss_attack_2.png","mob_abyss_attack_3":"assets/img/f_mob_abyss_attack_3.png","mob_abyss_attack_4":"assets/img/f_mob_abyss_attack_4.png","mob_abyss_walk_1":"assets/img/f_mob_abyss_walk_1.png","mob_abyss_walk_2":"assets/img/f_mob_abyss_walk_2.png","mob_abyss_walk_3":"assets/img/f_mob_abyss_walk_3.png","mob_abyss_walk_4":"assets/img/f_mob_abyss_walk_4.png","mob_crow_attack_1":"assets/img/f_mob_crow_attack_1.png","mob_crow_attack_2":"assets/img/f_mob_crow_attack_2.png","mob_crow_attack_3":"assets/img/f_mob_crow_attack_3.png","mob_crow_attack_4":"assets/img/f_mob_crow_attack_4.png","mob_crow_walk_1":"assets/img/f_mob_crow_walk_1.png","mob_crow_walk_2":"assets/img/f_mob_crow_walk_2.png","mob_crow_walk_3":"assets/img/f_mob_crow_walk_3.png","mob_crow_walk_4":"assets/img/f_mob_crow_walk_4.png","mob_frost_attack_1":"assets/img/f_mob_frost_attack_1.png","mob_frost_attack_2":"assets/img/f_mob_frost_attack_2.png","mob_frost_attack_3":"assets/img/f_mob_frost_attack_3.png","mob_frost_attack_4":"assets/img/f_mob_frost_attack_4.png","mob_frost_walk_1":"assets/img/f_mob_frost_walk_1.png","mob_frost_walk_2":"assets/img/f_mob_frost_walk_2.png","mob_frost_walk_3":"assets/img/f_mob_frost_walk_3.png","mob_frost_walk_4":"assets/img/f_mob_frost_walk_4.png","mob_golem_attack_1":"assets/img/f_mob_golem_attack_1.png","mob_golem_attack_2":"assets/img/f_mob_golem_attack_2.png","mob_golem_attack_3":"assets/img/f_mob_golem_attack_3.png","mob_golem_attack_4":"assets/img/f_mob_golem_attack_4.png","mob_golem_walk_1":"assets/img/f_mob_golem_walk_1.png","mob_golem_walk_2":"assets/img/f_mob_golem_walk_2.png","mob_golem_walk_3":"assets/img/f_mob_golem_walk_3.png","mob_golem_walk_4":"assets/img/f_mob_golem_walk_4.png","mob_heaven_attack_1":"assets/img/f_mob_heaven_attack_1.png","mob_heaven_attack_2":"assets/img/f_mob_heaven_attack_2.png","mob_heaven_attack_3":"assets/img/f_mob_heaven_attack_3.png","mob_heaven_attack_4":"assets/img/f_mob_heaven_attack_4.png","mob_heaven_walk_1":"assets/img/f_mob_heaven_walk_1.png","mob_heaven_walk_2":"assets/img/f_mob_heaven_walk_2.png","mob_heaven_walk_3":"assets/img/f_mob_heaven_walk_3.png","mob_heaven_walk_4":"assets/img/f_mob_heaven_walk_4.png","mob_ronin_attack_1":"assets/img/f_mob_ronin_attack_1.png","mob_ronin_attack_2":"assets/img/f_mob_ronin_attack_2.png","mob_ronin_attack_3":"assets/img/f_mob_ronin_attack_3.png","mob_ronin_attack_4":"assets/img/f_mob_ronin_attack_4.png","mob_ronin_walk_1":"assets/img/f_mob_ronin_walk_1.png","mob_ronin_walk_2":"assets/img/f_mob_ronin_walk_2.png","mob_ronin_walk_3":"assets/img/f_mob_ronin_walk_3.png","mob_ronin_walk_4":"assets/img/f_mob_ronin_walk_4.png","mob_sky_attack_1":"assets/img/f_mob_sky_attack_1.png","mob_sky_attack_2":"assets/img/f_mob_sky_attack_2.png","mob_sky_attack_3":"assets/img/f_mob_sky_attack_3.png","mob_sky_attack_4":"assets/img/f_mob_sky_attack_4.png","mob_sky_walk_1":"assets/img/f_mob_sky_walk_1.png","mob_sky_walk_2":"assets/img/f_mob_sky_walk_2.png","mob_sky_walk_3":"assets/img/f_mob_sky_walk_3.png","mob_sky_walk_4":"assets/img/f_mob_sky_walk_4.png","bg_abyss":"assets/img/bg_abyss.png","bg_arena":"assets/img/bg_arena.png","bg_heaven":"assets/img/bg_heaven.png","bg_ice":"assets/img/bg_ice.png","bg_lava":"assets/img/bg_lava.png","bg_maple":"assets/img/bg_maple.png","bg_sky":"assets/img/bg_sky.png","bless_chain":"assets/img/bless_chain.png","bless_flame":"assets/img/bless_flame.png","bless_synergy":"assets/img/bless_synergy.png","cutin_hero1":"assets/img/cutin_hero1.png","cutin_hero2":"assets/img/cutin_hero2.png","cutin_hero3":"assets/img/cutin_hero3.png","cutin_hero4":"assets/img/cutin_hero4.png","cutin_hero5":"assets/img/cutin_hero5.png","ending_bushi":"assets/img/ending_bushi.png","ending_kensei":"assets/img/ending_kensei.png","ending_knight":"assets/img/ending_knight.png","ending_mage":"assets/img/ending_mage.png","ending_ninja":"assets/img/ending_ninja.png","face_bushi":"assets/img/face_bushi.png","face_kensei":"assets/img/face_kensei.png","face_knight":"assets/img/face_knight.png","face_mage":"assets/img/face_mage.png","face_ninja":"assets/img/face_ninja.png","prop_barrel":"assets/img/prop_barrel.png","prop_stone":"assets/img/prop_stone.png","relic_charm":"assets/img/relic_charm.png","relic_feather":"assets/img/relic_feather.png","relic_horn":"assets/img/relic_horn.png","relic_ice":"assets/img/relic_ice.png","relic_ring":"assets/img/relic_ring.png","relic_scabbard":"assets/img/relic_scabbard.png","relic_seal":"assets/img/relic_seal.png","title_bg_dots":"assets/img/title_bg_dots.png"},"snd":{"bgm_abyss":"assets/snd/bgm_abyss.mp3","bgm_arena":"assets/snd/bgm_arena.mp3","bgm_heaven":"assets/snd/bgm_heaven.mp3","bgm_ice":"assets/snd/bgm_ice.mp3","bgm_lava":"assets/snd/bgm_lava.mp3","bgm_maple":"assets/snd/bgm_maple.mp3","bgm_sky":"assets/snd/bgm_sky.mp3","bgm_title":"assets/snd/bgm_title.mp3","v_bushi_hurt":"assets/snd/v_bushi_hurt.mp3","v_bushi_max":"assets/snd/v_bushi_max.mp3","v_bushi_slash1":"assets/snd/v_bushi_slash1.mp3","v_bushi_slash2":"assets/snd/v_bushi_slash2.mp3","v_bushi_slash3":"assets/snd/v_bushi_slash3.mp3","v_bushi_start":"assets/snd/v_bushi_start.mp3","v_kensei_hurt":"assets/snd/v_kensei_hurt.mp3","v_kensei_max":"assets/snd/v_kensei_max.mp3","v_kensei_slash1":"assets/snd/v_kensei_slash1.mp3","v_kensei_slash2":"assets/snd/v_kensei_slash2.mp3","v_kensei_slash3":"assets/snd/v_kensei_slash3.mp3","v_kensei_start":"assets/snd/v_kensei_start.mp3","v_knight_hurt":"assets/snd/v_knight_hurt.mp3","v_knight_max":"assets/snd/v_knight_max.mp3","v_knight_slash1":"assets/snd/v_knight_slash1.mp3","v_knight_slash2":"assets/snd/v_knight_slash2.mp3","v_knight_slash3":"assets/snd/v_knight_slash3.mp3","v_knight_start":"assets/snd/v_knight_start.mp3","v_mage_hurt":"assets/snd/v_mage_hurt.mp3","v_mage_max":"assets/snd/v_mage_max.mp3","v_mage_slash1":"assets/snd/v_mage_slash1.mp3","v_mage_slash2":"assets/snd/v_mage_slash2.mp3","v_mage_slash3":"assets/snd/v_mage_slash3.mp3","v_mage_start":"assets/snd/v_mage_start.mp3","v_ninja_hurt":"assets/snd/v_ninja_hurt.mp3","v_ninja_max":"assets/snd/v_ninja_max.mp3","v_ninja_slash1":"assets/snd/v_ninja_slash1.mp3","v_ninja_slash2":"assets/snd/v_ninja_slash2.mp3","v_ninja_slash3":"assets/snd/v_ninja_slash3.mp3","v_ninja_start":"assets/snd/v_ninja_start.mp3"},"anc":{"boss_abyss_attack_1":0.409,"boss_abyss_attack_2":0.434,"boss_abyss_attack_3":0.614,"boss_abyss_attack_4":0.618,"boss_abyss_walk_1":0.617,"boss_abyss_walk_2":0.511,"boss_abyss_walk_3":0.536,"boss_abyss_walk_4":0.544,"boss_heaven_attack_1":0.44,"boss_heaven_attack_2":0.369,"boss_heaven_attack_3":0.617,"boss_heaven_attack_4":0.358,"boss_heaven_walk_1":0.543,"boss_heaven_walk_2":0.553,"boss_heaven_walk_3":0.543,"boss_heaven_walk_4":0.517,"boss_ice_attack_1":0.535,"boss_ice_attack_2":0.479,"boss_ice_attack_3":0.489,"boss_ice_attack_4":0.394,"boss_ice_walk_1":0.557,"boss_ice_walk_2":0.506,"boss_ice_walk_3":0.56,"boss_ice_walk_4":0.54,"boss_lava_attack_1":0.353,"boss_lava_attack_2":0.417,"boss_lava_attack_3":0.564,"boss_lava_attack_4":0.394,"boss_lava_walk_1":0.577,"boss_lava_walk_2":0.596,"boss_lava_walk_3":0.675,"boss_lava_walk_4":0.575,"boss_maple_attack_1":0.499,"boss_maple_attack_2":0.376,"boss_maple_attack_3":0.625,"boss_maple_attack_4":0.411,"boss_maple_walk_1":0.532,"boss_maple_walk_2":0.537,"boss_maple_walk_3":0.559,"boss_maple_walk_4":0.547,"boss_sky_attack_1":0.59,"boss_sky_attack_2":0.587,"boss_sky_attack_3":0.639,"boss_sky_attack_4":0.289,"boss_sky_walk_1":0.452,"boss_sky_walk_2":0.426,"boss_sky_walk_3":0.509,"boss_sky_walk_4":0.439,"enemy_boss_attack_1":0.488,"enemy_boss_attack_2":0.521,"enemy_boss_attack_3":0.601,"enemy_boss_attack_4":0.473,"enemy_boss_walk_1":0.499,"enemy_boss_walk_2":0.574,"enemy_boss_walk_3":0.54,"enemy_boss_walk_4":0.5,"enemy_fire_attack_1":0.392,"enemy_fire_attack_2":0.43,"enemy_fire_attack_3":0.295,"enemy_fire_attack_4":0.182,"enemy_fire_walk_1":0.353,"enemy_fire_walk_2":0.335,"enemy_fire_walk_3":0.335,"enemy_fire_walk_4":0.416,"enemy_shield_attack_1":0.556,"enemy_shield_attack_2":0.592,"enemy_shield_attack_3":0.649,"enemy_shield_attack_4":0.589,"enemy_shield_walk_1":0.542,"enemy_shield_walk_2":0.592,"enemy_shield_walk_3":0.543,"enemy_shield_walk_4":0.595,"enemy_skeleton_attack_1":0.542,"enemy_skeleton_attack_2":0.544,"enemy_skeleton_attack_3":0.666,"enemy_skeleton_attack_4":0.671,"enemy_skeleton_walk_1":0.503,"enemy_skeleton_walk_2":0.526,"enemy_skeleton_walk_3":0.52,"enemy_skeleton_walk_4":0.448,"enemy_yokai_attack_1":0.396,"enemy_yokai_attack_2":0.438,"enemy_yokai_attack_3":0.656,"enemy_yokai_attack_4":0.445,"enemy_yokai_walk_1":0.567,"enemy_yokai_walk_2":0.63,"enemy_yokai_walk_3":0.624,"enemy_yokai_walk_4":0.554,"hero1_idle_1":0.477,"hero1_idle_2":0.467,"hero1_idle_3":0.473,"hero1_idle_4":0.476,"hero1_slash_1":0.623,"hero1_slash_2":0.347,"hero1_slash_3":0.318,"hero1_slash_4":0.313,"hero1_sprint_1":0.855,"hero1_sprint_2":0.833,"hero1_sprint_3":0.215,"hero1_sprint_4":0.302,"hero2_idle_1":0.531,"hero2_idle_2":0.543,"hero2_idle_3":0.544,"hero2_idle_4":0.535,"hero2_slash_1":0.675,"hero2_slash_2":0.6,"hero2_slash_3":0.397,"hero2_slash_4":0.416,"hero2_sprint_1":0.308,"hero2_sprint_2":0.325,"hero2_sprint_3":0.889,"hero2_sprint_4":0.26,"hero3_idle_1":0.5,"hero3_idle_2":0.51,"hero3_idle_3":0.502,"hero3_idle_4":0.499,"hero3_slash_1":0.575,"hero3_slash_2":0.367,"hero3_slash_3":0.411,"hero3_slash_4":0.501,"hero3_sprint_1":0.284,"hero3_sprint_2":0.185,"hero3_sprint_3":0.098,"hero3_sprint_4":0.838,"hero4_idle_1":0.338,"hero4_idle_2":0.338,"hero4_idle_3":0.342,"hero4_idle_4":0.33,"hero4_slash_1":0.647,"hero4_slash_2":0.274,"hero4_slash_3":0.276,"hero4_slash_4":0.274,"hero4_sprint_1":0.684,"hero4_sprint_2":0.238,"hero4_sprint_3":0.27,"hero4_sprint_4":0.705,"hero5_idle_1":0.547,"hero5_idle_2":0.556,"hero5_idle_3":0.504,"hero5_idle_4":0.553,"hero5_slash_1":0.537,"hero5_slash_2":0.326,"hero5_slash_3":0.461,"hero5_slash_4":0.482,"hero5_sprint_1":0.408,"hero5_sprint_2":0.46,"hero5_sprint_3":0.532,"hero5_sprint_4":0.408,"mob_abyss_attack_1":0.515,"mob_abyss_attack_2":0.6,"mob_abyss_attack_3":0.578,"mob_abyss_attack_4":0.555,"mob_abyss_walk_1":0.443,"mob_abyss_walk_2":0.545,"mob_abyss_walk_3":0.53,"mob_abyss_walk_4":0.542,"mob_crow_attack_1":0.578,"mob_crow_attack_2":0.488,"mob_crow_attack_3":0.494,"mob_crow_attack_4":0.452,"mob_crow_walk_1":0.409,"mob_crow_walk_2":0.707,"mob_crow_walk_3":0.703,"mob_crow_walk_4":0.415,"mob_frost_attack_1":0.538,"mob_frost_attack_2":0.554,"mob_frost_attack_3":0.553,"mob_frost_attack_4":0.621,"mob_frost_walk_1":0.474,"mob_frost_walk_2":0.548,"mob_frost_walk_3":0.431,"mob_frost_walk_4":0.508,"mob_golem_attack_1":0.569,"mob_golem_attack_2":0.566,"mob_golem_attack_3":0.609,"mob_golem_attack_4":0.417,"mob_golem_walk_1":0.518,"mob_golem_walk_2":0.537,"mob_golem_walk_3":0.526,"mob_golem_walk_4":0.526,"mob_heaven_attack_1":0.468,"mob_heaven_attack_2":0.459,"mob_heaven_attack_3":0.584,"mob_heaven_attack_4":0.564,"mob_heaven_walk_1":0.452,"mob_heaven_walk_2":0.482,"mob_heaven_walk_3":0.45,"mob_heaven_walk_4":0.461,"mob_ronin_attack_1":0.466,"mob_ronin_attack_2":0.556,"mob_ronin_attack_3":0.653,"mob_ronin_attack_4":0.658,"mob_ronin_walk_1":0.494,"mob_ronin_walk_2":0.575,"mob_ronin_walk_3":0.462,"mob_ronin_walk_4":0.482,"mob_sky_attack_1":0.522,"mob_sky_attack_2":0.576,"mob_sky_attack_3":0.645,"mob_sky_attack_4":0.636,"mob_sky_walk_1":0.488,"mob_sky_walk_2":0.527,"mob_sky_walk_3":0.486,"mob_sky_walk_4":0.502}};
+const ASSETS = {"base":"","img":{"boss_abyss_attack_1":"assets/img/f_boss_abyss_attack_1.png","boss_abyss_attack_2":"assets/img/f_boss_abyss_attack_2.png","boss_abyss_attack_3":"assets/img/f_boss_abyss_attack_3.png","boss_abyss_attack_4":"assets/img/f_boss_abyss_attack_4.png","boss_abyss_walk_1":"assets/img/f_boss_abyss_walk_1.png","boss_abyss_walk_2":"assets/img/f_boss_abyss_walk_2.png","boss_abyss_walk_3":"assets/img/f_boss_abyss_walk_3.png","boss_abyss_walk_4":"assets/img/f_boss_abyss_walk_4.png","boss_heaven_attack_1":"assets/img/f_boss_heaven_attack_1.png","boss_heaven_attack_2":"assets/img/f_boss_heaven_attack_2.png","boss_heaven_attack_3":"assets/img/f_boss_heaven_attack_3.png","boss_heaven_attack_4":"assets/img/f_boss_heaven_attack_4.png","boss_heaven_walk_1":"assets/img/f_boss_heaven_walk_1.png","boss_heaven_walk_2":"assets/img/f_boss_heaven_walk_2.png","boss_heaven_walk_3":"assets/img/f_boss_heaven_walk_3.png","boss_heaven_walk_4":"assets/img/f_boss_heaven_walk_4.png","boss_ice_attack_1":"assets/img/f_boss_ice_attack_1.png","boss_ice_attack_2":"assets/img/f_boss_ice_attack_2.png","boss_ice_attack_3":"assets/img/f_boss_ice_attack_3.png","boss_ice_attack_4":"assets/img/f_boss_ice_attack_4.png","boss_ice_walk_1":"assets/img/f_boss_ice_walk_1.png","boss_ice_walk_2":"assets/img/f_boss_ice_walk_2.png","boss_ice_walk_3":"assets/img/f_boss_ice_walk_3.png","boss_ice_walk_4":"assets/img/f_boss_ice_walk_4.png","boss_lava_attack_1":"assets/img/f_boss_lava_attack_1.png","boss_lava_attack_2":"assets/img/f_boss_lava_attack_2.png","boss_lava_attack_3":"assets/img/f_boss_lava_attack_3.png","boss_lava_attack_4":"assets/img/f_boss_lava_attack_4.png","boss_lava_walk_1":"assets/img/f_boss_lava_walk_1.png","boss_lava_walk_2":"assets/img/f_boss_lava_walk_2.png","boss_lava_walk_3":"assets/img/f_boss_lava_walk_3.png","boss_lava_walk_4":"assets/img/f_boss_lava_walk_4.png","boss_maple_attack_1":"assets/img/f_boss_maple_attack_1.png","boss_maple_attack_2":"assets/img/f_boss_maple_attack_2.png","boss_maple_attack_3":"assets/img/f_boss_maple_attack_3.png","boss_maple_attack_4":"assets/img/f_boss_maple_attack_4.png","boss_maple_walk_1":"assets/img/f_boss_maple_walk_1.png","boss_maple_walk_2":"assets/img/f_boss_maple_walk_2.png","boss_maple_walk_3":"assets/img/f_boss_maple_walk_3.png","boss_maple_walk_4":"assets/img/f_boss_maple_walk_4.png","boss_sky_attack_1":"assets/img/f_boss_sky_attack_1.png","boss_sky_attack_2":"assets/img/f_boss_sky_attack_2.png","boss_sky_attack_3":"assets/img/f_boss_sky_attack_3.png","boss_sky_attack_4":"assets/img/f_boss_sky_attack_4.png","boss_sky_walk_1":"assets/img/f_boss_sky_walk_1.png","boss_sky_walk_2":"assets/img/f_boss_sky_walk_2.png","boss_sky_walk_3":"assets/img/f_boss_sky_walk_3.png","boss_sky_walk_4":"assets/img/f_boss_sky_walk_4.png","enemy_boss_attack_1":"assets/img/f_enemy_boss_attack_1.png","enemy_boss_attack_2":"assets/img/f_enemy_boss_attack_2.png","enemy_boss_attack_3":"assets/img/f_enemy_boss_attack_3.png","enemy_boss_attack_4":"assets/img/f_enemy_boss_attack_4.png","enemy_boss_walk_1":"assets/img/f_enemy_boss_walk_1.png","enemy_boss_walk_2":"assets/img/f_enemy_boss_walk_2.png","enemy_boss_walk_3":"assets/img/f_enemy_boss_walk_3.png","enemy_boss_walk_4":"assets/img/f_enemy_boss_walk_4.png","enemy_fire_attack_1":"assets/img/f_enemy_fire_attack_1.png","enemy_fire_attack_2":"assets/img/f_enemy_fire_attack_2.png","enemy_fire_attack_3":"assets/img/f_enemy_fire_attack_3.png","enemy_fire_attack_4":"assets/img/f_enemy_fire_attack_4.png","enemy_fire_walk_1":"assets/img/f_enemy_fire_walk_1.png","enemy_fire_walk_2":"assets/img/f_enemy_fire_walk_2.png","enemy_fire_walk_3":"assets/img/f_enemy_fire_walk_3.png","enemy_fire_walk_4":"assets/img/f_enemy_fire_walk_4.png","enemy_shield_attack_1":"assets/img/f_enemy_shield_attack_1.png","enemy_shield_attack_2":"assets/img/f_enemy_shield_attack_2.png","enemy_shield_attack_3":"assets/img/f_enemy_shield_attack_3.png","enemy_shield_attack_4":"assets/img/f_enemy_shield_attack_4.png","enemy_shield_walk_1":"assets/img/f_enemy_shield_walk_1.png","enemy_shield_walk_2":"assets/img/f_enemy_shield_walk_2.png","enemy_shield_walk_3":"assets/img/f_enemy_shield_walk_3.png","enemy_shield_walk_4":"assets/img/f_enemy_shield_walk_4.png","enemy_skeleton_attack_1":"assets/img/f_enemy_skeleton_attack_1.png","enemy_skeleton_attack_2":"assets/img/f_enemy_skeleton_attack_2.png","enemy_skeleton_attack_3":"assets/img/f_enemy_skeleton_attack_3.png","enemy_skeleton_attack_4":"assets/img/f_enemy_skeleton_attack_4.png","enemy_skeleton_walk_1":"assets/img/f_enemy_skeleton_walk_1.png","enemy_skeleton_walk_2":"assets/img/f_enemy_skeleton_walk_2.png","enemy_skeleton_walk_3":"assets/img/f_enemy_skeleton_walk_3.png","enemy_skeleton_walk_4":"assets/img/f_enemy_skeleton_walk_4.png","enemy_yokai_attack_1":"assets/img/f_enemy_yokai_attack_1.png","enemy_yokai_attack_2":"assets/img/f_enemy_yokai_attack_2.png","enemy_yokai_attack_3":"assets/img/f_enemy_yokai_attack_3.png","enemy_yokai_attack_4":"assets/img/f_enemy_yokai_attack_4.png","enemy_yokai_walk_1":"assets/img/f_enemy_yokai_walk_1.png","enemy_yokai_walk_2":"assets/img/f_enemy_yokai_walk_2.png","enemy_yokai_walk_3":"assets/img/f_enemy_yokai_walk_3.png","enemy_yokai_walk_4":"assets/img/f_enemy_yokai_walk_4.png","hero1_idle_1":"assets/img/f_hero1_idle_1.png","hero1_idle_2":"assets/img/f_hero1_idle_2.png","hero1_idle_3":"assets/img/f_hero1_idle_3.png","hero1_idle_4":"assets/img/f_hero1_idle_4.png","hero1_slash_1":"assets/img/f_hero1_slash_1.png","hero1_slash_2":"assets/img/f_hero1_slash_2.png","hero1_slash_3":"assets/img/f_hero1_slash_3.png","hero1_slash_4":"assets/img/f_hero1_slash_4.png","hero1_sprint_1":"assets/img/f_hero1_sprint_1.png","hero1_sprint_2":"assets/img/f_hero1_sprint_2.png","hero1_sprint_3":"assets/img/f_hero1_sprint_3.png","hero1_sprint_4":"assets/img/f_hero1_sprint_4.png","hero2_idle_1":"assets/img/f_hero2_idle_1.png","hero2_idle_2":"assets/img/f_hero2_idle_2.png","hero2_idle_3":"assets/img/f_hero2_idle_3.png","hero2_idle_4":"assets/img/f_hero2_idle_4.png","hero2_slash_1":"assets/img/f_hero2_slash_1.png","hero2_slash_2":"assets/img/f_hero2_slash_2.png","hero2_slash_3":"assets/img/f_hero2_slash_3.png","hero2_slash_4":"assets/img/f_hero2_slash_4.png","hero2_sprint_1":"assets/img/f_hero2_sprint_1.png","hero2_sprint_2":"assets/img/f_hero2_sprint_2.png","hero2_sprint_3":"assets/img/f_hero2_sprint_3.png","hero2_sprint_4":"assets/img/f_hero2_sprint_4.png","hero3_idle_1":"assets/img/f_hero3_idle_1.png","hero3_idle_2":"assets/img/f_hero3_idle_2.png","hero3_idle_3":"assets/img/f_hero3_idle_3.png","hero3_idle_4":"assets/img/f_hero3_idle_4.png","hero3_slash_1":"assets/img/f_hero3_slash_1.png","hero3_slash_2":"assets/img/f_hero3_slash_2.png","hero3_slash_3":"assets/img/f_hero3_slash_3.png","hero3_slash_4":"assets/img/f_hero3_slash_4.png","hero3_sprint_1":"assets/img/f_hero3_sprint_1.png","hero3_sprint_2":"assets/img/f_hero3_sprint_2.png","hero3_sprint_3":"assets/img/f_hero3_sprint_3.png","hero3_sprint_4":"assets/img/f_hero3_sprint_4.png","hero4_idle_1":"assets/img/f_hero4_idle_1.png","hero4_idle_2":"assets/img/f_hero4_idle_2.png","hero4_idle_3":"assets/img/f_hero4_idle_3.png","hero4_idle_4":"assets/img/f_hero4_idle_4.png","hero4_slash_1":"assets/img/f_hero4_slash_1.png","hero4_slash_2":"assets/img/f_hero4_slash_2.png","hero4_slash_3":"assets/img/f_hero4_slash_3.png","hero4_slash_4":"assets/img/f_hero4_slash_4.png","hero4_sprint_1":"assets/img/f_hero4_sprint_1.png","hero4_sprint_2":"assets/img/f_hero4_sprint_2.png","hero4_sprint_3":"assets/img/f_hero4_sprint_3.png","hero4_sprint_4":"assets/img/f_hero4_sprint_4.png","hero5_idle_1":"assets/img/f_hero5_idle_1.png","hero5_idle_2":"assets/img/f_hero5_idle_2.png","hero5_idle_3":"assets/img/f_hero5_idle_3.png","hero5_idle_4":"assets/img/f_hero5_idle_4.png","hero5_slash_1":"assets/img/f_hero5_slash_1.png","hero5_slash_2":"assets/img/f_hero5_slash_2.png","hero5_slash_3":"assets/img/f_hero5_slash_3.png","hero5_slash_4":"assets/img/f_hero5_slash_4.png","hero5_sprint_1":"assets/img/f_hero5_sprint_1.png","hero5_sprint_2":"assets/img/f_hero5_sprint_2.png","hero5_sprint_3":"assets/img/f_hero5_sprint_3.png","hero5_sprint_4":"assets/img/f_hero5_sprint_4.png","mob_abyss_attack_1":"assets/img/f_mob_abyss_attack_1.png","mob_abyss_attack_2":"assets/img/f_mob_abyss_attack_2.png","mob_abyss_attack_3":"assets/img/f_mob_abyss_attack_3.png","mob_abyss_attack_4":"assets/img/f_mob_abyss_attack_4.png","mob_abyss_walk_1":"assets/img/f_mob_abyss_walk_1.png","mob_abyss_walk_2":"assets/img/f_mob_abyss_walk_2.png","mob_abyss_walk_3":"assets/img/f_mob_abyss_walk_3.png","mob_abyss_walk_4":"assets/img/f_mob_abyss_walk_4.png","mob_crow_attack_1":"assets/img/f_mob_crow_attack_1.png","mob_crow_attack_2":"assets/img/f_mob_crow_attack_2.png","mob_crow_attack_3":"assets/img/f_mob_crow_attack_3.png","mob_crow_attack_4":"assets/img/f_mob_crow_attack_4.png","mob_crow_walk_1":"assets/img/f_mob_crow_walk_1.png","mob_crow_walk_2":"assets/img/f_mob_crow_walk_2.png","mob_crow_walk_3":"assets/img/f_mob_crow_walk_3.png","mob_crow_walk_4":"assets/img/f_mob_crow_walk_4.png","mob_frost_attack_1":"assets/img/f_mob_frost_attack_1.png","mob_frost_attack_2":"assets/img/f_mob_frost_attack_2.png","mob_frost_attack_3":"assets/img/f_mob_frost_attack_3.png","mob_frost_attack_4":"assets/img/f_mob_frost_attack_4.png","mob_frost_walk_1":"assets/img/f_mob_frost_walk_1.png","mob_frost_walk_2":"assets/img/f_mob_frost_walk_2.png","mob_frost_walk_3":"assets/img/f_mob_frost_walk_3.png","mob_frost_walk_4":"assets/img/f_mob_frost_walk_4.png","mob_golem_attack_1":"assets/img/f_mob_golem_attack_1.png","mob_golem_attack_2":"assets/img/f_mob_golem_attack_2.png","mob_golem_attack_3":"assets/img/f_mob_golem_attack_3.png","mob_golem_attack_4":"assets/img/f_mob_golem_attack_4.png","mob_golem_walk_1":"assets/img/f_mob_golem_walk_1.png","mob_golem_walk_2":"assets/img/f_mob_golem_walk_2.png","mob_golem_walk_3":"assets/img/f_mob_golem_walk_3.png","mob_golem_walk_4":"assets/img/f_mob_golem_walk_4.png","mob_heaven_attack_1":"assets/img/f_mob_heaven_attack_1.png","mob_heaven_attack_2":"assets/img/f_mob_heaven_attack_2.png","mob_heaven_attack_3":"assets/img/f_mob_heaven_attack_3.png","mob_heaven_attack_4":"assets/img/f_mob_heaven_attack_4.png","mob_heaven_walk_1":"assets/img/f_mob_heaven_walk_1.png","mob_heaven_walk_2":"assets/img/f_mob_heaven_walk_2.png","mob_heaven_walk_3":"assets/img/f_mob_heaven_walk_3.png","mob_heaven_walk_4":"assets/img/f_mob_heaven_walk_4.png","mob_ronin_attack_1":"assets/img/f_mob_ronin_attack_1.png","mob_ronin_attack_2":"assets/img/f_mob_ronin_attack_2.png","mob_ronin_attack_3":"assets/img/f_mob_ronin_attack_3.png","mob_ronin_attack_4":"assets/img/f_mob_ronin_attack_4.png","mob_ronin_walk_1":"assets/img/f_mob_ronin_walk_1.png","mob_ronin_walk_2":"assets/img/f_mob_ronin_walk_2.png","mob_ronin_walk_3":"assets/img/f_mob_ronin_walk_3.png","mob_ronin_walk_4":"assets/img/f_mob_ronin_walk_4.png","mob_sky_attack_1":"assets/img/f_mob_sky_attack_1.png","mob_sky_attack_2":"assets/img/f_mob_sky_attack_2.png","mob_sky_attack_3":"assets/img/f_mob_sky_attack_3.png","mob_sky_attack_4":"assets/img/f_mob_sky_attack_4.png","mob_sky_walk_1":"assets/img/f_mob_sky_walk_1.png","mob_sky_walk_2":"assets/img/f_mob_sky_walk_2.png","mob_sky_walk_3":"assets/img/f_mob_sky_walk_3.png","mob_sky_walk_4":"assets/img/f_mob_sky_walk_4.png","bg_abyss":"assets/img/bg_abyss.png","bg_arena":"assets/img/bg_arena.png","bg_heaven":"assets/img/bg_heaven.png","bg_ice":"assets/img/bg_ice.png","bg_lava":"assets/img/bg_lava.png","bg_maple":"assets/img/bg_maple.png","bg_sky":"assets/img/bg_sky.png","bless_chain":"assets/img/bless_chain.png","bless_flame":"assets/img/bless_flame.png","bless_synergy":"assets/img/bless_synergy.png","cutin_hero1":"assets/img/cutin_hero1.png","cutin_hero2":"assets/img/cutin_hero2.png","cutin_hero3":"assets/img/cutin_hero3.png","cutin_hero4":"assets/img/cutin_hero4.png","cutin_hero5":"assets/img/cutin_hero5.png","ending_bushi":"assets/img/ending_bushi.png","ending_kensei":"assets/img/ending_kensei.png","ending_knight":"assets/img/ending_knight.png","ending_mage":"assets/img/ending_mage.png","ending_ninja":"assets/img/ending_ninja.png","face_bushi":"assets/img/face_bushi.png","face_kensei":"assets/img/face_kensei.png","face_knight":"assets/img/face_knight.png","face_mage":"assets/img/face_mage.png","face_ninja":"assets/img/face_ninja.png","prop_barrel":"assets/img/prop_barrel.png","prop_stone":"assets/img/prop_stone.png","relic_charm":"assets/img/relic_charm.png","relic_feather":"assets/img/relic_feather.png","relic_horn":"assets/img/relic_horn.png","relic_ice":"assets/img/relic_ice.png","relic_ring":"assets/img/relic_ring.png","relic_scabbard":"assets/img/relic_scabbard.png","relic_seal":"assets/img/relic_seal.png","title_bg_dots":"assets/img/title_bg_dots.png"},"snd":{"bgm_abyss":"assets/snd/bgm_abyss.mp3","bgm_arena":"assets/snd/bgm_arena.mp3","bgm_heaven":"assets/snd/bgm_heaven.mp3","bgm_ice":"assets/snd/bgm_ice.mp3","bgm_lava":"assets/snd/bgm_lava.mp3","bgm_maple":"assets/snd/bgm_maple.mp3","bgm_sky":"assets/snd/bgm_sky.mp3","bgm_title":"assets/snd/bgm_title.mp3","bgm_title_v1_backup":"assets/snd/bgm_title_v1_backup.mp3","v_bushi_hurt":"assets/snd/v_bushi_hurt.mp3","v_bushi_max":"assets/snd/v_bushi_max.mp3","v_bushi_slash1":"assets/snd/v_bushi_slash1.mp3","v_bushi_slash2":"assets/snd/v_bushi_slash2.mp3","v_bushi_slash3":"assets/snd/v_bushi_slash3.mp3","v_bushi_start":"assets/snd/v_bushi_start.mp3","v_kensei_hurt":"assets/snd/v_kensei_hurt.mp3","v_kensei_max":"assets/snd/v_kensei_max.mp3","v_kensei_slash1":"assets/snd/v_kensei_slash1.mp3","v_kensei_slash2":"assets/snd/v_kensei_slash2.mp3","v_kensei_slash3":"assets/snd/v_kensei_slash3.mp3","v_kensei_start":"assets/snd/v_kensei_start.mp3","v_knight_hurt":"assets/snd/v_knight_hurt.mp3","v_knight_max":"assets/snd/v_knight_max.mp3","v_knight_slash1":"assets/snd/v_knight_slash1.mp3","v_knight_slash2":"assets/snd/v_knight_slash2.mp3","v_knight_slash3":"assets/snd/v_knight_slash3.mp3","v_knight_start":"assets/snd/v_knight_start.mp3","v_mage_hurt":"assets/snd/v_mage_hurt.mp3","v_mage_max":"assets/snd/v_mage_max.mp3","v_mage_slash1":"assets/snd/v_mage_slash1.mp3","v_mage_slash2":"assets/snd/v_mage_slash2.mp3","v_mage_slash3":"assets/snd/v_mage_slash3.mp3","v_mage_start":"assets/snd/v_mage_start.mp3","v_ninja_hurt":"assets/snd/v_ninja_hurt.mp3","v_ninja_max":"assets/snd/v_ninja_max.mp3","v_ninja_slash1":"assets/snd/v_ninja_slash1.mp3","v_ninja_slash2":"assets/snd/v_ninja_slash2.mp3","v_ninja_slash3":"assets/snd/v_ninja_slash3.mp3","v_ninja_start":"assets/snd/v_ninja_start.mp3"},"anc":{"boss_abyss_attack_1":0.409,"boss_abyss_attack_2":0.434,"boss_abyss_attack_3":0.614,"boss_abyss_attack_4":0.618,"boss_abyss_walk_1":0.617,"boss_abyss_walk_2":0.511,"boss_abyss_walk_3":0.536,"boss_abyss_walk_4":0.544,"boss_heaven_attack_1":0.44,"boss_heaven_attack_2":0.369,"boss_heaven_attack_3":0.617,"boss_heaven_attack_4":0.358,"boss_heaven_walk_1":0.543,"boss_heaven_walk_2":0.553,"boss_heaven_walk_3":0.543,"boss_heaven_walk_4":0.517,"boss_ice_attack_1":0.535,"boss_ice_attack_2":0.479,"boss_ice_attack_3":0.489,"boss_ice_attack_4":0.394,"boss_ice_walk_1":0.557,"boss_ice_walk_2":0.506,"boss_ice_walk_3":0.56,"boss_ice_walk_4":0.54,"boss_lava_attack_1":0.353,"boss_lava_attack_2":0.417,"boss_lava_attack_3":0.564,"boss_lava_attack_4":0.394,"boss_lava_walk_1":0.577,"boss_lava_walk_2":0.596,"boss_lava_walk_3":0.675,"boss_lava_walk_4":0.575,"boss_maple_attack_1":0.499,"boss_maple_attack_2":0.376,"boss_maple_attack_3":0.625,"boss_maple_attack_4":0.411,"boss_maple_walk_1":0.532,"boss_maple_walk_2":0.537,"boss_maple_walk_3":0.559,"boss_maple_walk_4":0.547,"boss_sky_attack_1":0.59,"boss_sky_attack_2":0.587,"boss_sky_attack_3":0.639,"boss_sky_attack_4":0.289,"boss_sky_walk_1":0.452,"boss_sky_walk_2":0.426,"boss_sky_walk_3":0.509,"boss_sky_walk_4":0.439,"enemy_boss_attack_1":0.488,"enemy_boss_attack_2":0.521,"enemy_boss_attack_3":0.601,"enemy_boss_attack_4":0.473,"enemy_boss_walk_1":0.499,"enemy_boss_walk_2":0.574,"enemy_boss_walk_3":0.54,"enemy_boss_walk_4":0.5,"enemy_fire_attack_1":0.392,"enemy_fire_attack_2":0.43,"enemy_fire_attack_3":0.295,"enemy_fire_attack_4":0.182,"enemy_fire_walk_1":0.353,"enemy_fire_walk_2":0.335,"enemy_fire_walk_3":0.335,"enemy_fire_walk_4":0.416,"enemy_shield_attack_1":0.556,"enemy_shield_attack_2":0.592,"enemy_shield_attack_3":0.649,"enemy_shield_attack_4":0.589,"enemy_shield_walk_1":0.542,"enemy_shield_walk_2":0.592,"enemy_shield_walk_3":0.543,"enemy_shield_walk_4":0.595,"enemy_skeleton_attack_1":0.542,"enemy_skeleton_attack_2":0.544,"enemy_skeleton_attack_3":0.666,"enemy_skeleton_attack_4":0.671,"enemy_skeleton_walk_1":0.503,"enemy_skeleton_walk_2":0.526,"enemy_skeleton_walk_3":0.52,"enemy_skeleton_walk_4":0.448,"enemy_yokai_attack_1":0.396,"enemy_yokai_attack_2":0.438,"enemy_yokai_attack_3":0.656,"enemy_yokai_attack_4":0.445,"enemy_yokai_walk_1":0.567,"enemy_yokai_walk_2":0.63,"enemy_yokai_walk_3":0.624,"enemy_yokai_walk_4":0.554,"hero1_idle_1":0.477,"hero1_idle_2":0.467,"hero1_idle_3":0.473,"hero1_idle_4":0.476,"hero1_slash_1":0.623,"hero1_slash_2":0.347,"hero1_slash_3":0.318,"hero1_slash_4":0.313,"hero1_sprint_1":0.855,"hero1_sprint_2":0.833,"hero1_sprint_3":0.215,"hero1_sprint_4":0.302,"hero2_idle_1":0.531,"hero2_idle_2":0.543,"hero2_idle_3":0.544,"hero2_idle_4":0.535,"hero2_slash_1":0.675,"hero2_slash_2":0.6,"hero2_slash_3":0.397,"hero2_slash_4":0.416,"hero2_sprint_1":0.308,"hero2_sprint_2":0.325,"hero2_sprint_3":0.889,"hero2_sprint_4":0.26,"hero3_idle_1":0.5,"hero3_idle_2":0.51,"hero3_idle_3":0.502,"hero3_idle_4":0.499,"hero3_slash_1":0.575,"hero3_slash_2":0.367,"hero3_slash_3":0.411,"hero3_slash_4":0.501,"hero3_sprint_1":0.284,"hero3_sprint_2":0.185,"hero3_sprint_3":0.098,"hero3_sprint_4":0.838,"hero4_idle_1":0.338,"hero4_idle_2":0.338,"hero4_idle_3":0.342,"hero4_idle_4":0.33,"hero4_slash_1":0.647,"hero4_slash_2":0.274,"hero4_slash_3":0.276,"hero4_slash_4":0.274,"hero4_sprint_1":0.684,"hero4_sprint_2":0.238,"hero4_sprint_3":0.27,"hero4_sprint_4":0.705,"hero5_idle_1":0.547,"hero5_idle_2":0.556,"hero5_idle_3":0.504,"hero5_idle_4":0.553,"hero5_slash_1":0.537,"hero5_slash_2":0.326,"hero5_slash_3":0.461,"hero5_slash_4":0.482,"hero5_sprint_1":0.408,"hero5_sprint_2":0.46,"hero5_sprint_3":0.532,"hero5_sprint_4":0.408,"mob_abyss_attack_1":0.515,"mob_abyss_attack_2":0.6,"mob_abyss_attack_3":0.578,"mob_abyss_attack_4":0.555,"mob_abyss_walk_1":0.443,"mob_abyss_walk_2":0.545,"mob_abyss_walk_3":0.53,"mob_abyss_walk_4":0.542,"mob_crow_attack_1":0.578,"mob_crow_attack_2":0.488,"mob_crow_attack_3":0.494,"mob_crow_attack_4":0.452,"mob_crow_walk_1":0.409,"mob_crow_walk_2":0.707,"mob_crow_walk_3":0.703,"mob_crow_walk_4":0.415,"mob_frost_attack_1":0.538,"mob_frost_attack_2":0.554,"mob_frost_attack_3":0.553,"mob_frost_attack_4":0.621,"mob_frost_walk_1":0.474,"mob_frost_walk_2":0.548,"mob_frost_walk_3":0.431,"mob_frost_walk_4":0.508,"mob_golem_attack_1":0.569,"mob_golem_attack_2":0.566,"mob_golem_attack_3":0.609,"mob_golem_attack_4":0.417,"mob_golem_walk_1":0.518,"mob_golem_walk_2":0.537,"mob_golem_walk_3":0.526,"mob_golem_walk_4":0.526,"mob_heaven_attack_1":0.468,"mob_heaven_attack_2":0.459,"mob_heaven_attack_3":0.584,"mob_heaven_attack_4":0.564,"mob_heaven_walk_1":0.452,"mob_heaven_walk_2":0.482,"mob_heaven_walk_3":0.45,"mob_heaven_walk_4":0.461,"mob_ronin_attack_1":0.466,"mob_ronin_attack_2":0.556,"mob_ronin_attack_3":0.653,"mob_ronin_attack_4":0.658,"mob_ronin_walk_1":0.494,"mob_ronin_walk_2":0.575,"mob_ronin_walk_3":0.462,"mob_ronin_walk_4":0.482,"mob_sky_attack_1":0.522,"mob_sky_attack_2":0.576,"mob_sky_attack_3":0.645,"mob_sky_attack_4":0.636,"mob_sky_walk_1":0.488,"mob_sky_walk_2":0.527,"mob_sky_walk_3":0.486,"mob_sky_walk_4":0.502}};
 </script>
 <script>
 'use strict';
@@ -1129,15 +1195,16 @@ const FIELD = { x0: 18, y0: 124, x1: 376, y1: 712 };
 
 /* ── 7대 스테이지 (4웨이브씩 · 보스는 4의 배수 웨이브) ───────────────────── */
 const STAGES = [
-  { key: 'arena',  bg: 'bg_arena',  name: '석조 투기장',       bgm: 'bgm_arena',  amb: 'dust',    boss: '투기장의 귀신 장수', bossImg: 'enemy_boss',  mobs: ['yokai', 'skeleton', 'shield', 'fire'] },
-  { key: 'lava',   bg: 'bg_lava',   name: '용암 성채',         bgm: 'bgm_lava',   amb: 'ember',   boss: '홍염 대장군',        bossImg: 'boss_lava',   mobs: ['golem', 'fire'] },
-  { key: 'ice',    bg: 'bg_ice',    name: '설산 신전',         bgm: 'bgm_ice',    amb: 'snow',    boss: '설원의 빙귀',        bossImg: 'boss_ice',    mobs: ['frostknight', 'skeleton'] },
-  { key: 'maple',  bg: 'bg_maple',  name: '붉은 단풍 대나무 숲', bgm: 'bgm_maple',  amb: 'leaf',    boss: '단풍숲 검귀',        bossImg: 'boss_maple',  mobs: ['ronin', 'crow'] },
-  { key: 'sky',    bg: 'bg_sky',    name: '천공 뇌전 성채',     bgm: 'bgm_sky',    amb: 'spark',   boss: '뇌전 군주',          bossImg: 'boss_sky',    mobs: ['skyguard', 'fire'] },
-  { key: 'abyss',  bg: 'bg_abyss',  name: '심연 마왕성',       bgm: 'bgm_abyss',  amb: 'abyss',   boss: '심연의 마왕',        bossImg: 'boss_abyss',  mobs: ['abyssknight', 'shield'] },
-  { key: 'heaven', bg: 'bg_heaven', name: '황혼의 천상 결전장', bgm: 'bgm_heaven', amb: 'feather', boss: '황혼의 천신',        bossImg: 'boss_heaven', mobs: ['heavenguard', 'skeleton'] },
+  { key: 'arena',  bg: 'bg_arena',  name: '석조 투기장',       bgm: 'bgm_arena',  amb: 'dust',    boss: '투기장의 귀신 장수', bossImg: 'enemy_boss', en: { name: 'Stone Coliseum', boss: 'Ghost Champion' }, mobs: ['yokai', 'skeleton', 'shield', 'fire'] },
+  { key: 'lava',   bg: 'bg_lava',   name: '용암 성채',         bgm: 'bgm_lava',   amb: 'ember',   boss: '홍염 대장군',        bossImg: 'boss_lava', en: { name: 'Lava Fortress', boss: 'Crimson Flame General' },   mobs: ['golem', 'fire'] },
+  { key: 'ice',    bg: 'bg_ice',    name: '설산 신전',         bgm: 'bgm_ice',    amb: 'snow',    boss: '설원의 빙귀',        bossImg: 'boss_ice', en: { name: 'Frozen Temple', boss: 'Frost Wraith' },    mobs: ['frostknight', 'skeleton'] },
+  { key: 'maple',  bg: 'bg_maple',  name: '붉은 단풍 대나무 숲', bgm: 'bgm_maple',  amb: 'leaf',    boss: '단풍숲 검귀',        bossImg: 'boss_maple', en: { name: 'Crimson Maple Grove', short: 'Maple Grove', boss: 'Maple Sword Fiend' },  mobs: ['ronin', 'crow'] },
+  { key: 'sky',    bg: 'bg_sky',    name: '천공 뇌전 성채',     bgm: 'bgm_sky',    amb: 'spark',   boss: '뇌전 군주',          bossImg: 'boss_sky', en: { name: 'Sky Thunder Keep', short: 'Thunder Keep', boss: 'Thunder Lord' },    mobs: ['skyguard', 'fire'] },
+  { key: 'abyss',  bg: 'bg_abyss',  name: '심연 마왕성',       bgm: 'bgm_abyss',  amb: 'abyss',   boss: '심연의 마왕',        bossImg: 'boss_abyss', en: { name: 'Abyss Demon Castle', short: 'Abyss Castle', boss: 'Abyss Demon King' },  mobs: ['abyssknight', 'shield'] },
+  { key: 'heaven', bg: 'bg_heaven', name: '황혼의 천상 결전장', bgm: 'bgm_heaven', amb: 'feather', boss: '황혼의 천신',        bossImg: 'boss_heaven', en: { name: 'Twilight Sanctum', short: 'Twilight Sanctum', boss: 'Twilight Celestial' }, mobs: ['heavenguard', 'skeleton'] },
 ];
 const STAGE_SHORT = ['석조 투기장', '용암 성채', '설산 신전', '단풍숲', '뇌전 성채', '심연 마왕성', '천상 결전장'];
+const STAGE_SHORT_EN = ['Stone Coliseum', 'Lava Fortress', 'Frozen Temple', 'Maple Grove', 'Thunder Keep', 'Abyss Castle', 'Twilight Sanctum'];
 const FINAL_WAVE = 28;
 const stageOf = w => Math.min(6, Math.floor((w - 1) / 4));
 const isBossWave = w => w % 4 === 0;
@@ -1147,23 +1214,23 @@ const CHARS = [
   { id: 'bushi', hero: 'hero1', name: '번개 무사', sub: '남자 검사', skill: '번개 일섬', skillLine: '잔류 번개',
     tag1: '남자 무사', tag2: '밸런스형', hp: 3, trailMul: 1.0, dashMul: 1.0, widthMul: 1.0, gaugeMul: 1.0, chainScoreMul: 1.0,
     c1: '#59e6ff', c2: '#ffd24a', c3: '#e8fcff', c4: '#1b6f9c',
-    maxName: '십자 낙뢰', maxSub: '하늘을 가르는 십자 번개 폭풍! · 점수 2배' },
+    maxName: '십자 낙뢰', maxSub: '하늘을 가르는 십자 번개 폭풍! · 점수 2배', en: { name: 'Lightning Samurai', sub: 'Male Swordsman', skill: 'Thunder Flash', skillLine: 'Lingering Bolt', tag1: 'Male Samurai', tag2: 'Balanced', maxName: 'Cross Thunder', maxSub: 'A cross-shaped thunderstorm splits the sky! · Score ×2' } },
   { id: 'kensei', hero: 'hero2', name: '홍련 검희', sub: '여자 검희', skill: '홍련 검무', skillLine: '화염 회오리',
     tag1: '여자 검희', tag2: '궤적 +25%', hp: 3, trailMul: 1.25, dashMul: 1.2, widthMul: 1.0, gaugeMul: 1.0, chainScoreMul: 1.0,
     c1: '#ff5a2e', c2: '#ffd24a', c3: '#fff0cf', c4: '#8d1e12',
-    maxName: '불사조 화염 돌진', maxSub: '홍련의 불사조가 적을 쓸어버린다! · 점수 2배' },
+    maxName: '불사조 화염 돌진', maxSub: '홍련의 불사조가 적을 쓸어버린다! · 점수 2배', en: { name: 'Crimson Lotus', sub: 'Female Sword Saint', skill: 'Lotus Blossom Dance', skillLine: 'Flame Whirl', tag1: 'Female Sword Saint', tag2: 'Trail +25%', maxName: 'Phoenix Fire Rush', maxSub: 'A crimson phoenix sweeps the foes away! · Score ×2' } },
   { id: 'ninja', hero: 'hero3', name: '암영 닌자', sub: '그림자 닌자', skill: '분신 암영참', skillLine: '분신 2연타',
     tag1: '그림자 닌자', tag2: '방패 관통', hp: 3, trailMul: 1.0, dashMul: 1.15, widthMul: 1.0, gaugeMul: 1.0, chainScoreMul: 1.3,
     c1: '#b06cff', c2: '#6fd0ff', c3: '#f1e4ff', c4: '#7932c8',
-    maxName: '5분신 난무', maxSub: '다섯 그림자가 한 번에 베어 가른다! · 점수 2배' },
+    maxName: '5분신 난무', maxSub: '다섯 그림자가 한 번에 베어 가른다! · 점수 2배', en: { name: 'Shadow Ninja', sub: 'Phantom Shinobi', skill: 'Shadow Clone Slash', skillLine: 'Clone Double Hit', tag1: 'Shadow Ninja', tag2: 'Pierce Shields', maxName: 'Five Shadows Fury', maxSub: 'Five shadows slice through at once! · Score ×2' } },
   { id: 'knight', hero: 'hero4', name: '성광 기사', sub: '황금 대검 기사', skill: '성광 파쇄참', skillLine: '충격파 기절',
     tag1: '황금 대검 기사', tag2: '체력 4', hp: 4, trailMul: 1.0, dashMul: 0.88, widthMul: 1.5, gaugeMul: 1.0, chainScoreMul: 1.0,
     c1: '#ffd24a', c2: '#fff6c0', c3: '#fffbe6', c4: '#b8841c',
-    maxName: '거대 성검 낙하', maxSub: '하늘의 성광이 대지를 짓밟는다! · 점수 2배' },
+    maxName: '거대 성검 낙하', maxSub: '하늘의 성광이 대지를 짓밟는다! · 점수 2배', en: { name: 'Radiant Knight', sub: 'Golden Greatsword Knight', skill: 'Radiant Breaker', skillLine: 'Shockwave Stun', tag1: 'Gold Greatsword', tag2: 'HP 4', maxName: 'Falling Greatsword', maxSub: 'Sacred light crashes down from the heavens! · Score ×2' } },
   { id: 'mage', hero: 'hero5', name: '빙결 마검사', sub: '신비 마검사', skill: '빙결 비전참', skillLine: '1.5초 빙결 · 게이지 +35%',
     tag1: '신비 마검사', tag2: '빠른 충전', hp: 3, trailMul: 1.05, dashMul: 1.0, widthMul: 1.05, gaugeMul: 1.35, chainScoreMul: 1.0,
     c1: '#7fe9ff', c2: '#d488ff', c3: '#f4edff', c4: '#6a52b8',
-    maxName: '절대영도 파쇄', maxSub: '모든 것을 얼려 부수는 빙결의 일섬! · 점수 2배' },
+    maxName: '절대영도 파쇄', maxSub: '모든 것을 얼려 부수는 빙결의 일섬! · 점수 2배', en: { name: 'Frost Mageblade', sub: 'Mystic Spellblade', skill: 'Frost Arcane Slash', skillLine: '1.5s Freeze · Gauge +35%', tag1: 'Mystic Spellblade', tag2: 'Fast Charge', maxName: 'Absolute Zero', maxSub: 'The frozen flash that shatters everything! · Score ×2' } },
 ];
 
 /* ── 적 정의 (스테이지별 고유 몬스터 + 고유 보스) ────────────────────── */
@@ -1200,53 +1267,53 @@ const UPGRADES = [
   { key: 'speed',  name: '일섬 속도',   desc: '일섬 돌진 속도 +20%', icon: 'up', max: 4 },
 ];
 const META = [
-  { key: 'trail', name: '궤적 단련',   desc: '궤적 최대 길이 +6%', icon: 'spark', max: 5, cost: l => 4 + l * 3 },
-  { key: 'crit',  name: '치명타 단련', desc: '치명타 확률 +5% (2배 피해)', icon: 'star', max: 5, cost: l => 5 + l * 3 },
-  { key: 'hp',    name: '체력 단련',   desc: '최대 하트 +1', icon: 'heart', max: 3, cost: l => 6 + l * 5 },
-  { key: 'gauge', name: '게이지 단련', desc: '게이지 충전 +8%', icon: 'gem', max: 5, cost: l => 4 + l * 3 },
+  { key: 'trail', name: '궤적 단련',   desc: '궤적 최대 길이 +6%', en: { name: 'Trail Training', desc: 'Max trail length +6%' }, icon: 'spark', max: 5, cost: l => 4 + l * 3 },
+  { key: 'crit',  name: '치명타 단련', desc: '치명타 확률 +5% (2배 피해)', en: { name: 'Critical Training', desc: 'Crit chance +5% (×2 damage)' }, icon: 'star', max: 5, cost: l => 5 + l * 3 },
+  { key: 'hp',    name: '체력 단련',   desc: '최대 하트 +1', en: { name: 'Vitality Training', desc: 'Max hearts +1' }, icon: 'heart', max: 3, cost: l => 6 + l * 5 },
+  { key: 'gauge', name: '게이지 단련', desc: '게이지 충전 +8%', en: { name: 'Gauge Training', desc: 'Gauge charge +8%' }, icon: 'gem', max: 5, cost: l => 4 + l * 3 },
 ];
 
 /* ── v5: 난이도 3단계 (일반 · 수라 · 지옥) ─────────────────────── */
 const DIFFS = [
-  { id: 'normal', name: '일반', speed: 1.00, hp: 1.00, orbs: 0, soul: 1.0, bossHp: 1.00 },
-  { id: 'shura',  name: '수라', speed: 1.15, hp: 1.25, orbs: 1, soul: 1.5, bossHp: 1.25 },
-  { id: 'hell',   name: '지옥', speed: 1.30, hp: 1.50, orbs: 2, soul: 2.0, bossHp: 1.50 },
+  { id: 'normal', name: '일반', en: { name: 'Normal' }, speed: 1.00, hp: 1.00, orbs: 0, soul: 1.0, bossHp: 1.00 },
+  { id: 'shura',  name: '수라', en: { name: 'Asura' }, speed: 1.15, hp: 1.25, orbs: 1, soul: 1.5, bossHp: 1.25 },
+  { id: 'hell',   name: '지옥', en: { name: 'Hell' }, speed: 1.30, hp: 1.50, orbs: 2, soul: 2.0, bossHp: 1.50 },
 ];
 
 /* ── v5: 보스 고유 유물 7종 (첫 격파 시 영구 해금 · 2칸 장착) ─────── */
 const RELICS = [
-  { id: 'horn',     name: '귀신 장수의 뿔',        boss: '투기장의 귀신 장수', stage: '제1장 석조 투기장',       tag: '생존', img: 'relic_horn',     accent: '#ff7a4a', eff: '최대 체력 +1 — 하트 1칸이 늘어난다' },
-  { id: 'seal',     name: '홍염 대장군의 불꽃 인장', boss: '홍염 대장군',       stage: '제2장 용암 성채',         tag: '화염', img: 'relic_seal',     accent: '#ffb02e', eff: '베기 궤적이 불길을 남겨 주변 적에게 화염 피해' },
-  { id: 'ice',      name: '설원의 빙귀 얼음 심장',   boss: '설원의 빙귀',       stage: '제3장 설산 신전',         tag: '빙결', img: 'relic_ice',      accent: '#7fe9ff', eff: '한 번에 3마리 이상 베면 주변 적이 1.5초 빙결' },
-  { id: 'scabbard', name: '단풍 검귀의 붉은 칼집',   boss: '단풍숲 검귀',       stage: '제4장 붉은 단풍 대나무 숲', tag: '점수', img: 'relic_scabbard', accent: '#ff5a4a', eff: '적 처치 점수 +25% — 연쇄 점수도 함께 오른다' },
-  { id: 'charm',    name: '뇌전 군주의 번개 부적',   boss: '뇌전 군주',         stage: '제5장 천공 뇌전 성채',     tag: '충전', img: 'relic_charm',    accent: '#ffe14a', eff: '일섬 게이지 충전 +35% — MAX 필살기가 빨리 온다' },
-  { id: 'ring',     name: '심연 마왕의 흑요석 반지', boss: '심연의 마왕',       stage: '제6장 심연 마왕성',       tag: '수호', img: 'relic_ring',     accent: '#b06cff', eff: '무대마다 1회, 피격 피해를 무효화한다' },
-  { id: 'feather',  name: '황혼 천신의 황금 깃털',   boss: '황혼의 천신',       stage: '제7장 황혼의 천상 결전장', tag: '부활', img: 'relic_feather',  accent: '#ffd24a', eff: '쓰러져도 체력 2로 1회 부활한다' },
+  { id: 'horn',     name: '귀신 장수의 뿔',        boss: '투기장의 귀신 장수', stage: '제1장 석조 투기장',       tag: '생존', img: 'relic_horn',     accent: '#ff7a4a', eff: '최대 체력 +1 — 하트 1칸이 늘어난다', en: { name: "Ghost Champion's Horn", boss: 'Ghost Champion', stage: 'Stage 1 · Stone Coliseum', tag: 'SURVIVAL', eff: 'Max HP +1 — gain an extra heart' } },
+  { id: 'seal',     name: '홍염 대장군의 불꽃 인장', boss: '홍염 대장군',       stage: '제2장 용암 성채',         tag: '화염', img: 'relic_seal',     accent: '#ffb02e', eff: '베기 궤적이 불길을 남겨 주변 적에게 화염 피해', en: { name: "Flame General's Sigil", boss: 'Crimson Flame General', stage: 'Stage 2 · Lava Fortress', tag: 'FLAME', eff: 'Your slash trail burns nearby foes' } },
+  { id: 'ice',      name: '설원의 빙귀 얼음 심장',   boss: '설원의 빙귀',       stage: '제3장 설산 신전',         tag: '빙결', img: 'relic_ice',      accent: '#7fe9ff', eff: '한 번에 3마리 이상 베면 주변 적이 1.5초 빙결', en: { name: "Frost Wraith's Ice Heart", boss: 'Frost Wraith', stage: 'Stage 3 · Frozen Temple', tag: 'FROST', eff: 'Slash 3+ foes at once to freeze nearby enemies for 1.5s' } },
+  { id: 'scabbard', name: '단풍 검귀의 붉은 칼집',   boss: '단풍숲 검귀',       stage: '제4장 붉은 단풍 대나무 숲', tag: '점수', img: 'relic_scabbard', accent: '#ff5a4a', eff: '적 처치 점수 +25% — 연쇄 점수도 함께 오른다', en: { name: "Maple Fiend's Red Scabbard", boss: 'Maple Sword Fiend', stage: 'Stage 4 · Maple Grove', tag: 'SCORE', eff: 'Kill score +25% — chain scores rise too' } },
+  { id: 'charm',    name: '뇌전 군주의 번개 부적',   boss: '뇌전 군주',         stage: '제5장 천공 뇌전 성채',     tag: '충전', img: 'relic_charm',    accent: '#ffe14a', eff: '일섬 게이지 충전 +35% — MAX 필살기가 빨리 온다', en: { name: "Thunder Lord's Charm", boss: 'Thunder Lord', stage: 'Stage 5 · Thunder Keep', tag: 'CHARGE', eff: 'Flash Gauge charge +35% — MAX ready sooner' } },
+  { id: 'ring',     name: '심연 마왕의 흑요석 반지', boss: '심연의 마왕',       stage: '제6장 심연 마왕성',       tag: '수호', img: 'relic_ring',     accent: '#b06cff', eff: '무대마다 1회, 피격 피해를 무효화한다', en: { name: "Abyss King's Obsidian Ring", boss: 'Abyss Demon King', stage: 'Stage 6 · Abyss Castle', tag: 'GUARD', eff: 'Negate one hit per stage' } },
+  { id: 'feather',  name: '황혼 천신의 황금 깃털',   boss: '황혼의 천신',       stage: '제7장 황혼의 천상 결전장', tag: '부활', img: 'relic_feather',  accent: '#ffd24a', eff: '쓰러져도 체력 2로 1회 부활한다', en: { name: "Twilight Celestial's Golden Feather", boss: 'Twilight Celestial', stage: 'Stage 7 · Twilight Sanctum', tag: 'REVIVE', eff: 'Revive once with 2 HP when defeated' } },
 ];
 
 /* ── v5: 3택 축복 6종 + 진화 시너지 ───────────────────────────── */
 const BLESS_MAX = 6, BLESS_TIME = 12;
 const BLESSINGS = [
   { id: 'flame', name: '화염 검기', rar: '화염 축복', edge: '#ff8a3c', cls: 'c1', icon: 'flameS', icoCol: '#ff8a3c', img: 'bless_flame',
-    desc: '궤적이 불길로 타올라<br>닿은 적을 태우고<br>주변에 화염 피해', stat: '점화 · 범위 +25%', stat2: '점화 · 범위 +45% · 피해 +1', chip: ['#ff8a3c', 'rgba(255,170,50,.9)'] },
+    desc: '궤적이 불길로 타올라<br>닿은 적을 태우고<br>주변에 화염 피해', en: { name: 'Flame Slash', rar: 'Flame', desc: 'Your trail erupts in<br>flame, burning foes<br>and nearby enemies', stat: 'Ignite · Range +25%', stat2: 'Ignite · Range +45% +1' }, stat: '점화 · 범위 +25%', stat2: '점화 · 범위 +45% · 피해 +1', chip: ['#ff8a3c', 'rgba(255,170,50,.9)'] },
   { id: 'chain', name: '연쇄 뇌격', rar: '번개 축복', edge: '#5fe2ff', cls: 'c2', icon: 'bolt', icoCol: '#5fe2ff', img: 'bless_chain',
-    desc: '적을 베면 번개가 튀어<br>인근 적 2명을 꺾어<br>연쇄 피해를 준다', stat: '연쇄 2명 · 60% 피해', stat2: '연쇄 3명 · 80% 피해', chip: ['#5fe2ff', 'rgba(90,210,255,.8)'] },
+    desc: '적을 베면 번개가 튀어<br>인근 적 2명을 꺾어<br>연쇄 피해를 준다', en: { name: 'Chain Lightning', rar: 'Thunder', desc: 'Struck foes spark<br>lightning to 2 near<br>foes for chain damage', stat: 'Chain 2 · 60% dmg', stat2: 'Chain 3 · 80% dmg' }, stat: '연쇄 2명 · 60% 피해', stat2: '연쇄 3명 · 80% 피해', chip: ['#5fe2ff', 'rgba(90,210,255,.8)'] },
   { id: 'frost', name: '빙결 파동', rar: '냉기 축복', edge: '#5fd0f0', cls: 'cf', icon: 'gem', icoCol: '#9fefff', img: '',
-    desc: '궤적에 냉기가 서려<br>닿은 적을 얼려<br>움직임을 묶는다', stat: '1.5초 빙결 · 주변 2명', stat2: '1.5초 빙결 · 범위 확대', chip: ['#5fd0f0', 'rgba(90,210,255,.8)'] },
+    desc: '궤적에 냉기가 서려<br>닿은 적을 얼려<br>움직임을 묶는다', en: { name: 'Frost Wave', rar: 'Frost', desc: 'Chill follows your<br>trail, freezing foes<br>so they stop moving', stat: '1.5s Freeze · 2 near', stat2: '1.5s Freeze · Wider' }, stat: '1.5초 빙결 · 주변 2명', stat2: '1.5초 빙결 · 범위 확대', chip: ['#5fd0f0', 'rgba(90,210,255,.8)'] },
   { id: 'wind', name: '질풍', rar: '바람 축복', edge: '#7dff8e', cls: 'cg', icon: 'swirl', icoCol: '#7dff8e', img: '',
-    desc: '발끝이 바람처럼 가벼워져<br>일섬 속도와<br>궤적 길이가 는다', stat: '속도 +15% · 궤적 +12%', stat2: '속도 +30% · 궤적 +24%', chip: ['#7dff8e', 'rgba(120,255,150,.7)'] },
+    desc: '발끝이 바람처럼 가벼워져<br>일섬 속도와<br>궤적 길이가 는다', en: { name: 'Gale', rar: 'Wind', desc: 'Light as the wind:<br>flash speed and<br>trail length rise', stat: 'Spd +15% · Trail +12%', stat2: 'Spd +30% · Trail +24%' }, stat: '속도 +15% · 궤적 +12%', stat2: '속도 +30% · 궤적 +24%', chip: ['#7dff8e', 'rgba(120,255,150,.7)'] },
   { id: 'heart', name: '체력 강화', rar: '수호 축복', edge: '#ff6a6a', cls: 'ch', icon: 'heart', icoCol: '#ff5a5a', img: '',
-    desc: '최대 하트 1칸이 늘고<br>잃은 체력을<br>한 칸 회복한다', stat: '최대 체력 +1', stat2: '최대 체력 +1 · 하트 회복', chip: ['#ff6a6a', 'rgba(255,100,100,.7)'] },
+    desc: '최대 하트 1칸이 늘고<br>잃은 체력을<br>한 칸 회복한다', en: { name: 'Vitality', rar: 'Guardian', desc: 'Max hearts +1,<br>and recover one<br>lost heart', stat: 'Max HP +1', stat2: 'Max HP +1 · Heal 1' }, stat: '최대 체력 +1', stat2: '최대 체력 +1 · 하트 회복', chip: ['#ff6a6a', 'rgba(255,100,100,.7)'] },
   { id: 'focus', name: '심안', rar: '집중 축복', edge: '#b06cff', cls: 'cz', icon: 'star', icoCol: '#b06cff', img: '',
-    desc: '적의 흐름이 천천히 보여<br>3연쇄 이상 베면<br>게이지가 더 빨리 찬다', stat: '게이지 충전 +20%', stat2: '게이지 충전 +40%', chip: ['#b06cff', 'rgba(170,110,255,.8)'] },
+    desc: '적의 흐름이 천천히 보여<br>3연쇄 이상 베면<br>게이지가 더 빨리 찬다', en: { name: "Mind's Eye", rar: 'Focus', desc: 'See the flow;<br>slash 3+ in a chain<br>to charge faster', stat: 'Gauge charge +20%', stat2: 'Gauge charge +40%' }, stat: '게이지 충전 +20%', stat2: '게이지 충전 +40%', chip: ['#b06cff', 'rgba(170,110,255,.8)'] },
 ];
 const SYNERGIES = [
   { id: 'stormSlash', name: '뇌염 폭풍 일섬!', lines: '뇌염 폭풍<br>일섬!', pair: ['flame', 'chain'],
-    desc: '화염 검기와 연쇄 뇌격<br>합체 — 베는 순간<br>뇌염 폭풍이 터져<br>화면을 쓸어버린다!', stat: '뇌염 폭풍 · 광역 연쇄' },
+    desc: '화염 검기와 연쇄 뇌격<br>합체 — 베는 순간<br>뇌염 폭풍이 터져<br>화면을 쓸어버린다!', en: { name: 'Stormfire Flash!', lines: 'STORMFIRE<br>FLASH!', desc: 'Flame + Chain fuse —<br>each slash bursts<br>a stormfire blast<br>across the screen!', stat: 'Stormfire · Chain' }, stat: '뇌염 폭풍 · 광역 연쇄' },
   { id: 'frozenGale', name: '혹한 칼바람', lines: '혹한<br>칼바람!', pair: ['frost', 'wind'],
-    desc: '빙결 파동과 질풍 합체 —<br>혹한 칼바람이 휘몰아쳐<br>모든 적을 얼려<br>부순다!', stat: '혹한 칼바람 · 전장 빙결' },
+    desc: '빙결 파동과 질풍 합체 —<br>혹한 칼바람이 휘몰아쳐<br>모든 적을 얼려<br>부순다!', en: { name: 'Rime Gale', lines: 'RIME<br>GALE!', desc: 'Frost + Gale fuse —<br>a rime gale howls,<br>freezes, shatters<br>every enemy!', stat: 'Rime Gale · Freeze' }, stat: '혹한 칼바람 · 전장 빙결' },
   { id: 'heavenEye', name: '천명의 심안', lines: '천명의<br>심안!', pair: ['heart', 'focus'],
-    desc: '체력 강화와 심안 합체 —<br>출격 즉시 게이지 +2,<br>일섬 게이지가<br>폭발적으로 찬다!', stat: '천명의 심안 · 게이지 +2' },
+    desc: '체력 강화와 심안 합체 —<br>출격 즉시 게이지 +2,<br>일섬 게이지가<br>폭발적으로 찬다!', en: { name: "Heaven's Eye", lines: "HEAVEN'S<br>EYE!", desc: 'Vitality + Focus —<br>start with +2 gauge,<br>the Flash Gauge<br>charges explosively!', stat: "Heaven's Eye · +2" }, stat: '천명의 심안 · 게이지 +2' },
 ];
 
 /* ── v5: 5캐릭 전용 16비트 엔딩 5종 ─────────────────────────────── */
@@ -1255,23 +1322,23 @@ const ENDINGS = {
   bushi:  { no: '01', name: '번개 무사', img: 'ending_bushi',  accent: '#59e6ff', accent2: '#ffd24a',
     title: '폭풍이 갠 고대 신사 앞, 검을 거둔 무사',
     epi: '천신을 베어 낸 칼날이 마침내 잠들었다. 비 갠 하늘 아래, 그는 조용히 칼집을 닫았다.',
-    line: '「번개는 잦아들어도, 검이 걸어온 길은 남는다.」' },
+    line: '「번개는 잦아들어도, 검이 걸어온 길은 남는다.」', en: { name: 'Lightning Samurai', title: 'After the storm, before an ancient shrine, a samurai sheathes his blade', epi: 'The blade that slew the Celestial finally rests. Under a clearing sky, he quietly seals the scabbard.', line: '"The thunder fades, yet the path the blade walked remains."' } },
   kensei: { no: '02', name: '홍련 검희', img: 'ending_kensei', accent: '#ff6a2e', accent2: '#ffd24a',
     title: '붉은 단풍이 흩날리는 누각 위, 환하게 웃는 홍련 검희',
     epi: '불사조의 불꽃이 잦아들자 단풍이 그녀를 위해 춤을 췄다. 1초의 칼날 뒤에 남은 건 한 계절처럼 긴 미소였다.',
-    line: '「1초는 짧아도, 이 단풍은 기억할 거야.」' },
+    line: '「1초는 짧아도, 이 단풍은 기억할 거야.」', en: { name: 'Crimson Lotus', title: 'On a pavilion amid drifting red maple leaves, the Crimson Lotus smiles brightly', epi: 'As the phoenix flames subsided, the maples danced for her. What remained after the 1-second blade was a smile as long as a season.', line: '"A second is short, but these maples will remember."' } },
   ninja:  { no: '03', name: '암영 닌자', img: 'ending_ninja',  accent: '#b06cff', accent2: '#6fd0ff',
     title: '보름달 뜬 성곽 기와 위, 자취를 감추는 그림자',
     epi: '달빛이 기와를 비추는 순간, 그는 이미 성벽 너머로 사라졌다. 이름 없는 승리, 자취 없는 전설.',
-    line: '「그림자는 잡히지 않는다. 다만 — 빛이 있어야 보인다.」' },
+    line: '「그림자는 잡히지 않는다. 다만 — 빛이 있어야 보인다.」', en: { name: 'Shadow Ninja', title: 'On moonlit castle tiles, a shadow vanishes without a trace', epi: 'The instant moonlight touched the tiles, he was already gone beyond the walls. A nameless victory, a traceless legend.', line: '"A shadow cannot be caught. Yet — it is seen only where there is light."' } },
   knight: { no: '04', name: '성광 기사', img: 'ending_knight', accent: '#ffd24a', accent2: '#fff6c0',
     title: '황금빛 여명이 비추는 성문 앞, 기사단의 경례를 받는 성광 기사',
     epi: '긴 밤이 끝나고 성문이 열렸다. 여명이 쏟아지는 길 위에서, 기사단의 경례가 그를 맞았다.',
-    line: '「빛은 혼자 지켜지지 않는다.」' },
+    line: '「빛은 혼자 지켜지지 않는다.」', en: { name: 'Radiant Knight', title: 'Before the castle gate bathed in golden dawn, the Radiant Knight receives the order\'s salute', epi: 'The long night ended and the gates opened. On the road flooded with dawn, the order\'s salute welcomed him.', line: '"Light is never kept alone."' } },
   mage:   { no: '05', name: '빙결 마검사', img: 'ending_mage',  accent: '#7fe9ff', accent2: '#d488ff',
     title: '오로라가 흐르는 설산 호숫가, 얼음 결정을 띄운 빙결 마검사',
     epi: '잔잔한 호수 위로 오로라가 흘렀다. 그녀가 손을 들자 별빛이 눈꽃이 되어 손끝에 내려앉았다.',
-    line: '「영원히 녹지 않는 것은, 차가워서가 아니야.」' },
+    line: '「영원히 녹지 않는 것은, 차가워서가 아니야.」', en: { name: 'Frost Mageblade', title: 'By a snowfield lake under flowing aurora, the Frost Mageblade conjures an ice crystal', epi: 'Aurora drifted over the still lake. When she raised her hand, starlight became snowflakes and settled on her fingertips.', line: '"What never melts does not stay frozen because it is cold."' } },
 };
 /* 눈빛 컷인 슬릿 크롭(원본 cutin_hero*.png 기준 눈 중심 좌표) */
 const EYE_CROP = {
@@ -1379,11 +1446,11 @@ function stageArrowSvg(flip) {
 }
 /* ── v4 선택 화면 캐릭터별 연출 설정 (컷인 넘침·페더·액센트·스킬 한 줄) ── */
 const SELCFG = {
-  bushi:  { over: 10, mfade: '70%', acc: '#59e6ff', acc2: '#ffd24a', glow: '#59e6ff', skill2: '잔류 번개' },
-  kensei: { over: 0,  mfade: '75%', acc: '#ff5a2e', acc2: '#ffd24a', glow: '#ff7a3c', skill2: '화염 회오리 폭발' },
-  ninja:  { over: 22, mfade: '62%', acc: '#b06cff', acc2: '#6fd0ff', glow: '#b06cff', skill2: '분신 2연타' },
-  knight: { over: 16, mfade: '66%', acc: '#ffd24a', acc2: '#fff6c0', glow: '#ffd24a', skill2: '충격파 기절' },
-  mage:   { over: 20, mfade: '84%', acc: '#4fc8ff', acc2: '#d488ff', glow: '#7fe9ff', skill2: '1.5초 빙결' },
+  bushi:  { over: 10, mfade: '70%', acc: '#59e6ff', acc2: '#ffd24a', glow: '#59e6ff', skill2: '잔류 번개', en: { skill2: 'Lingering Bolt' } },
+  kensei: { over: 0,  mfade: '75%', acc: '#ff5a2e', acc2: '#ffd24a', glow: '#ff7a3c', skill2: '화염 회오리 폭발', en: { skill2: 'Flame Whirl Burst' } },
+  ninja:  { over: 22, mfade: '62%', acc: '#b06cff', acc2: '#6fd0ff', glow: '#b06cff', skill2: '분신 2연타', en: { skill2: 'Clone Double Hit' } },
+  knight: { over: 16, mfade: '66%', acc: '#ffd24a', acc2: '#fff6c0', glow: '#ffd24a', skill2: '충격파 기절', en: { skill2: 'Shockwave Stun' } },
+  mage:   { over: 20, mfade: '84%', acc: '#4fc8ff', acc2: '#d488ff', glow: '#7fe9ff', skill2: '1.5초 빙결', en: { skill2: '1.5s Freeze' } },
 };
 const SEL_MAXSUB = '점수 2배';
 
@@ -1395,6 +1462,10 @@ const dist = (ax, ay, bx, by) => Math.hypot(ax - bx, ay - by);
 const pick = arr => arr[Math.floor(Math.random() * arr.length)];
 const TAU = Math.PI * 2;
 const $ = id => document.getElementById(id);
+/* ── 다국어 (KO / EN) ─────────────────────────────────────────── */
+const LT = (ko, en) => (G.lang === 'en' ? en : ko);
+const lf = (o, f) => (o && G.lang === 'en' && o.en && o.en[f] != null) ? o.en[f] : (o ? o[f] : '');
+const nfmt = n => Number(n).toLocaleString(G.lang === 'en' ? 'en-US' : 'ko-KR');
 function distToSeg(px, py, ax, ay, bx, by) {
   const dx = bx - ax, dy = by - ay; const L2 = dx * dx + dy * dy || 1e-6;
   let u = ((px - ax) * dx + (py - ay) * dy) / L2; u = u < 0 ? 0 : u > 1 ? 1 : u;
@@ -1464,7 +1535,7 @@ function resample(pts, step) {
 /* ── 상태 ─────────────────────────────────────────────────────── */
 let uidSeq = 0, slashSeq = 0;
 const G = {
-  scene: 'title', ready: false, char: CHARS[0], charIdx: 0, paused: false, waveEnding: false,
+  scene: 'title', lang: 'ko', ready: false, char: CHARS[0], charIdx: 0, paused: false, waveEnding: false,
   t: 0, wave: 1, stage: 0, score: 0, best: 0, soul: 0, runSouls: 0, killsForSoul: 0,
   unlock: 0, selStage: 0, startStage: 0,
   hearts: 3, maxHearts: 3, gauge: 0, combo: 0, comboT: 0, fever: 0, feverQueue: [], feverSpawnT: 0,
@@ -1618,7 +1689,7 @@ function setMute(m) {
 }
 function syncMuteUI() {
   const b = $('muteBtn2'); if (b) { b.classList.toggle('off', AU.muted); b.textContent = AU.muted ? '✕' : '♪'; }
-  const s = $('bSnd'); if (s) { s.classList.toggle('off', AU.muted); s.setAttribute('aria-label', AU.muted ? '소리 꺼짐' : '소리 켜짐'); }
+  const s = $('bSnd'); if (s) { s.classList.toggle('off', AU.muted); s.setAttribute('aria-label', AU.muted ? LT('소리 꺼짐', 'Sound off') : LT('소리 켜짐', 'Sound on')); }
 }
 function tone(freq, dur, type, vol, slideTo, delay) {
   if (!AU.ctx || AU.muted) return;
@@ -1693,6 +1764,7 @@ function loadSave() {
   G.charIdx = clamp(parseInt(load('issum.char', '0'), 10) || 0, 0, CHARS.length - 1);
   G.char = CHARS[G.charIdx];
   G.unlock = clamp(parseInt(load('issum.unlock', '0'), 10) || 0, 0, STAGES.length - 1);
+  G.lang = load('issum.lang', 'ko') === 'en' ? 'en' : 'ko';
   G.selStage = 0;
   AU.muted = load('issum.mute', '0') === '1';
   try { const m = JSON.parse(load('issum.meta', '{}')); META.forEach(d => { if (m && typeof m[d.key] === 'number') G.meta[d.key] = clamp(m[d.key] | 0, 0, d.max); }); } catch (e) {}
@@ -1738,7 +1810,7 @@ function heartHtml(max, cur) {
   return h;
 }
 function syncHUD() {
-  if (G.score !== lastHUD.score) { D.scoreVal.textContent = G.score.toLocaleString('ko-KR'); lastHUD.score = G.score; }
+  if (G.score !== lastHUD.score) { D.scoreVal.textContent = nfmt(G.score); lastHUD.score = G.score; }
   if (G.hearts !== lastHUD.hearts || G.maxHearts !== lastHUD.maxHearts) { D.hearts.innerHTML = heartHtml(G.maxHearts, G.hearts); lastHUD.hearts = G.hearts; lastHUD.maxHearts = G.maxHearts; }
   const segOn = Math.floor(G.gauge);
   if (segOn !== lastHUD.segsOn) {
@@ -1753,12 +1825,12 @@ function syncHUD() {
   }
   if (G.combo >= 2) D.comboBar.style.width = (G.fever > 0 ? Math.max(0, G.fever / 9 * 100) : clamp(G.comboT / 3, 0, 1) * 100) + '%';
   const st = STAGES[G.stage];
-  const wtxt = G.fever > 0 ? ('FEVER! ' + G.fever.toFixed(1) + '초') : ('WAVE ' + G.wave + ' · ' + st.name + (isBossWave(G.wave) ? ' · BOSS' : '') + (G.diff ? ' · ' + diffDef().name : ''));
+  const wtxt = G.fever > 0 ? ('FEVER! ' + G.fever.toFixed(1) + LT('초', 's')) : ('WAVE ' + G.wave + ' · ' + lf(st, 'name') + (isBossWave(G.wave) ? ' · BOSS' : '') + (G.diff ? ' · ' + lf(diffDef(), 'name') : ''));
   if (wtxt !== lastHUD.wave) { D.waveChip.textContent = wtxt; lastHUD.wave = wtxt; D.waveChip.style.color = G.fever > 0 ? '#ffe14a' : '#fff3cf'; }
   const bh = (G.boss && !G.boss.dead) ? G.boss.hp : 0;
   if (bh !== lastHUD.boss) {
     if (bh > 0) {
-      D.bossBar.classList.remove('hidden'); D.bossName.textContent = 'BOSS · ' + st.boss;
+      D.bossBar.classList.remove('hidden'); D.bossName.textContent = 'BOSS · ' + lf(st, 'boss');
       D.bossHp.textContent = Math.max(0, bh) + ' / ' + G.boss.maxHp; D.bossFill.style.width = clamp(bh / G.boss.maxHp * 100, 0, 100) + '%';
     } else D.bossBar.classList.add('hidden');
     lastHUD.boss = bh;
@@ -1768,7 +1840,7 @@ function showChain(n, kind) {
   const el = D.chainPop; el.classList.remove('show', 'max', 'fire', 'ice');
   if (kind) el.classList.add(kind);
   D.chainNum.textContent = n; D.chainTxt.textContent = (kind === 'max' ? 'MAX CHAIN!' : 'CHAIN!');
-  D.chainSub.innerHTML = '한 번에 <b>' + n + '마리</b> 일섬!';
+  D.chainSub.innerHTML = LT('한 번에 <b>' + n + '마리</b> 일섬!', 'Slash <b>' + n + ' foes</b> in one arc!');
   void el.offsetWidth; el.classList.add('show');
 }
 function showMax(t1, t2) {
@@ -1788,9 +1860,9 @@ function showCutin(c) {
   const im = IMG[key]; const w = im ? im.width : 230;
   D.cutPanel.style.setProperty('--cw', (w + 16) + 'px');
   D.cutImg.src = url;
-  D.cutName.textContent = c.name;
-  D.cutSkill.textContent = c.maxName; D.cutSkill.classList.toggle('long', c.maxName.length >= 8);
-  D.cutSub.textContent = c.maxSub;
+  D.cutName.textContent = lf(c, 'name');
+  D.cutSkill.textContent = lf(c, 'maxName'); D.cutSkill.classList.toggle('long', lf(c, 'maxName').length >= (G.lang === 'en' ? 15 : 8));
+  D.cutSub.textContent = lf(c, 'maxSub');
   let b = '';
   [[44, 0, 352, 34, 1.1], [150, 0, 320, 28, 2.4], [Math.min(238, w + 4), 0, 352, 26, 4.2], [96, 70, 352, 24, 6.1], [198, 40, 352, 22, 8.3]].forEach(p => {
     const d = cutBoltPath(p[0], p[1], p[2], p[3], p[4]);
@@ -1829,7 +1901,7 @@ function buildTitle() {
   // 5인 사선 얼굴 바
   let fh = '';
   CHARS.forEach((c, i) => {
-    fh += '<button type="button" class="fwrap" data-idx="' + i + '" title="' + c.name + '" aria-label="' + c.name + '">' +
+    fh += '<button type="button" class="fwrap" data-idx="' + i + '" title="' + lf(c, 'name') + '" aria-label="' + lf(c, 'name') + '">' +
       '<span class="fslot"><img class="px" src="' + ASSETS.img['face_' + c.id] + '" alt=""></span><span class="selptr"></span></button>';
   });
   D.faces.innerHTML = fh;
@@ -1867,6 +1939,128 @@ function syncTitle() {
 }
 function openHelp() { sfx('ui'); D.helpModal.classList.remove('hidden'); }
 function closeHelp() { sfx('ui'); D.helpModal.classList.add('hidden'); }
+function renderHelpRows() {
+  const rows = G.lang === 'en' ? [
+    ['DRAG', 'Hold and drag to <b>slow time to 0.25×</b> — release to <b>flash-slash</b> along your arc!'],
+    ['CANCEL', 'Drawn the wrong arc? <b>Drag back to the start point and release</b> to cancel aim.'],
+    ['CHAIN', 'Slash <b>3 or more</b> foes to charge the gauge — at <b>MAX</b>, unleash your finisher!'],
+    ['BLAST', 'Powder kegs and thunder stones trigger a <b>chain blast</b> · <b>curve around</b> to hit shields from behind!'],
+  ] : [
+    ['조작', '누르고 끌면 <b>0.25× 슬로우</b> — 떼는 순간 궤적 따라 <b>일섬!</b>'],
+    ['취소', '잘못 그렸으면 <b>시작점으로 되돌려 떼기</b> — 조준 취소'],
+    ['연쇄', '<b>3마리 이상</b> 베면 게이지 충전 · <b>MAX</b>로 전용 필살기!'],
+    ['기폭', '화약통·번개석은 <b>연쇄 대폭발</b> · 방패는 <b>휘어서</b> 뒤를!'],
+  ];
+  const el = document.getElementById('helpRows'); if (el) el.innerHTML = rows.map(r => '<div class="hr"><span class="k">' + r[0] + '</span>' + r[1] + '</div>').join('');
+}
+function applyLang() {
+  const en = G.lang === 'en';
+  document.documentElement.lang = en ? 'en' : 'ko';
+  document.title = en ? 'FLASH BLADE: 1-Second Strike' : '일섬: 1초의 칼날';
+  if (D.screen) D.screen.classList.toggle('en', en);
+  const S = (id, txt) => { const e = document.getElementById(id); if (e) e.textContent = txt; };
+  const H = (id, html) => { const e = document.getElementById(id); if (e) e.innerHTML = html; };
+  // 타이틀
+  const ew = document.getElementById('embWord'); if (ew) ew.querySelectorAll('span').forEach(sp => { sp.textContent = en ? 'FLASH BLADE' : '일섬'; });
+  S('embSub', en ? '1-Second Strike' : '1초의 칼날');
+  S('startTxt', en ? 'START GAME' : '게임 시작');
+  S('metaTxt', en ? 'UPGRADES' : '영구 강화');
+  S('helpTxt', en ? 'HELP' : '도움말');
+  if (D.bSnd) D.bSnd.setAttribute('aria-label', en ? 'Sound' : '소리');
+  if (D.bStart) D.bStart.setAttribute('aria-label', en ? 'Start game' : '게임 시작');
+  // 선택
+  S('selBackTxt', en ? 'TITLE' : '타이틀');
+  S('bestLb', en ? 'BEST' : '최고');
+  S('soulLb', en ? 'SOUL' : '영혼석');
+  S('dexTxt', en ? 'CODEX' : '도감');
+  S('selHelpTxt', en ? 'HELP' : '도움말');
+  S('maxLbl', en ? 'MAX FINISHER' : 'MAX 필살기');
+  S('diffLb', en ? 'DIFFICULTY' : '난이도');
+  S('relicLb', en ? 'RELICS' : '유물');
+  const dnames = en ? ['NORMAL', 'ASURA', 'HELL'] : ['일반', '수라', '지옥'];
+  if (D.diffChip) D.diffChip.querySelectorAll('.dopt').forEach((b, i) => { b.textContent = dnames[i]; });
+  if (D.tDex) D.tDex.setAttribute('aria-label', en ? 'Codex' : '도감');
+  if (D.relicSlots) D.relicSlots.setAttribute('aria-label', en ? 'Equip relics' : '유물 장착');
+  if (D.stPrev) D.stPrev.setAttribute('aria-label', en ? 'Previous stage' : '이전 스테이지');
+  if (D.stNext) D.stNext.setAttribute('aria-label', en ? 'Next stage' : '다음 스테이지');
+  // HUD
+  S('hpLb', en ? 'HP' : '체력');
+  S('logoMain', en ? 'FLASH' : '일섬');
+  S('logoSub', en ? '1-SECOND STRIKE' : '1초의 칼날');
+  S('gaugeLb', en ? 'FLASH GAUGE' : '일섬 게이지');
+  H('guideT1', en ? 'Swipe — <b>slash them all!</b>' : '쭉— 그어 <b>한 번에 베세요!</b>');
+  S('guideT2', en ? 'Slash 3+ foes at once to charge the gauge' : '3마리 이상 엮어 베면 일섬 게이지 충전');
+  S('guideChip', en ? 'DRAG TO SLASH' : '손가락 드래그');
+  if (D.muteBtn2) D.muteBtn2.setAttribute('aria-label', en ? 'Sound' : '소리');
+  // 컷인
+  S('cutBadge', en ? 'TRUE FLASH!' : '진·일섬!');
+  S('cutMaxLb', en ? 'MAX FINISHER' : 'MAX 필살기');
+  // 발도 결투
+  S('iaBadgeB', en ? 'IAIDO COUNTER!' : '1초 발도 결투!');
+  S('iaBadgeS', en ? 'READY — Draw to deflect!' : '선을 그어 튕겨내라!');
+  S('iaSubB', en ? '0.8s LIMIT' : '제한 0.8초');
+  S('iaSubS', en ? ' · Flick from the start ring to the arrow tip' : ' · 시작 원에서 화살표 끝까지 한 번에 긋기');
+  S('iaUltTxt', en ? 'FINISHER READY!' : '필살기 준비!');
+  S('iaStartTag', en ? 'START' : '시작');
+  S('iaSlitBadge', en ? 'IAIDO READ!' : '발도 간파!');
+  if (D.iaTimeTxt) D.iaTimeTxt.textContent = G.iaido ? Math.max(0, G.iaido.dur - G.iaido.t).toFixed(1) + (en ? 's' : '초') : (en ? '0.8s' : '0.8초');
+  // 축복 선택
+  const bt = document.getElementById('bmTline'); if (bt) bt.querySelectorAll('span').forEach(sp => { sp.textContent = en ? 'CHOOSE ONE' : '축복 선택'; });
+  S('bmSub', en ? 'Pick one of three blessings to carve into your blade' : '세 축복 중 하나를 골라 일섬에 새기세요');
+  S('bmHaveTitle', en ? 'CURRENT BLESSINGS' : '현재 보유 축복');
+  S('bmTimeLb', en ? 'TIME' : '선택 시간');
+  S('bmFoot', en ? 'Tap a card to choose a blessing' : '카드를 탭해 축복을 선택하세요');
+  // 도감·유물
+  S('dexTitle', en ? 'ARCHIVE' : '도감');
+  S('dexTabET', en ? 'ENDINGS' : '엔딩');
+  S('dexTabRT', en ? 'RELICS' : '유물');
+  S('dexClose', en ? 'Close' : '닫기');
+  S('relTitle', en ? 'EQUIP RELICS' : '유물 장착');
+  S('relSub', en ? 'Permanent unlock on first boss clear · up to 2 slots · no duplicates' : '보스 첫 격파 시 영구 해금 · 2칸까지 장착 · 같은 유물 중복 불가');
+  S('relicClose', en ? 'Close' : '닫기');
+  // 엔딩 뷰
+  S('evCollLb', en ? 'ENDING COLLECTION' : '엔딩 컬렉션');
+  S('evLock', en ? 'Defeat the Twilight Celestial' : '황혼의 천신 격파');
+  S('evDexBtn', en ? '🏆 VIEW ARCHIVE' : '🏆 도감 보기');
+  S('evTitleBtn', en ? 'TO TITLE' : '타이틀로');
+  if (D.endingView && !D.endingView.classList.contains('hidden') && G.endingCtx) {
+    const fc = G.endingCtx.from === 'clear';
+    S('evBack', fc ? (en ? '🏆 ARCHIVE' : '🏆 도감') : (en ? '‹ ARCHIVE' : '‹ 도감'));
+    S('evClose', fc ? (en ? 'TO TITLE' : '타이틀로') : (en ? 'CLOSE' : '닫기'));
+  }
+  // 게임오버
+  S('overLb1', en ? 'BEST SCORE' : '최고 점수');
+  S('overLb2', en ? 'WAVE REACHED' : '도달 웨이브');
+  S('overLb3', en ? 'SOUL STONES' : '영혼석');
+  S('retryBtn', en ? 'RETRY!' : '다시 도전!');
+  S('changeBtn', en ? 'CHANGE HERO' : '캐릭터 변경');
+  // 영구 강화
+  S('metaTitle', en ? 'UPGRADES' : '영구 강화');
+  S('metaSub', en ? 'Spend Soul Stones for permanent power' : '영혼석으로 영구히 강해지세요');
+  S('metaSoulsLb', en ? 'SOUL STONES' : '보유 영혼석');
+  S('metaClose', en ? 'BACK' : '돌아가기');
+  // 도움말
+  S('helpTitle', en ? 'HOW TO PLAY' : '도움말');
+  S('helpSub', en ? 'Swipe once — the blade that cuts in 1 second' : '쭉— 그어 한 번에 베는 1초의 칼날');
+  renderHelpRows();
+  S('helpClose', en ? 'Close' : '닫기');
+  // 언어 토글 표시
+  document.querySelectorAll('.langbtn').forEach(b => b.querySelectorAll('.lko, .len').forEach(sp => sp.classList.toggle('on', sp.classList.contains('lko') === !en)));
+  // 동적 UI 갱신
+  lastHUD.score = -1; lastHUD.hearts = -1; lastHUD.maxHearts = -1; lastHUD.wave = ''; lastHUD.boss = -1; lastHUD.combo = -1; lastHUD.feverOn = null; lastHUD.segsOn = -1;
+  if (G.scene === 'title' || G.scene === 'select') { syncTitle(); syncSelect(); }
+  if (G.scene === 'play') syncHUD();
+  if (D.metaModal && !D.metaModal.classList.contains('hidden')) renderMeta();
+  if (D.dexModal && !D.dexModal.classList.contains('hidden')) renderDex();
+  if (D.relicModal && !D.relicModal.classList.contains('hidden')) renderRelicModal();
+}
+function setLang(l) {
+  const nl = l === 'en' ? 'en' : 'ko';
+  if (G.lang === nl) return;
+  G.lang = nl; save('issum.lang', G.lang);
+  applyLang();
+  try { sfx('ui'); } catch (e) {}
+}
 function setSelectFrame(f) {
   const fr = frames(G.char.hero + '_idle'); if (!fr) return;
   const u = ASSETS.img[fr[((f % fr.length) + fr.length) % fr.length]];
@@ -1896,12 +2090,13 @@ function syncSelect() {
   D.spk2.style.left = (w1 * 2) + 'px';
   setSelectFrame(Math.floor(G.t / 0.22));
   // 이름 · 특성 · MAX 필살기 · 스킬 한 줄 (전부 상자 없는 타이포)
-  D.cnSh.textContent = c.name; D.cnOut.textContent = c.name; D.cnRim.textContent = c.name; D.cnFill.textContent = c.name;
-  D.trTag1.textContent = c.tag1; D.trTag2.textContent = c.tag2;
-  D.mxSh.textContent = c.maxName; D.mxOut.textContent = c.maxName; D.mxFill.textContent = c.maxName;
-  D.mxSub.textContent = SEL_MAXSUB;
-  D.skName.textContent = c.skill; D.skDesc.textContent = ' — ' + cf.skill2;
-  D.skill.classList.toggle('long', (c.skill.length + cf.skill2.length) >= 15);
+  const cn = lf(c, 'name'), mn = lf(c, 'maxName'), skn = lf(c, 'skill'), sk2 = lf(cf, 'skill2');
+  D.cnSh.textContent = cn; D.cnOut.textContent = cn; D.cnRim.textContent = cn; D.cnFill.textContent = cn;
+  D.trTag1.textContent = lf(c, 'tag1'); D.trTag2.textContent = lf(c, 'tag2');
+  D.mxSh.textContent = mn; D.mxOut.textContent = mn; D.mxFill.textContent = mn;
+  D.mxSub.textContent = LT(SEL_MAXSUB, 'Score ×2');
+  D.skName.textContent = skn; D.skDesc.textContent = ' — ' + sk2;
+  D.skill.classList.toggle('long', (skn.length + sk2.length) >= (G.lang === 'en' ? 24 : 15));
   D.trDia1.innerHTML = v4icon('dia', 9, 9, cf.acc, 'pxi dia');
   D.trDia2.innerHTML = v4icon('dia', 9, 9, cf.acc2, 'pxi dia');
   D.mxStar.innerHTML = v4icon('star', 12, 12, cf.acc2, 'pxi ic');
@@ -1912,22 +2107,23 @@ function syncSelect() {
   // 5인 얼굴 바 선택 표시
   D.faces.querySelectorAll('.fwrap').forEach(b => b.classList.toggle('sel', parseInt(b.dataset.idx, 10) === G.charIdx));
   // 상단 미니멀 바
-  D.selBest.textContent = G.best.toLocaleString('ko-KR');
-  D.selSoul.textContent = G.soul.toLocaleString('ko-KR');
+  D.selBest.textContent = nfmt(G.best);
+  D.selSoul.textContent = nfmt(G.soul);
   // 7스테이지 셀렉터 (해금/잠금)
   D.stagebar.classList.remove('shake');
   D.stagebar.classList.toggle('lock', locked);
-  D.stagebar.classList.toggle('long', S.name.length >= 9);
+  const stn = lf(S, 'name');
+  D.stagebar.classList.toggle('long', stn.length >= (G.lang === 'en' ? 19 : 9));
   D.stNum.innerHTML = locked ? '<span class="lk">' + lockIcon(11, 13) + '</span>' : '<span>' + (st + 1) + '</span>';
-  D.stName.textContent = S.name;
+  D.stName.textContent = stn;
   D.stWave.textContent = '· W' + (st * 4 + 1) + '~' + (st * 4 + 4);
   D.selDots.querySelectorAll('.ddot').forEach((d, i) => d.classList.toggle('on', i === st));
   // 출격 버튼: 해금 스테이지 = 출격하기! / 미해금 = 잠금 표시 + 비활성 + 안내
   D.bGo.classList.toggle('disabled', locked);
   D.bGo.classList.toggle('lockgo', locked);
   D.bGo.setAttribute('aria-disabled', locked ? 'true' : 'false');
-  if (locked) { D.goIcon.innerHTML = lockIcon(22, 24, 'pxi ic'); D.goTxt.textContent = '스테이지 ' + st + ' 돌파 시 해금'; }
-  else { D.goIcon.innerHTML = crossedSwords(27, 27, 'pxi ic'); D.goTxt.textContent = '출격하기!'; }
+  if (locked) { D.goIcon.innerHTML = lockIcon(22, 24, 'pxi ic'); D.goTxt.textContent = LT('스테이지 ' + st + ' 돌파 시 해금', 'Clear Stage ' + st + ' to unlock'); }
+  else { D.goIcon.innerHTML = crossedSwords(27, 27, 'pxi ic'); D.goTxt.textContent = LT('출격하기!', 'SORTIE!'); }
   // v5: 도감 카운트 · 난이도 칩 · 유물 2칸 미니 슬롯
   D.tDexCnt.textContent = G.endings.length + '/5';
   D.diffChip.querySelectorAll('.dopt').forEach((b, i) => {
@@ -1937,10 +2133,47 @@ function syncSelect() {
   });
   D.relicSlots.querySelectorAll('.rslot').forEach((s, i) => {
     const id = G.equipped[i]; const im = s.querySelector('img');
-    if (id) { const r = RELICS.find(x => x.id === id); s.classList.remove('empty'); im.src = ASSETS.img['relic_' + id]; s.title = r ? r.name : ''; }
-    else { s.classList.add('empty'); im.removeAttribute('src'); s.title = '유물 장착'; }
+    if (id) { const r = RELICS.find(x => x.id === id); s.classList.remove('empty'); im.src = ASSETS.img['relic_' + id]; s.title = r ? lf(r, 'name') : ''; }
+    else { s.classList.add('empty'); im.removeAttribute('src'); s.title = LT('유물 장착', 'Equip Relics'); }
   });
+  fitTopbar();
+  preloadStage(G.selStage);
   syncMuteUI();
+}
+/* ── 선택 화면 스테이지 프리로드 (출격하기! 즉시 전환) ─────────── */
+const PRELOAD = { stage: -1, audio: {}, decoded: {} };
+function preloadStage(i) {
+  i = clamp(i | 0, 0, STAGES.length - 1);
+  if (PRELOAD.stage === i) return;
+  PRELOAD.stage = i;
+  const S = STAGES[i];
+  // 1) 선택 스테이지의 배경·몬스터·보스 스프라이트를 decode()로 미리 디코딩
+  const keys = [S.bg, S.bossImg];
+  S.mobs.forEach(m => { const t = ETYPES[m]; if (t) keys.push(t.img); });
+  keys.slice().forEach(k => { Object.keys(FR).forEach(fk => { if (fk === k || fk.indexOf(k + '_') === 0) (FR[fk] || []).forEach(x => keys.push(x)); }); });
+  keys.forEach(k => {
+    const im = IMG[k];
+    if (!im || PRELOAD.decoded[k]) return;
+    PRELOAD.decoded[k] = true;
+    try { if (im.decode) { const p = im.decode(); if (p && p.catch) p.catch(() => {}); } } catch (e) {}
+  });
+  // 2) 스테이지 BGM 을 백그라운드 preload (출격 시 즉시 재생)
+  const bgm = S.bgm;
+  if (bgm && ASSETS.snd[bgm] && !PRELOAD.audio[bgm]) {
+    try { const a = new Audio(); a.preload = 'auto'; a.src = ASSETS.snd[bgm]; a.load(); PRELOAD.audio[bgm] = a; } catch (e) {}
+  }
+  // 3) 선택 캐릭터 출격 보이스도 프리로드
+  const vk = 'v_' + G.char.id + '_start';
+  if (ASSETS.snd[vk] && !PRELOAD.audio[vk]) {
+    try { const a = new Audio(); a.preload = 'auto'; a.src = ASSETS.snd[vk]; a.load(); PRELOAD.audio[vk] = a; } catch (e) {}
+  }
+}
+function fitTopbar() {
+  const tb = document.getElementById('topbar'); if (!tb) return;
+  tb.classList.remove('tight');
+  const tbr = tb.getBoundingClientRect(); const sc = tb.querySelector('#tScore'); const vl = tb.querySelector('#selBest');
+  const bad = !!vl && vl.getBoundingClientRect().left < sc.getBoundingClientRect().left - 0.5 || Array.from(tb.children).some(el => el.getBoundingClientRect().right > tbr.right + 0.5);
+  if (bad) tb.classList.add('tight');
 }
 function selectChar(i) {
   i = clamp(i | 0, 0, CHARS.length - 1);
@@ -1966,7 +2199,8 @@ function showSelect(stageIdx) {
   if (stageIdx != null) G.selStage = clamp(stageIdx | 0, 0, STAGES.length - 1);
   clearRun();
   selFrameT = 0; syncSelect();
-  if (AU.ctx) { ensureAudio(); playBgm('bgm_title'); }
+  // 타이틀·선택 화면에서는 전용 BGM(bgm_title)을 끊김 없이 유지한다 (이미 재생 중이면 playBgm이 그대로 유지)
+  ensureAudio(); playBgm('bgm_title');
 }
 function tryStart(idx, stageIdx) {
   if (!G.ready) { G.pendingStart = idx; return; }
@@ -1981,7 +2215,7 @@ function showTitle() {
   D.cutin.classList.remove('show'); G.cutinT = 0;
   clearRun();
   syncTitle();
-  if (AU.ctx) { ensureAudio(); playBgm('bgm_title'); }
+  ensureAudio(); playBgm('bgm_title');
 }
 
 /* ── 영구 강화 모달 ──────────────────────────────────────────── */
@@ -1990,7 +2224,7 @@ function renderMeta() {
   META.forEach((m, i) => {
     const lv = G.meta[m.key]; const cost = m.cost(lv); const maxed = lv >= m.max; const can = !maxed && G.soul >= cost;
     let pips = ''; for (let k = 0; k < m.max; k++) pips += '<i class="' + (k < lv ? 'on' : '') + '"></i>';
-    h += '<div class="mrow"><div class="mi">' + ic(m.icon, 2) + '</div><div><div class="mn">' + m.name + '</div><div class="md">' + m.desc + '</div><div class="pips">' + pips + '</div></div>' +
+    h += '<div class="mrow"><div class="mi">' + ic(m.icon, 2) + '</div><div><div class="mn">' + lf(m, 'name') + '</div><div class="md">' + lf(m, 'desc') + '</div><div class="pips">' + pips + '</div></div>' +
       '<button class="buy" data-mi="' + i + '" ' + (can ? '' : 'disabled') + '>' + (maxed ? 'MAX' : '◆' + cost) + '</button></div>';
   });
   D.metaRows.innerHTML = h;
@@ -2101,17 +2335,17 @@ function startWave(n) {
   if (st > G.unlock) { G.unlock = st; save('issum.unlock', G.unlock); }
   setStage(st);
   G.enemies = []; G.props = []; G.boss = null;
-  G.spawnQueue = buildWaveQueue(n); G.spawnT = 0.55; G.spawnInt = Math.max(0.24, 0.62 - n * 0.02); lastHUD.boss = -1;
+  G.spawnQueue = buildWaveQueue(n); G.spawnT = 0.06; G.spawnInt = Math.max(0.24, 0.62 - n * 0.02); lastHUD.boss = -1;
   const pn = isBossWave(n) ? 1 : Math.min(3, 1 + (n >= 3 ? 1 : 0) + (Math.random() < 0.5 ? 1 : 0));
   for (let i = 0; i < pn; i++) spawnProp();
   lastHUD.wave = '';
   playBgm(STAGES[st].bgm);
-  if (n === 1) { toast('궤적을 그려 일섬! 3마리 이상이면 연쇄!', 2.6); }
-  else if (n === 25) { toast('최종 결전 · ' + STAGES[6].name + '!', 2.8); sfx('wave'); }
-  else if (n % 4 === 1) { toast('제' + (st + 1) + ' 무대 · ' + STAGES[st].name + '!', 2.6); sfx('wave'); }
-  else if (isBossWave(n)) { toast('BOSS 출현! ' + STAGES[st].boss + ' · 약점 ' + (n >= 12 ? 4 : 3) + '개를 한 번에 꿰어라!', 3.0); sfx('wave'); sfx('bossWarn'); }
+  if (n === 1) { toast(LT('궤적을 그려 일섬! 3마리 이상이면 연쇄!', 'Draw an arc to flash-slash! Chain 3+ foes!'), 2.6); }
+  else if (n === 25) { toast(LT('최종 결전 · ' + lf(STAGES[6], 'name') + '!', 'Final Battle · ' + lf(STAGES[6], 'name') + '!'), 2.8); sfx('wave'); }
+  else if (n % 4 === 1) { toast(LT('제' + (st + 1) + ' 무대 · ' + lf(STAGES[st], 'name') + '!', 'Stage ' + (st + 1) + ' · ' + lf(STAGES[st], 'name') + '!'), 2.6); sfx('wave'); }
+  else if (isBossWave(n)) { toast(LT('BOSS 출현! ' + lf(STAGES[st], 'boss') + ' · 약점 ' + (n >= 12 ? 4 : 3) + '개를 한 번에 꿰어라!', 'BOSS! ' + lf(STAGES[st], 'boss') + ' · Pierce all ' + (n >= 12 ? 4 : 3) + ' weak points at once!'), 3.0); sfx('wave'); sfx('bossWarn'); }
   else { sfx('wave'); }
-  if (!G.hintProp && n === 2) { G.hintProp = true; toast('화약통·번개석을 베면 연쇄 대폭발!', 2.4); }
+  if (!G.hintProp && n === 2) { G.hintProp = true; toast(LT('화약통·번개석을 베면 연쇄 대폭발!', 'Slash powder kegs or thunder stones for a chain blast!'), 2.4); }
   syncHUD();
 }
 
@@ -2161,7 +2395,7 @@ function spawnEnemy(type, pos, minion) {
     sfx('bossRoar'); after(0.45, () => { if (G.scene === 'play') sfx('orbSpawn'); });
   }
   G.enemies.push(e);
-  if (e.guard && !G.hintShield) { G.hintShield = true; toast('방패 몬스터! 정면은 튕겨 — 휘어서 옆·뒤를 베어라!', 3.2); }
+  if (e.guard && !G.hintShield) { G.hintShield = true; toast(LT('방패 몬스터! 정면은 튕겨 — 휘어서 옆·뒤를 베어라!', 'Shielded foe! Frontal hits bounce — curve around to strike its side or back!'), 3.2); }
   return e;
 }
 
@@ -2210,7 +2444,7 @@ function aimUp(ev) {
   G.aim.active = false;
   if (backToStart) {
     // 궤적 취소: 시작점으로 되돌려 떼면 발동하지 않음
-    addPopup(first[0], first[1] - 18, '취소!', '#bfe6ff', 9); sfx('ui');
+    addPopup(first[0], first[1] - 18, LT('취소!', 'CANCEL!'), '#bfe6ff', 9); sfx('ui');
   } else if (G.aim.len >= 22 && pts.length >= 2) startSlash(pts);
   else sfx('ui');
   G.aim.pts = []; G.aim.cum = [0]; G.aim.len = 0; G.aim.cancel = false; G.aim.start = null;
@@ -2276,16 +2510,33 @@ function slashHits(sl, d0, d1) {
 function slashHitEnemy(sl, e) {
   if (e.guard && !sl.pierce && wouldBlock(sl.pts, sl.cum, sl.len, e)) {
     sl.blocked++;
-    addPopup(e.x, e.y - e.h - 4, 'CLANG!', '#bfe6ff', 10);
-    sfx('clang'); G.shake = Math.max(G.shake, 4); G.shakeT = 0.12; G.hitstop = Math.max(G.hitstop, 0.03);
-    burst(e.x, e.y - e.h * 0.5, 12, ['#dff2ff', '#ffffff', '#ffd24a']);
+    addPopup(e.x, e.y - e.h - 4, 'CLANG!', '#bfe6ff', 11);
+    shieldShatter(e.x, e.y - e.h * 0.5, e.r || 18);
+    addRing(e.x, e.y - e.h * 0.5, 8, 62, 0.24, 'slash', '#9fefff');
+    hitFlash(e.x, e.y - e.h * 0.5, '#9fefff', 0.055);
+    sfx('clang'); sfx('shatter');
+    G.shake = Math.max(G.shake, 7); G.shakeT = Math.max(G.shakeT, 0.16); G.hitstop = Math.max(G.hitstop, 0.055);
+    burst(e.x, e.y - e.h * 0.5, 14, ['#dff2ff', '#ffffff', '#ffd24a', '#7fd8ff']);
     return;
   }
   let dmg = sl.clone ? 1 : (sl.isMax ? 2 : 1);
   let crit = false;
   if (!sl.clone && Math.random() < G.meta.crit * 0.05) { crit = true; dmg += 1; addPopup(e.x, e.y - e.h - 4, 'CRIT!', '#ffe14a', 10); }
-  if (e.frozen > 0) { dmg += 1; }
-  if (e.guard && !sl.clone) addPopup(e.x, e.y - e.h - 8, sl.pierce ? '관통!' : '격파!', '#ffd24a', 11);
+  if (e.frozen > 0) {
+    dmg += 1;
+    addPopup(e.x, e.y - e.h - 16, LT('빙결 파쇄!', 'ICE SHATTER!'), '#bff4ff', 11);
+    hitFlash(e.x, e.y - e.h * 0.45, '#c8f6ff', 0.07);
+    iceShatter(e.x, e.y - e.h * 0.45, (e.r || 16) + 4);
+    G.hitstop = Math.max(G.hitstop, 0.055); G.shake = Math.max(G.shake, 6); G.shakeT = Math.max(G.shakeT, 0.16);
+    if (!sl.clone) { sfx('shatter'); sfx('ice'); }
+  }
+  if (e.guard && !sl.clone) {
+    addPopup(e.x, e.y - e.h - 8, sl.pierce ? LT('관통!', 'PIERCE!') : LT('격파!', 'BREAK!'), '#ffd24a', 11);
+    shieldShatter(e.x, e.y - e.h * 0.45, e.r || 18);
+    addRing(e.x, e.y - e.h * 0.45, 8, 68, 0.26, 'slash', '#8fe2ff');
+    hitFlash(e.x, e.y - e.h * 0.45, '#8fe2ff', 0.055);
+    sfx('clang'); G.shake = Math.max(G.shake, 6); G.shakeT = Math.max(G.shakeT, 0.16); G.hitstop = Math.max(G.hitstop, 0.045);
+  }
   const n = nearestOnPath(sl.pts, sl.cum, e.x, e.y - e.h * 0.42);
   const ang = tangentAt(sl.pts, sl.cum, n.d);
   damageEnemy(e, dmg, { sl, src: sl.clone ? 'clone' : 'slash', ang, crit });
@@ -2297,7 +2548,7 @@ function damageEnemy(e, dmg, opts) {
   if (e.dead) return;
   opts = opts || {};
   if (e.guard && (opts.src === 'bolt' || opts.src === 'zap' || opts.src === 'whirl')) {
-    e.hitFlash = 0.1; addPopup(e.x + rand(-4, 4), e.y - e.h - 4, '튕김!', '#bfe6ff', 9); burst(e.x, e.y - e.h * 0.5, 8, ['#dff2ff', '#ffd24a']); sfx('clang'); return;
+    e.hitFlash = 0.1; addPopup(e.x + rand(-4, 4), e.y - e.h - 4, LT('튕김!', 'BLOCKED!'), '#bfe6ff', 9); burst(e.x, e.y - e.h * 0.5, 8, ['#dff2ff', '#ffd24a']); sfx('clang'); return;
   }
   e.hp -= dmg; e.hitFlash = 0.14;
   if (e.hp > 0) {
@@ -2324,7 +2575,7 @@ function killEnemy(e, opts) {
   const pts = Math.round(e.score * mul);
   G.score += pts; if (sl) { sl.kills++; sl.score += pts; }
   addCombo();
-  G.killsForSoul++; if (G.killsForSoul >= 3) { G.killsForSoul = 0; G.runSouls++; addPopup(e.x, e.y - e.h - 14, '◆영혼+1', '#9fefff', 8); sfx('soul'); }
+  G.killsForSoul++; if (G.killsForSoul >= 3) { G.killsForSoul = 0; G.runSouls++; addPopup(e.x, e.y - e.h - 14, LT('◆영혼+1', '◆SOUL+1'), '#9fefff', 8); sfx('soul'); }
   addPopup(e.x + rand(-6, 6), e.y - e.h * 0.9, '+' + pts, e.boss ? '#ffe14a' : '#fff3cf', e.boss ? 13 : 8);
   // 절단 연출 (위·아래 두 동강 + 파편 + 영혼석 드롭)
   const fk = enemyFrameKey(e);
@@ -2346,13 +2597,13 @@ function killEnemy(e, opts) {
     const soulG = Math.round(5 * diffDef().soul);
     G.boss = null; lastHUD.boss = -1; G.runSouls += soulG;
     addRing(e.x, e.y - e.h * 0.4, 16, 170, 0.65, 'boom', '#ffd24a'); flashScreen('#ffe9a8', 0.45); sfx('boom');
-    toast('BOSS 격파! ' + STAGES[G.stage].boss + ' 영혼석 +' + soulG, 2.4);
+    toast(LT('BOSS 격파! ' + lf(STAGES[G.stage], 'boss') + ' 영혼석 +' + soulG, 'BOSS DOWN! ' + lf(STAGES[G.stage], 'boss') + ' · Soul +' + soulG), 2.4);
     // v5: 7대 보스 첫 격파 시 고유 유물 영구 해금
     const rl = RELICS[clamp(stageOf(G.wave), 0, RELICS.length - 1)];
     if (rl && G.relics.indexOf(rl.id) < 0) {
       G.relics.push(rl.id); save('issum.relics', JSON.stringify(G.relics));
-      G.newRelicName = rl.name;
-      addPopup(e.x, e.y - e.h - 16, '유물 해금!', '#ffe14a', 13);
+      G.newRelicName = lf(rl, 'name');
+      addPopup(e.x, e.y - e.h - 16, LT('유물 해금!', 'RELIC UNLOCKED!'), '#ffe14a', 13);
       sfx('upgrade'); haptic([25, 18, 45]);
     }
   }
@@ -2366,9 +2617,9 @@ function addCombo() {
 
 function triggerFever() {
   G.fever = 9.0;
-  showMax('FEVER!', '광란의 일섬');
+  showMax('FEVER!', LT('광란의 일섬', 'Frenzied Flash'));
   flashScreen('#ffb04a', 0.32); G.shake = Math.max(G.shake, 8); G.shakeT = 0.3; sfx('fever');
-  toast('20 COMBO 돌파! FEVER — 적이 쏟아진다!', 2.6);
+  toast(LT('20 COMBO 돌파! FEVER — 적이 쏟아진다!', '20 COMBO! FEVER — enemies pour in!'), 2.6);
   const S = STAGES[G.stage];
   for (let i = 0; i < 20; i++) {
     const r = Math.random(); let t = S.mobs[0];
@@ -2389,7 +2640,7 @@ function triggerProp(pr) {
   burst(x, y, 46, ['#ffd24a', '#ff8a1f', '#fff3c0', '#ff5a2e']);
   flashScreen('#ffe9a8', 0.36); G.shake = Math.max(G.shake, 12); G.shakeT = 0.38; G.hitstop = Math.max(G.hitstop, 0.04); sfx('boom');
   haptic([25, 18, 45]); hitFlash(x, y, '#ffe14a', 0.06); addRing(x, y, 8, 78, 0.24, 'slash', '#fff6c0');
-  addPopup(x, y - 24, '연쇄 대폭발!', '#ffe14a', 11);
+  addPopup(x, y - 24, LT('연쇄 대폭발!', 'CHAIN BLAST!'), '#ffe14a', 11);
   for (const e of [...G.enemies]) {
     if (e.dead) continue;
     const d = dist(e.x, e.y - e.h * 0.42, x, y);
@@ -2408,7 +2659,7 @@ function triggerProp(pr) {
 /* ── 보스 약점 & 파쇄 일섬 ───────────────────────────────────── */
 function breakOrb(sl, o) {
   o.broken = 1; o.respawn = 6; sl.orbs++;
-  addPopup(o.x, o.y - 12, '약점 파쇄!', '#ffe14a', 9);
+  addPopup(o.x, o.y - 12, LT('약점 파쇄!', 'WEAK POINT BROKEN!'), '#ffe14a', 9);
   burst(o.x, o.y, 22, ['#ffe14a', '#ffffff', '#59e6ff']);
   sfx('shatter'); G.shake = Math.max(G.shake, 4); G.shakeT = 0.12; G.hitstop = Math.max(G.hitstop, 0.03);
   haptic([25, 18, 45]); hitFlash(o.x, o.y, '#fff3a0', 0.06); addRing(o.x, o.y, 7, 62, 0.22, 'slash', '#ffe14a');
@@ -2416,7 +2667,7 @@ function breakOrb(sl, o) {
 }
 function bossShatter() {
   const b = G.boss; if (!b || b.dead) return;
-  showMax('파쇄 일섬!', '한붓 꿰기 대폭발!');
+  showMax(LT('파쇄 일섬!', 'SHATTER FLASH!'), LT('한붓 꿰기 대폭발!', 'One-stroke blast!'));
   addRing(b.x, b.y - b.h * 0.45, 16, 180, 0.65, 'holy', '#fff6c0'); addRing(b.x, b.y - b.h * 0.45, 12, 120, 0.5, 'boom', '#ffd24a');
   burst(b.x, b.y - b.h * 0.45, 80, ['#ffffff', '#ffe14a', '#ffd24a', '#59e6ff']);
   flashScreen('#fffbe6', 0.5); G.shake = 14; G.shakeT = 0.5; G.hitstop = Math.max(G.hitstop, 0.1); sfx('boom'); sfx('shatter');
@@ -2516,21 +2767,21 @@ function onSlashEnd(sl) {
       if (d <= 104) {
         const a = Math.atan2(e.y - end[1], e.x - end[0]); const push = e.boss ? 12 : 48;
         e.knockX += Math.cos(a) * push; e.knockY += Math.sin(a) * push * 0.7; e.stun = Math.max(e.stun, 0.8);
-        addPopup(e.x, e.y - e.h - 4, '기절!', '#ffe14a', 9);
+        addPopup(e.x, e.y - e.h - 4, LT('기절!', 'STUN!'), '#ffe14a', 9); burst(e.x, e.y - e.h * 0.9, 8, ['#ffe14a', '#fffbe0', '#ffb02e']); hitFlash(e.x, e.y - e.h * 0.6, '#ffe14a', 0.045);
       }
     }
   }
   if (c.id === 'mage') {
     for (const e of G.enemies) {
       if (e.dead) continue;
-      if (distToWholePath(sl.pts, sl.cum, e.x, e.y - e.h * 0.42) <= 44) { e.frozen = Math.max(e.frozen, 1.5); addPopup(e.x, e.y - e.h * 0.85, '빙결!', '#bff4ff', 9); }
+      if (distToWholePath(sl.pts, sl.cum, e.x, e.y - e.h * 0.42) <= 44) { e.frozen = Math.max(e.frozen, 1.5); addPopup(e.x, e.y - e.h * 0.85, LT('빙결!', 'FREEZE!'), '#bff4ff', 9); }
     }
     sfx('ice');
   }
   if (sl.kills >= 3) {
     let gain = (1 + 0.2 * (sl.kills - 3)) * c.gaugeMul * (1 + blessLv('focus') * 0.2) * (1 + G.upg.gain * 0.25) * (1 + G.meta.gauge * 0.08) * (hasRelic('charm') ? 1.35 : 1) * (hasSyn('heavenEye') ? 1.4 : 1) * (G.fever > 0 ? 2 : 1);
-    if (!sl.isMax) { G.gauge = Math.min(5, G.gauge + gain); if (G.gauge >= 5) { sfx('gauge'); toast('일섬 게이지 MAX! 다음 일섬은 「' + c.maxName + '」!', 2.4); } }
-    if (c.id === 'ninja') { const bonus = Math.round(sl.score * 0.3); G.score += bonus; addPopup(G.player.x, G.player.y - 92, '암영 보너스 +' + bonus, '#d9b8ff', 9); }
+    if (!sl.isMax) { G.gauge = Math.min(5, G.gauge + gain); if (G.gauge >= 5) { sfx('gauge'); toast(LT('일섬 게이지 MAX! 다음 일섬은 「' + lf(c, 'maxName') + '」!', 'Flash Gauge MAX! Next flash: ' + lf(c, 'maxName') + '!'), 2.4); } }
+    if (c.id === 'ninja') { const bonus = Math.round(sl.score * 0.3); G.score += bonus; addPopup(G.player.x, G.player.y - 92, LT('암영 보너스 +' + bonus, 'Shadow Bonus +' + bonus), '#d9b8ff', 9); }
     showChain(sl.kills, sl.isMax ? 'max' : (c.id === 'kensei' ? 'fire' : c.id === 'mage' ? 'ice' : ''));
     G.hitstop = Math.max(G.hitstop, 0.05 + 0.012 * Math.min(4, sl.kills - 3)); G.shake = Math.max(G.shake, 6); G.shakeT = Math.max(G.shakeT, 0.18);
     { const eEnd = pathPointAt(sl.pts, sl.cum, sl.len); hitFlash(eEnd[0], eEnd[1], c.c3 || '#fff6c0', 0.05); addRing(eEnd[0], eEnd[1], 9, 82, 0.24, 'slash', '#ffffff'); }
@@ -2570,12 +2821,12 @@ function applySlashBlessings(sl) {
   if (fr > 0) {
     let cand = G.enemies.filter(e => !e.dead && distToWholePath(sl.pts, sl.cum, e.x, e.y - e.h * 0.42) <= (fr >= 2 ? 52 : 34));
     if (fr === 1) cand = cand.slice(0, 2);
-    cand.forEach(e => { e.frozen = Math.max(e.frozen || 0, e.boss ? 0.8 : 1.5); addPopup(e.x, e.y - e.h * 0.85, '빙결!', '#bff4ff', 9); burst(e.x, e.y - e.h * 0.42, 6, ['#bff4ff', '#ffffff']); });
+    cand.forEach(e => { e.frozen = Math.max(e.frozen || 0, e.boss ? 0.8 : 1.5); addPopup(e.x, e.y - e.h * 0.85, LT('빙결!', 'FREEZE!'), '#bff4ff', 9); burst(e.x, e.y - e.h * 0.42, 6, ['#bff4ff', '#ffffff']); });
     if (cand.length) { addRing(end[0], end[1], 8, 58, 0.4, 'ice', '#7fe9ff'); sfx('ice'); }
   }
   if (hasRelic('ice') && sl.kills >= 3) {
     let hit = false;
-    G.enemies.forEach(e => { if (!e.dead && dist(e.x, e.y - e.h * 0.42, end[0], end[1]) <= 96) { e.frozen = Math.max(e.frozen || 0, e.boss ? 0.8 : 1.5); addPopup(e.x, e.y - e.h * 0.85, '빙결!', '#bff4ff', 9); hit = true; } });
+    G.enemies.forEach(e => { if (!e.dead && dist(e.x, e.y - e.h * 0.42, end[0], end[1]) <= 96) { e.frozen = Math.max(e.frozen || 0, e.boss ? 0.8 : 1.5); addPopup(e.x, e.y - e.h * 0.85, LT('빙결!', 'FREEZE!'), '#bff4ff', 9); hit = true; } });
     addRing(end[0], end[1], 10, 112, 0.5, 'ice', '#7fe9ff'); if (hit || sl.kills >= 3) sfx('ice');
   }
   if (hasSyn('stormSlash')) {
@@ -2585,14 +2836,14 @@ function applySlashBlessings(sl) {
     sfx('thunder'); sfx('fire'); flashScreen('#ffb04a', 0.22); G.shake = Math.max(G.shake, 9); G.shakeT = Math.max(G.shakeT, 0.3);
     const targets = G.enemies.filter(e => !e.dead && distToWholePath(sl.pts, sl.cum, e.x, e.y - e.h * 0.42) <= 86);
     targets.forEach(e => { G.bolts.push({ x0: end[0], y0: end[1], x1: e.x, y1: e.y - e.h * 0.42, t: 0, dur: 0.24, col: '#ffd24a', w: 4 }); damageEnemy(e, 1.5, { src: 'storm', ang: rand(0, TAU) }); });
-    addPopup(end[0], end[1] - 26, '뇌염 폭풍!', '#ffe14a', 11);
+    addPopup(end[0], end[1] - 26, LT('뇌염 폭풍!', 'STORMFIRE!'), '#ffe14a', 11);
   }
   if (hasSyn('frozenGale')) {
     addRing(end[0], end[1], 14, 132, 0.6, 'ice', '#7fe9ff'); addRing(end[0], end[1], 8, 86, 0.45, 'slash', '#e6fbff');
     burst(end[0], end[1], 42, ['#bff4ff', '#ffffff', '#7fe9ff', '#d488ff']);
     sfx('ice'); sfx('shatter'); G.shake = Math.max(G.shake, 8); G.shakeT = Math.max(G.shakeT, 0.26); flashScreen('#dff6ff', 0.2);
-    G.enemies.forEach(e => { if (e.dead) return; if (distToWholePath(sl.pts, sl.cum, e.x, e.y - e.h * 0.42) <= 96) { e.frozen = Math.max(e.frozen || 0, e.boss ? 1.0 : 1.6); damageEnemy(e, 1, { src: 'gale', ang: rand(0, TAU) }); if (!e.dead) addPopup(e.x, e.y - e.h * 0.85, '빙결!', '#bff4ff', 9); } });
-    addPopup(end[0], end[1] - 26, '혹한 칼바람!', '#bff4ff', 11);
+    G.enemies.forEach(e => { if (e.dead) return; if (distToWholePath(sl.pts, sl.cum, e.x, e.y - e.h * 0.42) <= 96) { e.frozen = Math.max(e.frozen || 0, e.boss ? 1.0 : 1.6); damageEnemy(e, 1, { src: 'gale', ang: rand(0, TAU) }); if (!e.dead) addPopup(e.x, e.y - e.h * 0.85, LT('빙결!', 'FREEZE!'), '#bff4ff', 9); } });
+    addPopup(end[0], end[1] - 26, LT('혹한 칼바람!', 'RIME GALE!'), '#bff4ff', 11);
   }
 }
 
@@ -2846,12 +3097,12 @@ function startIaido() {
   placeIaSprite(D.iaBoss, bkey, b.x, b.y, null, 0, 0, 1);
   const c = G.char; const hfr = frames(c.hero + '_idle') || []; const hkey = hfr[0] || null;
   placeIaSprite(D.iaHero, hkey, G.player.x, G.player.y, null, 0, 0, 1);
-  D.iaTimeTxt.textContent = '0.8초';
+  D.iaTimeTxt.textContent = LT('0.8초', '0.8s');
   updateIaidoRing(1);
   D.iaReady.classList.remove('hidden'); D.iaClash.classList.add('hidden');
   D.iaido.classList.remove('hidden');
   ensureAudio(); sfx('bossWarn');
-  toast('발도 카운터 찰나! 0.8초 안에 금빛 선을 그어 튕겨내라!', 2.4);
+  toast(LT('발도 카운터 찰나! 0.8초 안에 금빛 선을 그어 튕겨내라!', 'IAIDO COUNTER! Draw the golden line within 0.8s to deflect!'), 2.4);
   return true;
 }
 function updateIaido(rdt) {
@@ -2863,7 +3114,7 @@ function updateIaido(rdt) {
     ia.t += rdt;
     const frac = clamp(1 - ia.t / ia.dur, 0, 1);
     updateIaidoRing(frac);
-    D.iaTimeTxt.textContent = Math.max(0, ia.dur - ia.t).toFixed(1) + '초';
+    D.iaTimeTxt.textContent = Math.max(0, ia.dur - ia.t).toFixed(1) + LT('초', 's');
     if (ia.t >= ia.dur) iaidoFail();
   } else if (ia.phase === 'clash') {
     ia.t += rdt;
@@ -2897,7 +3148,7 @@ function iaidoUp(ev) {
   const okLine = maxPerp <= 64, okLen = len >= L * 0.6, okDir = along >= L * 0.55;
   ia.grab = null;
   if (okStart && okEnd && okLine && okLen && okDir) iaidoSuccess();
-  else { sfx('deny'); ia.tries++; D.iaStartTag.textContent = '시작!'; clearTimeout(G.iaStartT); G.iaStartT = setTimeout(() => { if (D.iaStartTag) D.iaStartTag.textContent = '시작'; }, 420); }
+  else { sfx('deny'); ia.tries++; D.iaStartTag.textContent = LT('시작!', 'START!'); clearTimeout(G.iaStartT); G.iaStartT = setTimeout(() => { if (D.iaStartTag) D.iaStartTag.textContent = LT('시작', 'START'); }, 420); }
 }
 function iaidoSuccess() {
   const ia = G.iaido; if (!ia || ia.phase !== 'ready') return;
@@ -2909,7 +3160,7 @@ function iaidoSuccess() {
   D.iaSlitEye.style.backgroundImage = 'url("' + ASSETS.img['cutin_' + c.hero] + '")';
   D.iaSlitEye.style.backgroundSize = (eye.w * sc) + 'px ' + (eye.h * sc) + 'px';
   D.iaSlitEye.style.backgroundPosition = (300 - eye.ex * sc).toFixed(1) + 'px ' + (44 - eye.ey * sc).toFixed(1) + 'px';
-  D.iaSlitName.textContent = c.name; D.iaSlitSub.textContent = '눈빛으로 1초를 가른다!';
+  D.iaSlitName.textContent = lf(c, 'name'); D.iaSlitSub.textContent = LT('눈빛으로 1초를 가른다!', 'Cut the second with your gaze!');
   D.iaSlitGlint.innerHTML = iaidoSlitGlintSvg(); D.iaSlitBolt.innerHTML = iaidoSlitBoltSvg();
   /* ② 4겹 교차 검기 + 갑옷 파편 폭발 + 잔상 분신 */
   const bfr = frames(b.img + '_walk') || frames(b.img + '_attack') || []; const bkey = bfr[Math.floor(Math.min(bfr.length - 1, G.t * 6) % Math.max(1, bfr.length))] || bfr[0] || null;
@@ -2922,7 +3173,7 @@ function iaidoSuccess() {
   D.iaSlashG.setAttribute('transform', tr); D.iaBlastG.setAttribute('transform', tr);
   D.iaSlashG.innerHTML = iaidoSlashSvgInner(); D.iaBlastG.innerHTML = iaidoBlastSvgInner(276, 458);
   D.iaBurst.innerHTML = iaidoBurstSvgInner(g.cx, g.cy - 10);
-  D.iaPopNum.textContent = '+3,500'; D.iaPopTag.textContent = '약점 전파쇄!';
+  D.iaPopNum.textContent = '+3,500'; D.iaPopTag.textContent = LT('약점 전파쇄!', 'WEAK POINTS BROKEN!');
   D.iaReady.classList.add('hidden'); D.iaClash.classList.remove('hidden');
   /* ③ 전투 반영: 큰 피해 · 약점 전파괴 · 게이지 +1 · 햅틱 [25,18,45] */
   const bonus = 3500; G.score += bonus;
@@ -2936,8 +3187,8 @@ function iaidoSuccess() {
   flashScreen(c.c3 || '#fff6c0', 0.5); G.shake = 16; G.shakeT = 0.55;
   b.hp -= 3;
   addPopup(b.x, b.y - b.h - 6, '+3,500', '#ffe14a', 14);
-  addPopup(b.x, b.y - b.h + 10, '약점 전파쇄!', '#ff8a5a', 11);
-  toast('1초 발도 결투 성공! — 3,500 피해 · 약점 전파쇄 · 게이지 +1!', 3.0);
+  addPopup(b.x, b.y - b.h + 10, LT('약점 전파쇄!', 'WEAK POINTS BROKEN!'), '#ff8a5a', 11);
+  toast(LT('1초 발도 결투 성공! — 3,500 피해 · 약점 전파쇄 · 게이지 +1!', 'IAIDO COUNTER! 3,500 dmg · weak points broken · Gauge +1!'), 3.0);
   if (b.hp <= 0) killEnemy(b, { src: 'counter', ang: 0 });
   syncHUD();
 }
@@ -2946,7 +3197,7 @@ function iaidoFail() {
   const b = ia.boss; G.iaido = null; hideIaido();
   if (b && !b.dead) {
     b.ultCd = 7.5; b.atkT = 0;
-    addPopup(b.x, b.y - b.h - 6, '필살기 직격!', '#ff5a4a', 12);
+    addPopup(b.x, b.y - b.h - 6, LT('필살기 직격!', 'FINISHER STRIKE!'), '#ff5a4a', 12);
     addRing(b.x, b.y - b.h * 0.45, 14, 180, 0.55, 'boom', '#ff5a4a');
     burst(b.x, b.y - b.h * 0.45, 46, ['#ff5a4a', '#ff8a1f', '#ffd24a']);
     flashScreen('#ff3b3b', 0.4); G.shake = 14; G.shakeT = 0.45; sfx('boom'); sfx('explode');
@@ -2965,7 +3216,7 @@ function hurtPlayer(src) {
   // 유물⑥ 심연 마왕의 흑요석 반지 — 무대마다 1회 피격 무효
   if (hasRelic('ring') && G.guardUsed !== G.stage) {
     G.guardUsed = G.stage; p.inv = 1.3;
-    addPopup(p.x, p.y - 92, '흑요석 수호!', '#b06cff', 11);
+    addPopup(p.x, p.y - 92, LT('흑요석 수호!', 'OBSIDIAN WARD!'), '#b06cff', 11);
     addRing(p.x, p.y - 40, 12, 96, 0.42, 'holy', '#b06cff'); burst(p.x, p.y - 40, 26, ['#b06cff', '#e8d8ff', '#ffffff']);
     flashScreen('#b06cff', 0.22); sfx('shatter'); haptic([25, 18, 45]);
     return;
@@ -2979,12 +3230,12 @@ function hurtPlayer(src) {
     // 유물⑦ 황혼 천신의 황금 깃털 — 쓰러져도 체력 2로 1회 부활
     if (hasRelic('feather') && !G.revived) {
       G.revived = true; G.hearts = 2; p.inv = 1.8; G.gauge = Math.min(5, G.gauge + 1); lastHUD.hearts = -1; lastHUD.gauge = -1; lastHUD.segsOn = -1;
-      addPopup(p.x, p.y - 100, '황금 깃털 부활!', '#ffe14a', 13);
+      addPopup(p.x, p.y - 100, LT('황금 깃털 부활!', 'GOLDEN FEATHER REVIVE!'), '#ffe14a', 13);
       addRing(p.x, p.y - 40, 14, 170, 0.62, 'holy', '#ffe14a'); addRing(p.x, p.y - 40, 10, 110, 0.46, 'slash', '#fff6c0');
       burst(p.x, p.y - 40, 60, ['#ffe14a', '#fff6c0', '#ffffff']);
       flashScreen('#fff3c0', 0.5); G.shake = 14; G.shakeT = 0.5; sfx('upgrade'); sfx('shatter'); haptic([25, 18, 45]);
       G.enemies.forEach(e => { if (!e.dead && !e.boss) { const a = Math.atan2(e.y - p.y, e.x - p.x); e.knockX += Math.cos(a) * 70; e.knockY += Math.sin(a) * 50; e.stun = Math.max(e.stun || 0, 1.0); } });
-      toast('황혼 천신의 황금 깃털 — 체력 2로 부활!', 2.6);
+      toast(LT('황혼 천신의 황금 깃털 — 체력 2로 부활!', 'Twilight Celestial\'s Golden Feather — revived with 2 HP!'), 2.6);
       return;
     }
     gameOver();
@@ -3001,12 +3252,12 @@ function gameOver() {
   const isNew = G.score > G.best;
   if (isNew) { G.best = G.score; save('issum.best', G.best); }
   G.soul += G.runSouls; save('issum.soul', G.soul);
-  D.overScore.textContent = G.score.toLocaleString('ko-KR');
+  D.overScore.textContent = nfmt(G.score);
   D.newRec.classList.toggle('hidden', !isNew);
-  D.overBest.textContent = G.best.toLocaleString('ko-KR');
-  D.overWave.textContent = G.wave + ' 웨이브';
+  D.overBest.textContent = nfmt(G.best);
+  D.overWave.textContent = LT(G.wave + ' 웨이브', 'WAVE ' + G.wave);
   D.overSouls.textContent = '+' + G.runSouls;
-  D.overSub.textContent = G.char.name + ' · ' + STAGES[G.stage].name + ' · ' + diffDef().name + ' · ' + (isNew ? '신기록 경신! 영혼석으로 영구 강화!' : '영혼석 ' + G.runSouls + '개 획득! 영구 강화에 쓰세요');
+  D.overSub.textContent = lf(G.char, 'name') + ' · ' + lf(STAGES[G.stage], 'name') + ' · ' + lf(diffDef(), 'name') + ' · ' + (isNew ? LT('신기록 경신! 영혼석으로 영구 강화!', 'New record! Spend Soul Stones on upgrades!') : LT('영혼석 ' + G.runSouls + '개 획득! 영구 강화에 쓰세요', 'Earned ' + G.runSouls + ' Soul Stones! Spend them on upgrades'));
   D.overModal.classList.remove('hidden');
   burst(G.player.x, G.player.y - 48, 30, [G.char.c1, '#ffffff']);
 }
@@ -3019,11 +3270,11 @@ function renderBlessChips() {
     const B = BLESSINGS.find(x => x.id === b.id); if (!B) return;
     const mg = SYNERGIES.some(sy => !hasSyn(sy.id) && sy.pair.indexOf(b.id) >= 0 && sy.pair.every(p => blessLv(p) > 0));
     const iw = B.icon === 'heart' ? 11 : 12, ih = B.icon === 'heart' ? 10 : 12;
-    h += '<span class="bm-chip' + (mg ? ' mergeable' : '') + '" style="--ce:' + B.chip[0] + ';--cg:' + B.chip[1] + '"><span class="pxi">' + v5icon(B.icon, iw, ih, B.icoCol) + '</span><span class="bname">' + B.name + '</span><span class="blv">Lv.' + b.lv + '</span>' + (mg ? '<span class="tag">합체</span>' : '') + '</span>';
+    h += '<span class="bm-chip' + (mg ? ' mergeable' : '') + '" style="--ce:' + B.chip[0] + ';--cg:' + B.chip[1] + '"><span class="pxi">' + v5icon(B.icon, iw, ih, B.icoCol) + '</span><span class="bname">' + lf(B, 'name') + '</span><span class="blv">Lv.' + b.lv + '</span>' + (mg ? '<span class="tag">' + LT('합체', 'MERGE') + '</span>' : '') + '</span>';
   });
   G.syn.forEach(id => {
     const S = SYNERGIES.find(x => x.id === id); if (!S) return;
-    h += '<span class="bm-chip" style="--ce:#ffe27a;--cg:rgba(255,200,90,.9)"><span class="pxi">' + v5icon('star', 12, 12, '#fff6c0') + '</span><span class="bname">' + S.name.replace('!', '') + '</span><span class="blv">진화</span></span>';
+    h += '<span class="bm-chip" style="--ce:#ffe27a;--cg:rgba(255,200,90,.9)"><span class="pxi">' + v5icon('star', 12, 12, '#fff6c0') + '</span><span class="bname">' + lf(S, 'name').replace('!', '') + '</span><span class="blv">' + LT('진화', 'EVOLVED') + '</span></span>';
   });
   D.bmChips.innerHTML = h;
 }
@@ -3050,41 +3301,41 @@ function blessCardHtml(c, i) {
       '<button type="button" class="bm-card ucard c3 tall" data-ci="' + i + '">' +
       '<div class="bm-crown">' + v5icon('star', 24, 24, '#ffe14a') + '</div>' +
       '<div class="bm-artbox"><img class="px" src="' + ASSETS.img.bless_synergy + '" alt=""></div>' +
-      '<div class="bm-rar">' + v5icon('star', 8, 8, '#ffe14a') + '<span>진화 시너지</span>' + v5icon('star', 8, 8, '#ffe14a') + '</div>' +
-      '<div class="bm-nm big"><span class="nbsh">' + sy.lines + '</span><span class="nbfill">' + sy.lines + '</span></div>' +
+      '<div class="bm-rar">' + v5icon('star', 8, 8, '#ffe14a') + '<span>' + LT('진화 시너지', 'EVOLUTION') + '</span>' + v5icon('star', 8, 8, '#ffe14a') + '</div>' +
+      '<div class="bm-nm big"><span class="nbsh">' + lf(sy, 'lines') + '</span><span class="nbfill">' + lf(sy, 'lines') + '</span></div>' +
       '<div class="bm-merge"><span class="bm-mico" style="--mc:' + p0.edge + ';--mg:' + p0.edge + 'cc">' + v5icon(p0.icon, 12, 15, '#ffb02e') + '</span>' +
       '<span class="pxi">' + v5icon('plus', 7, 7, '#ffe9a8') + '</span>' +
       '<span class="bm-mico" style="--mc:' + p1.edge + ';--mg:' + p1.edge + 'cc">' + v5icon(p1.icon, 9, 11, '#7fe9ff') + '</span>' +
       '<span class="pxi">' + v5icon('arrR', 6, 10, '#ffe27a') + '</span>' +
       '<span class="bm-mico" style="--mc:#ffe27a;--mg:rgba(255,210,80,.95)">' + v5icon('star', 13, 13, '#fff6c0') + '</span></div>' +
       '<div class="bm-div"></div>' +
-      '<div class="bm-desc">' + sy.desc + '</div>' +
-      '<div class="bm-stat">' + v5icon('spark', 6, 6, '#ffe27a') + '<span>' + sy.stat + '</span></div>' +
-      '<div class="bm-pick">' + v5icon('check', 9, 8, '#2a0806') + '<span>선택</span></div></button></div>';
+      '<div class="bm-desc">' + lf(sy, 'desc') + '</div>' +
+      '<div class="bm-stat">' + v5icon('spark', 6, 6, '#ffe27a') + '<span>' + lf(sy, 'stat') + '</span></div>' +
+      '<div class="bm-pick">' + v5icon('check', 9, 8, '#2a0806') + '<span>' + LT('선택', 'PICK') + '</span></div></button></div>';
   }
   if (c.kind === 'gift') {
     return '<div class="bm-cw"><button type="button" class="bm-card ucard c3" data-ci="' + i + '">' +
       '<div class="bm-artbox"><div class="bm-artem">' + ic('gem', 8) + '</div></div>' +
-      '<div class="bm-rar">보너스 축복</div><div class="bm-nm">영혼석 선물</div><div class="bm-div"></div>' +
-      '<div class="bm-desc">축복이 가득 차 대신<br>영혼석 +2와<br>하트 1칸을 받는다</div>' +
-      '<div class="bm-stat">영혼석 +2 · 하트 회복</div><div class="bm-pick">선택</div></button></div>';
+      '<div class="bm-rar">' + LT('보너스 축복', 'BONUS BLESSING') + '</div><div class="bm-nm">' + LT('영혼석 선물', 'Soul Gift') + '</div><div class="bm-div"></div>' +
+      '<div class="bm-desc">' + LT('축복이 가득 차 대신<br>영혼석 +2와<br>하트 1칸을 받는다', 'Blessings are full:<br>gain +2 Soul Stones<br>and one heart') + '</div>' +
+      '<div class="bm-stat">' + LT('영혼석 +2 · 하트 회복', 'Soul +2 · Heal 1') + '</div><div class="bm-pick">' + LT('선택', 'PICK') + '</div></button></div>';
   }
   const b = BLESSINGS.find(x => x.id === c.id); const isUp = c.lv >= 2;
   const art = (b.img && ASSETS.img[b.img]) ? '<img class="px" src="' + ASSETS.img[b.img] + '" alt="">' : '<div class="bm-artem">' + ic(b.icon, 8) + '</div>';
   const iw = b.icon === 'heart' ? 8 : 8, ih = b.icon === 'heart' ? 7 : 10;
   return '<div class="bm-cw"><button type="button" class="bm-card ucard ' + b.cls + '" data-ci="' + i + '">' +
     '<div class="bm-artbox">' + art + '</div>' +
-    '<div class="bm-rar">' + v5icon(b.icon, iw, ih, b.icoCol) + '<span>' + b.rar + (isUp ? ' · Lv.2' : '') + '</span></div>' +
-    '<div class="bm-nm">' + b.name + '</div><div class="bm-div"></div>' +
-    '<div class="bm-desc">' + b.desc + '</div>' +
-    '<div class="bm-stat">' + v5icon(b.icon, iw, ih, b.icoCol) + '<span>' + (isUp ? b.stat2 : b.stat) + '</span></div>' +
-    '<div class="bm-pick">' + (isUp ? '강화' : '선택') + '</div></button></div>';
+    '<div class="bm-rar">' + v5icon(b.icon, iw, ih, b.icoCol) + '<span>' + lf(b, 'rar') + (isUp ? ' · Lv.2' : '') + '</span></div>' +
+    '<div class="bm-nm">' + lf(b, 'name') + '</div><div class="bm-div"></div>' +
+    '<div class="bm-desc">' + lf(b, 'desc') + '</div>' +
+    '<div class="bm-stat">' + v5icon(b.icon, iw, ih, b.icoCol) + '<span>' + lf(b, isUp ? 'stat2' : 'stat') + '</span></div>' +
+    '<div class="bm-pick">' + (isUp ? LT('강화', 'UPGRADE') : LT('선택', 'PICK')) + '</div></button></div>';
 }
 function openUpgrade() {
   G.paused = true;
   ensureAudio(); sfx('ui');
   D.bmBg.src = (ASSETS.img[STAGES[G.stage].bg] || '');
-  D.bmKickTxt.textContent = 'WAVE ' + G.wave + ' · BOSS 격파!';
+  D.bmKickTxt.textContent = LT('WAVE ' + G.wave + ' · BOSS 격파!', 'WAVE ' + G.wave + ' · BOSS DOWN!');
   D.bmEmbers.innerHTML = [[28, 88], [64, 44], [120, 70], [176, 34], [232, 62], [300, 52], [352, 96], [374, 188], [16, 202], [340, 280], [26, 356], [368, 404], [14, 500], [378, 540], [48, 620], [332, 640], [188, 112], [258, 126], [96, 132]].map(p => '<i style="left:' + p[0] + 'px;top:' + p[1] + 'px"></i>').join('');
   G.blessCards = makeBlessCards();
   D.upCards.innerHTML = G.blessCards.map((c, i) => blessCardHtml(c, i)).join('');
@@ -3120,7 +3371,7 @@ function chooseBless(i) {
     sy.pair.forEach(p => { const k = G.bless.findIndex(x => x.id === p); if (k >= 0) G.bless.splice(k, 1); });
     if (G.syn.indexOf(sy.id) < 0) G.syn.push(sy.id);
     if (sy.id === 'heavenEye') { G.gauge = Math.min(5, G.gauge + 2); lastHUD.gauge = -1; lastHUD.segsOn = -1; }
-    toast('진화 시너지 각성! 「' + sy.name + '」', 2.8);
+    toast(LT('진화 시너지 각성! 「' + lf(sy, 'name') + '」', 'Evolution synergy awakened! ' + lf(sy, 'name')), 2.8);
   } else {
     G.runSouls += 2; G.hearts = Math.min(G.maxHearts, G.hearts + 1); lastHUD.hearts = -1;
   }
@@ -3150,8 +3401,8 @@ function setDiff(i) {
 function relicCardHtml(r, readonly) {
   const own = G.relics.indexOf(r.id) >= 0; const eq = G.equipped.indexOf(r.id) >= 0;
   const cls = 'relcard' + (eq ? ' eq' : '') + (own ? '' : ' lock');
-  const st = !own ? v5icon('lock', 10, 11, '#8d97b5') + '<span>미해금</span>' : (readonly ? (eq ? '장착 중' : '보유') : (eq ? v5icon('check', 9, 8, '#2a0806') + '<span>장착됨</span>' : '<span>장착하기</span>'));
-  const inner = '<span class="rtag">' + r.tag + '</span><div class="rtile"><img src="' + ASSETS.img[r.img] + '" alt=""></div><div class="rname">' + r.name + '</div><div class="rsrc">' + r.stage + '</div><div class="reff">' + r.eff + '</div><div class="rst">' + st + '</div>';
+  const st = !own ? v5icon('lock', 10, 11, '#8d97b5') + '<span>' + LT('미해금', 'LOCKED') + '</span>' : (readonly ? (eq ? LT('장착 중', 'EQUIPPED') : LT('보유', 'OWNED')) : (eq ? v5icon('check', 9, 8, '#2a0806') + '<span>' + LT('장착됨', 'EQUIPPED') + '</span>' : '<span>' + LT('장착하기', 'EQUIP') + '</span>'));
+  const inner = '<span class="rtag">' + lf(r, 'tag') + '</span><div class="rtile"><img src="' + ASSETS.img[r.img] + '" alt=""></div><div class="rname">' + lf(r, 'name') + '</div><div class="rsrc">' + lf(r, 'stage') + '</div><div class="reff">' + lf(r, 'eff') + '</div><div class="rst">' + st + '</div>';
   if (readonly) return '<div class="' + cls + '" style="--ac:' + r.accent + ';--gl:' + r.accent + '55">' + inner + '</div>';
   return '<button type="button" class="' + cls + '" data-rid="' + r.id + '" style="--ac:' + r.accent + ';--gl:' + r.accent + '55">' + inner + '</button>';
 }
@@ -3159,19 +3410,19 @@ function toggleEquip(id) {
   if (G.relics.indexOf(id) < 0) return false;
   const i = G.equipped.indexOf(id);
   if (i >= 0) { G.equipped.splice(i, 1); save('issum.equipped', JSON.stringify(G.equipped)); sfx('ui'); return true; }
-  if (G.equipped.length >= 2) { sfx('deny'); D.relFoot.textContent = '유물은 2칸까지 장착할 수 있습니다 — 먼저 하나를 해제하세요'; return false; }
+  if (G.equipped.length >= 2) { sfx('deny'); D.relFoot.textContent = LT('유물은 2칸까지 장착할 수 있습니다 — 먼저 하나를 해제하세요', 'You can equip up to 2 relics — unequip one first'); return false; }
   G.equipped.push(id); save('issum.equipped', JSON.stringify(G.equipped)); sfx('upgrade'); return true;
 }
 function renderRelicModal() {
-  D.relCount.textContent = '  ' + G.relics.length + ' / 7 · 장착 ' + G.equipped.length + ' / 2';
+  D.relCount.textContent = LT('  ' + G.relics.length + ' / 7 · 장착 ' + G.equipped.length + ' / 2', '  ' + G.relics.length + ' / 7 · EQUIPPED ' + G.equipped.length + ' / 2');
   let h = '<div class="relgrid">'; RELICS.forEach(r => { h += relicCardHtml(r, false); }); h += '</div>';
   D.relBody.innerHTML = h;
   D.relBody.querySelectorAll('[data-rid]').forEach(b => b.addEventListener('click', ev => {
     ev.stopPropagation(); const id = b.dataset.rid;
-    if (G.relics.indexOf(id) < 0) { sfx('deny'); const r = RELICS.find(x => x.id === id); D.relFoot.textContent = '미해금 유물 — ' + (r ? r.boss + ' 첫 격파 시 해금' : '보스 첫 격파 시 해금'); return; }
+    if (G.relics.indexOf(id) < 0) { sfx('deny'); const r = RELICS.find(x => x.id === id); D.relFoot.textContent = LT('미해금 유물 — ' + (r ? lf(r, 'boss') + ' 첫 격파 시 해금' : '보스 첫 격파 시 해금'), 'Locked relic — clear ' + (r ? lf(r, 'boss') : 'the boss') + ' to unlock'); return; }
     if (toggleEquip(id)) { renderRelicModal(); syncSelect(); }
   }));
-  D.relFoot.textContent = G.relics.length >= 7 ? '7 / 7 수집 완성 — 칭호 「유물 수집가」 획득!' : (G.equipped.length >= 2 ? '2칸 모두 장착 중 — 교체하려면 먼저 하나를 해제하세요' : '7 / 7 수집 완성 시 칭호 「유물 수집가」');
+  D.relFoot.textContent = G.relics.length >= 7 ? LT('7 / 7 수집 완성 — 칭호 「유물 수집가」 획득!', '7 / 7 collected — Title "Relic Collector" earned!') : (G.equipped.length >= 2 ? LT('2칸 모두 장착 중 — 교체하려면 먼저 하나를 해제하세요', 'Both slots equipped — unequip one to swap') : LT('7 / 7 수집 완성 시 칭호 「유물 수집가」', 'Collect all 7 for the title "Relic Collector"'));
 }
 function openRelicModal() { renderRelicModal(); D.relicModal.classList.remove('hidden'); D.dexModal.classList.add('hidden'); sfx('ui'); }
 let dexTab = 'endings';
@@ -3182,7 +3433,7 @@ function openDex(tab) {
 }
 function renderDex() {
   const eN = G.endings.length, rN = G.relics.length;
-  D.dexCount.textContent = '엔딩 ' + eN + '/5 · 유물 ' + rN + '/7';
+  D.dexCount.textContent = LT('엔딩 ' + eN + '/5 · 유물 ' + rN + '/7', 'ENDINGS ' + eN + '/5 · RELICS ' + rN + '/7');
   D.dexEC.textContent = eN + '/5'; D.dexRC.textContent = rN + '/7';
   D.dexTabE.classList.toggle('on', dexTab === 'endings'); D.dexTabR.classList.toggle('on', dexTab === 'relics');
   let h = '';
@@ -3191,15 +3442,15 @@ function renderDex() {
       const e = ENDINGS[id]; const on = G.endings.indexOf(id) >= 0;
       h += '<button type="button" class="dexrow ' + (on ? 'on' : 'off') + '" data-eid="' + id + '" style="--dc:' + (on ? '#ffd24a' : '#3c4d74') + '">' +
         '<span class="dno">' + e.no + '</span><span class="dface"><img src="' + ASSETS.img['face_' + id] + '" alt=""></span>' +
-        '<span class="dcol"><span class="dnm">' + e.name + '</span><div class="dtt">' + e.title + '</div></span>' +
-        '<span class="dst">' + (on ? v5icon('check', 10, 9, '#ffe14a') + '<span>해금 완료</span>' : v5icon('lock', 10, 11, '#7a8399') + '<span>미해금</span>') + '</span></button>';
+        '<span class="dcol"><span class="dnm">' + lf(e, 'name') + '</span><div class="dtt">' + lf(e, 'title') + '</div></span>' +
+        '<span class="dst">' + (on ? v5icon('check', 10, 9, '#ffe14a') + '<span>' + LT('해금 완료', 'UNLOCKED') + '</span>' : v5icon('lock', 10, 11, '#7a8399') + '<span>' + LT('미해금', 'LOCKED') + '</span>') + '</span></button>';
     });
-    h += '<div class="dexreward">' + v5icon('star', 13, 13, '#ffe14a') + '<span>도감 5 / 5 완성 보상 — 칭호 <b>「황혼을 벤 다섯 검」</b> + 엔딩 전용 금테 액자</span></div>';
-    h += '<div class="dexnote"><b>해금 규칙</b> — 최종 보스 「황혼의 천신」 격파 시 그 캐릭터의 엔딩 1종 해금 (난이도 무관).<br>해금한 엔딩을 탭하면 16비트 컷신과 에필로그를 다시 감상합니다.</div>';
+    h += '<div class="dexreward">' + v5icon('star', 13, 13, '#ffe14a') + '<span>' + LT('도감 5 / 5 완성 보상 — 칭호 <b>「황혼을 벤 다섯 검」</b> + 엔딩 전용 금테 액자', 'Archive 5 / 5 reward — Title <b>"Five Blades That Cut the Twilight"</b> + golden ending frame') + '</span></div>';
+    h += '<div class="dexnote">' + LT('<b>해금 규칙</b> — 최종 보스 「황혼의 천신」 격파 시 그 캐릭터의 엔딩 1종 해금 (난이도 무관).<br>해금한 엔딩을 탭하면 16비트 컷신과 에필로그를 다시 감상합니다.', '<b>Unlock rule</b> — Defeat the final boss "Twilight Celestial" to unlock that hero\'s ending (any difficulty).<br>Tap an unlocked ending to replay its 16-bit cutscene and epilogue.') + '</div>';
   } else {
     h += '<div class="relgrid">'; RELICS.forEach(r => { h += relicCardHtml(r, true); }); h += '</div>';
-    h += '<div class="dexreward">' + v5icon('star', 13, 13, '#ffe14a') + '<span>유물 ' + rN + ' / 7 수집 — ' + (rN >= 7 ? '칭호 <b>「유물 수집가」</b> 획득!' : '7 / 7 완성 시 칭호 「유물 수집가」') + '</span></div>';
-    h += '<div class="dexnote"><b>해금 규칙</b> — 7대 보스 첫 격파 시 그 보스의 유물이 영구 해금. 선택 화면 「유물」 슬롯에서 2칸까지 장착합니다.</div>';
+    h += '<div class="dexreward">' + v5icon('star', 13, 13, '#ffe14a') + '<span>' + LT('유물 ' + rN + ' / 7 수집 — ' + (rN >= 7 ? '칭호 <b>「유물 수집가」</b> 획득!' : '7 / 7 완성 시 칭호 「유물 수집가」'), 'Relics ' + rN + ' / 7 collected — ' + (rN >= 7 ? 'Title <b>"Relic Collector"</b> earned!' : 'Collect 7 / 7 for the title "Relic Collector"')) + '</span></div>';
+    h += '<div class="dexnote">' + LT('<b>해금 규칙</b> — 7대 보스 첫 격파 시 그 보스의 유물이 영구 해금. 선택 화면 「유물」 슬롯에서 2칸까지 장착합니다.', '<b>Unlock rule</b> — Clear each of the 7 bosses for the first time to permanently unlock their relic. Equip up to 2 in the Relic slots on the select screen.') + '</div>';
   }
   D.dexBody.innerHTML = h;
   if (dexTab === 'endings') {
@@ -3219,8 +3470,8 @@ function openEnding(charId, from) {
     D.upgradeModal.classList.add('hidden'); D.dexModal.classList.add('hidden'); D.relicModal.classList.add('hidden'); D.metaModal.classList.add('hidden'); D.helpModal.classList.add('hidden'); D.overModal.classList.add('hidden');
     clearInterval(G.blessTimer); G.blessTimer = null;
   } else { D.dexModal.classList.add('hidden'); }
-  D.evBack.textContent = from === 'clear' ? '🏆 도감' : '‹ 도감';
-  D.evClose.textContent = from === 'clear' ? '타이틀로' : '닫기';
+  D.evBack.textContent = from === 'clear' ? LT('🏆 도감', '🏆 ARCHIVE') : LT('‹ 도감', '‹ ARCHIVE');
+  D.evClose.textContent = from === 'clear' ? LT('타이틀로', 'TO TITLE') : LT('닫기', 'CLOSE');
   D.endingView.style.setProperty('--ac', e.accent);
   D.endingView.style.setProperty('--ac2', e.accent2);
   D.endingView.style.setProperty('--gl', e.accent + '66');
@@ -3228,13 +3479,13 @@ function openEnding(charId, from) {
   D.evNo.innerHTML = 'ENDING <b>' + e.no + '</b>';
   D.evNo2.textContent = e.no;
   D.evFace.src = ASSETS.img['face_' + charId];
-  D.evName.textContent = e.name;
-  D.evTitleTxt.textContent = e.title;
-  D.evEpi.textContent = e.epi;
-  D.evLine.textContent = e.line;
+  D.evName.textContent = lf(e, 'name');
+  D.evTitleTxt.textContent = lf(e, 'title');
+  D.evEpi.textContent = lf(e, 'epi');
+  D.evLine.textContent = lf(e, 'line');
   D.evCount.textContent = G.endings.length + '/5';
   const all = G.endings.length >= 5;
-  const rw = all ? '🏆 도감 5 / 5 완성 보상 — 칭호 「황혼을 벤 다섯 검」 획득!' : '해금 완료! — 「' + e.name + '」 엔딩이 도감에 기록되었습니다';
+  const rw = all ? LT('🏆 도감 5 / 5 완성 보상 — 칭호 「황혼을 벤 다섯 검」 획득!', '🏆 Archive 5 / 5 reward — Title "Five Blades That Cut the Twilight" earned!') : LT('해금 완료! — 「' + lf(e, 'name') + '」 엔딩이 도감에 기록되었습니다', 'Unlocked! — ' + lf(e, 'name') + ' ending recorded in the archive');
   D.evReward.innerHTML = v5icon('star', 12, 12, '#ffe14a') + '<span>' + rw + '</span>';
   D.endingView.scrollTop = 0;
   D.endingView.classList.remove('hidden');
@@ -3253,7 +3504,7 @@ function endingToDex() {
     G.scene = 'select'; G.paused = true;
     D.hud.classList.add('hidden'); D.title.classList.add('hidden'); D.select.classList.remove('hidden');
     syncSelect();
-    if (AU.ctx) { ensureAudio(); playBgm('bgm_title'); }
+    ensureAudio(); playBgm('bgm_title');
     openDex('endings');
   } else { openDex('endings'); }
 }
@@ -3280,7 +3531,7 @@ function update(rdt) {
   if (P.inv > 0) P.inv -= rdt;
   if (P.hurtFlash > 0) P.hurtFlash -= rdt;
   if (G.comboT > 0) { G.comboT -= rdt; if (G.comboT <= 0) { G.combo = 0; lastHUD.combo = -1; } }
-  if (G.fever > 0) { G.fever -= rdt; if (G.fever <= 0) { G.fever = 0; toast('FEVER 종료!', 1.2); lastHUD.combo = -1; lastHUD.wave = ''; } }
+  if (G.fever > 0) { G.fever -= rdt; if (G.fever <= 0) { G.fever = 0; toast(LT('FEVER 종료!', 'FEVER ended!'), 1.2); lastHUD.combo = -1; lastHUD.wave = ''; } }
   const sdt = rdt * (G.aim.active ? G.slowFactor() : 1);
   if (G.aim.active) G.aim.t += rdt;
 
@@ -3451,6 +3702,138 @@ function burst(x, y, n, cols) {
     G.particles.push({ x, y, vx: Math.cos(a) * v, vy: Math.sin(a) * v - 24, life: rand(0.25, 0.6), max: 0.6, col: pick(cols), s: Math.random() < 0.35 ? 4 : 2, grav: 180 });
   }
 }
+/* ── 얼어붙은 적 파쇄: 하늘색·흰색 다각형 픽셀 얼음 결정 파편 ── */
+function iceShatter(x, y, r) {
+  const cols = ['#e6fbff', '#bff4ff', '#7fd8ff', '#ffffff', '#4fb8e8'];
+  const rr = Math.max(10, r || 16);
+  for (let i = 0; i < 22; i++) {
+    const a = i / 22 * TAU + rand(-0.18, 0.18), v = rand(90, 285);
+    G.particles.push({ x: x + rand(-rr * 0.5, rr * 0.5), y: y + rand(-rr * 0.6, rr * 0.6), vx: Math.cos(a) * v, vy: Math.sin(a) * v - 100, life: rand(0.34, 0.66), max: 0.66, col: pick(cols), s: i % 3 === 0 ? 5 : (i % 3 === 1 ? 4 : 3), grav: 280, shard: true, slim: i % 3 === 0 });
+  }
+  for (let i = 0; i < 8; i++) G.particles.push({ x: x + rand(-rr, rr), y: y + rand(-rr, rr), vx: rand(-50, 50), vy: rand(-90, -10), life: rand(0.22, 0.42), max: 0.42, col: '#ffffff', s: 2, grav: 60 });
+  addRing(x, y, 6, 48, 0.28, 'ice', '#bff4ff');
+}
+/* ── 방패 격파: 푸른 방패 파편 비산 ── */
+function shieldShatter(x, y, r) {
+  const cols = ['#bfe9ff', '#7fd8ff', '#ffffff', '#4fb8ff', '#e6fbff'];
+  const rr = Math.max(10, r || 18);
+  for (let i = 0; i < 16; i++) {
+    const a = i / 16 * TAU + rand(-0.2, 0.2), v = rand(80, 235);
+    G.particles.push({ x: x + rand(-rr * 0.45, rr * 0.45), y: y + rand(-rr * 0.55, rr * 0.55), vx: Math.cos(a) * v, vy: Math.sin(a) * v - 70, life: rand(0.3, 0.56), max: 0.56, col: pick(cols), s: i % 3 === 0 ? 4 : 3, grav: 250, shard: true, slim: i % 4 === 0 });
+  }
+  for (let i = 0; i < 5; i++) G.particles.push({ x: x + rand(-rr, rr), y: y + rand(-rr, rr), vx: rand(-40, 40), vy: rand(-70, -10), life: rand(0.2, 0.36), max: 0.36, col: '#ffffff', s: 2, grav: 60 });
+}
+/* ── 16비트 십자 별빛(✦) — 외곽선 있는 픽셀 스파클 ── */
+function drawStar16(ctx, x, y, s, col, out) {
+  const c1 = col || '#ffe14a', c0 = out || '#3a2000';
+  ctx.fillStyle = c0;
+  ctx.fillRect(x - s - 1, y - 2, s * 2 + 2, 4); ctx.fillRect(x - 2, y - s - 1, 4, s * 2 + 2);
+  ctx.fillStyle = c1;
+  ctx.fillRect(x - s, y - 1, s * 2, 2); ctx.fillRect(x - 1, y - s, 2, s * 2);
+  ctx.fillStyle = '#fffbe0'; ctx.fillRect(x - 1, y - 1, 2, 2);
+  ctx.fillStyle = c1; ctx.fillRect(x - 3, y - 3, 1, 1); ctx.fillRect(x + 2, y - 3, 1, 1); ctx.fillRect(x - 3, y + 2, 1, 1); ctx.fillRect(x + 2, y + 2, 1, 1);
+}
+/* ── 16비트 반원형 방패 막 (블록 아치) ── */
+function drawShieldArc(ctx, cx, cy, r, face, span, col, px) {
+  const n = Math.max(8, Math.round(span * 2 * r / Math.max(2, px * 0.8)));
+  ctx.fillStyle = col;
+  const half = px / 2;
+  for (let i = 0; i <= n; i++) {
+    const a = face - span + (2 * span) * i / n;
+    ctx.fillRect(Math.round(cx + Math.cos(a) * r - half), Math.round(cy + Math.sin(a) * r - half), px, px);
+  }
+}
+function drawGuardShield(ctx, e) {
+  const gx = Math.round(e.x), gy = Math.round(e.y - e.h * 0.42);
+  const gr = Math.max(20, Math.round(e.r + 15)), span = 1.12;
+  ctx.save();
+  // 반투명 반원형 방패막 (부채꼴)
+  ctx.beginPath(); ctx.moveTo(gx, gy); ctx.arc(gx, gy, gr, e.face - span, e.face + span); ctx.closePath();
+  ctx.fillStyle = 'rgba(70,170,255,0.20)'; ctx.fill();
+  // 외곽 글로우 (가산)
+  ctx.globalCompositeOperation = 'lighter';
+  drawShieldArc(ctx, gx, gy, gr, e.face, span + 0.03, 'rgba(80,190,255,0.22)', 11);
+  drawShieldArc(ctx, gx, gy, gr, e.face, span, 'rgba(120,220,255,0.40)', 7);
+  // 진한 남청 외곽 → 밝은 청색 막 → 흰빛 코어
+  ctx.globalCompositeOperation = 'source-over';
+  drawShieldArc(ctx, gx, gy, gr, e.face, span + 0.02, '#082848', 8);
+  drawShieldArc(ctx, gx, gy, gr, e.face, span - 0.02, '#3f9fff', 6);
+  drawShieldArc(ctx, gx, gy, gr, e.face, span - 0.08, '#9fe6ff', 3.5);
+  drawShieldArc(ctx, gx, gy, gr, e.face, span - 0.26, '#e6fbff', 2);
+  // 각도 리벳 3개(중앙 밝은 코어)
+  [-1, 0, 1].forEach(k => {
+    const a = e.face + k * 0.6; const px = Math.round(gx + Math.cos(a) * gr), py = Math.round(gy + Math.sin(a) * gr);
+    ctx.fillStyle = '#082848'; ctx.fillRect(px - 4, py - 4, 8, 8);
+    ctx.fillStyle = k === 0 ? '#fffbe0' : '#8fe2ff'; ctx.fillRect(px - 2, py - 2, 4, 4);
+    if (k === 0) { ctx.fillStyle = '#ffffff'; ctx.fillRect(px - 1, py - 1, 2, 2); }
+  });
+  ctx.restore();
+}
+function drawIcePrism(ctx, e, bobY) {
+  // 16비트 오락실 얼음 결정 감옥 — 다면체 프리즘 + 하이라이트 면 + 사선 반사광 + 고드름 + 눈꽃 결정
+  const cx = Math.round(e.x), by = Math.round(e.y + bobY), h = Math.round(e.h);
+  const hw = Math.max(17, Math.round(e.imgW * 0.5) + 5);
+  const top = by - h - 8, bot = by + 3;
+  const waL = cx - hw, waR = cx + hw;
+  const shL = cx - Math.round(hw * 0.70), shR = cx + Math.round(hw * 0.70);
+  const nkL = cx - Math.round(hw * 0.32), nkR = cx + Math.round(hw * 0.32);
+  const wt = top + Math.round(h * 0.17), wb = top + Math.round(h * 0.68);
+  const body = [[cx, top], [nkR, top + 10], [shR, wt], [waR, wb], [cx + Math.round(hw * 0.56), bot - 12], [cx, bot], [cx - Math.round(hw * 0.56), bot - 12], [waL, wb], [shL, wt], [nkL, top + 10]];
+  ctx.save();
+  ctx.imageSmoothingEnabled = false;
+  // ① 반투명 빙청색 몸통
+  ctx.beginPath(); body.forEach((p, i) => i ? ctx.lineTo(p[0], p[1]) : ctx.moveTo(p[0], p[1])); ctx.closePath();
+  ctx.fillStyle = 'rgba(120,225,255,0.38)'; ctx.fill();
+  // ② 왼쪽 상단 밝은 하이라이트 면
+  ctx.beginPath();
+  ctx.moveTo(cx, top + 2); ctx.lineTo(nkL, top + 10); ctx.lineTo(shL, wt); ctx.lineTo(cx - Math.round(hw * 0.46), wt + 10); ctx.lineTo(cx - Math.round(hw * 0.34), top + Math.round(h * 0.24)); ctx.closePath();
+  ctx.fillStyle = 'rgba(224,248,255,0.46)'; ctx.fill();
+  // ③ 오른쪽 어두운 남청 면 (입체감)
+  ctx.beginPath();
+  ctx.moveTo(cx, top + 2); ctx.lineTo(nkR, top + 10); ctx.lineTo(shR, wt); ctx.lineTo(waR, wb); ctx.lineTo(cx + Math.round(hw * 0.56), bot - 12); ctx.lineTo(cx + Math.round(hw * 0.2), wb - 6); ctx.lineTo(cx + Math.round(hw * 0.3), top + Math.round(h * 0.3)); ctx.closePath();
+  ctx.fillStyle = 'rgba(36,104,168,0.26)'; ctx.fill();
+  // ④ 중심 능선(세로 결정면)
+  ctx.strokeStyle = 'rgba(230,251,255,0.34)'; ctx.lineWidth = 1.5;
+  ctx.beginPath(); ctx.moveTo(cx, top + 4); ctx.lineTo(cx, bot - 5); ctx.stroke();
+  // ⑤ 진한 남청색(#2468a8) 픽셀 외곽선
+  ctx.strokeStyle = '#2468a8'; ctx.lineWidth = 3; ctx.lineJoin = 'miter'; ctx.miterLimit = 2;
+  ctx.beginPath(); body.forEach((p, i) => i ? ctx.lineTo(p[0], p[1]) : ctx.moveTo(p[0], p[1])); ctx.closePath(); ctx.stroke();
+  // 모서리 픽셀 강조
+  ctx.fillStyle = '#2468a8';
+  [[cx, top], [shL, wt], [shR, wt], [waL, wb], [waR, wb], [cx - Math.round(hw * 0.56), bot - 12], [cx + Math.round(hw * 0.56), bot - 12], [cx, bot]].forEach(p => ctx.fillRect(p[0] - 2, p[1] - 2, 4, 4));
+  // ⑥ 사선 반사광 2줄 (#e6fbff)
+  ctx.fillStyle = '#e6fbff';
+  const r1x = Math.round(cx - hw * 0.52), r1y = Math.round(wt + 5);
+  for (let k = 0; k < 4; k++) ctx.fillRect(r1x + k * 4, r1y + k * 6, 3, 5);
+  const r2x = Math.round(cx + hw * 0.12), r2y = Math.round(wt + 16);
+  for (let k = 0; k < 3; k++) ctx.fillRect(r2x + k * 4, r2y + k * 6, 3, 4);
+  // ⑦ 바닥 뾰족한 고드름·얼음 가시
+  const spikes = [[-hw * 0.62, 15], [-hw * 0.2, 24], [hw * 0.26, 20], [hw * 0.66, 13]];
+  spikes.forEach((sp, i) => {
+    const sx = Math.round(cx + sp[0]), sy = bot - 7, hgt = sp[1];
+    ctx.beginPath(); ctx.moveTo(sx - 5, sy - 4); ctx.lineTo(sx + 5, sy - 4); ctx.lineTo(sx + (i % 2 ? 2 : -1), sy + hgt); ctx.closePath();
+    ctx.fillStyle = i % 2 ? 'rgba(150,232,255,0.70)' : 'rgba(120,225,255,0.58)'; ctx.fill();
+    ctx.strokeStyle = '#2468a8'; ctx.lineWidth = 2; ctx.stroke();
+    ctx.fillStyle = '#e6fbff'; ctx.fillRect(sx - 2, sy - 2, 2, Math.max(4, hgt - 7));
+  });
+  // 상단 얼음 뿔 2개
+  [[nkL, 1], [nkR, -1]].forEach((sp) => {
+    const sx = sp[0], sy = top + 8;
+    ctx.beginPath(); ctx.moveTo(sx - 4, sy + 2); ctx.lineTo(sx + 4, sy + 2); ctx.lineTo(sx + sp[1] * 2, sy - 10); ctx.closePath();
+    ctx.fillStyle = 'rgba(150,232,255,0.62)'; ctx.fill(); ctx.strokeStyle = '#2468a8'; ctx.lineWidth = 2; ctx.stroke();
+  });
+  // ⑧ 반짝이는 픽셀 눈꽃 결정 3개
+  const flakes = [[cx - hw * 0.56, wt + h * 0.11], [cx + hw * 0.52, top + h * 0.31], [cx + hw * 0.08, by - h * 0.09]];
+  flakes.forEach((f, i) => {
+    const fx = Math.round(f[0]), fy = Math.round(f[1]);
+    const tw = 0.5 + 0.5 * Math.sin(G.t * 9 + i * 2.1 + e.uid * 1.7);
+    ctx.globalAlpha = 0.45 + 0.55 * tw;
+    ctx.fillStyle = '#ffffff'; ctx.fillRect(fx - 1, fy - 5, 2, 10); ctx.fillRect(fx - 5, fy - 1, 10, 2);
+    ctx.fillStyle = '#bff4ff'; ctx.fillRect(fx - 3, fy - 3, 2, 2); ctx.fillRect(fx + 1, fy - 3, 2, 2); ctx.fillRect(fx - 3, fy + 1, 2, 2); ctx.fillRect(fx + 1, fy + 1, 2, 2);
+    ctx.globalAlpha = 1;
+  });
+  ctx.restore();
+}
 function updateAmbient(rdt) {
   const kind = STAGES[G.stage].amb;
   for (let i = 0; i < G.ambient.length; i++) {
@@ -3476,17 +3859,17 @@ function checkWaveClear() {
     const cid = G.char.id;
     if (G.endings.indexOf(cid) < 0) { G.endings.push(cid); save('issum.endings', JSON.stringify(G.endings)); }
     let difMsg = '';
-    if (G.diff < 2 && G.diffUnlock < G.diff + 1) { G.diffUnlock = G.diff + 1; save('issum.diffUnlock', G.diffUnlock); difMsg = ' · ' + DIFFS[G.diffUnlock].name + ' 난이도 해금!'; }
+    if (G.diff < 2 && G.diffUnlock < G.diff + 1) { G.diffUnlock = G.diff + 1; save('issum.diffUnlock', G.diffUnlock); difMsg = LT(' · ' + lf(DIFFS[G.diffUnlock], 'name') + ' 난이도 해금!', ' · ' + lf(DIFFS[G.diffUnlock], 'name') + ' difficulty unlocked!'); }
     if (G.newRelicName) { G.newRelicName = null; }
-    toast('최종 결전 승리! 황혼의 천신 격파! 영혼석 +' + soulG + difMsg, 2.8);
+    toast(LT('최종 결전 승리! 황혼의 천신 격파! 영혼석 +' + soulG + difMsg, 'Final battle won! Twilight Celestial defeated! Soul +' + soulG + difMsg), 2.8);
     G.timers.push({ t: 1.05, fn: () => { if (G.scene === 'play') openEnding(cid, 'clear'); } });
     return;
   }
-  let msg = bossWave ? 'BOSS 격파! 영혼석 +' + soulG : '웨이브 클리어! 영혼석 +' + soulG;
+  let msg = bossWave ? LT('BOSS 격파! 영혼석 +' + soulG, 'BOSS DOWN! Soul +' + soulG) : LT('웨이브 클리어! 영혼석 +' + soulG, 'Wave clear! Soul +' + soulG);
   let stageUp = false;
   if (bossWave && st < 6) { if (G.unlock < st + 1) { G.unlock = st + 1; save('issum.unlock', G.unlock); } stageUp = true; }
-  if (G.newRelicName) { msg = '유물 「' + G.newRelicName + '」 해금!' + (stageUp ? ' · 스테이지 ' + (st + 2) + ' 해금!' : ' · 영혼석 +' + soulG); G.newRelicName = null; }
-  else if (stageUp) msg = 'BOSS 격파! 스테이지 ' + (st + 2) + ' 해금! 영혼석 +' + soulG;
+  if (G.newRelicName) { msg = LT('유물 「' + G.newRelicName + '」 해금!' + (stageUp ? ' · 스테이지 ' + (st + 2) + ' 해금!' : ' · 영혼석 +' + soulG), 'Relic "' + G.newRelicName + '" unlocked!' + (stageUp ? ' · Stage ' + (st + 2) + ' unlocked!' : ' · Soul +' + soulG)); G.newRelicName = null; }
+  else if (stageUp) msg = LT('BOSS 격파! 스테이지 ' + (st + 2) + ' 해금! 영혼석 +' + soulG, 'BOSS DOWN! Stage ' + (st + 2) + ' unlocked! Soul +' + soulG);
   toast(msg, 2.4);
   if (bossWave) G.timers.push({ t: 0.95, fn: () => { if (G.scene === 'play') openUpgrade(); } });
   else G.timers.push({ t: 0.85, fn: () => { if (G.scene === 'play') startWave(G.wave + 1); } });
@@ -3593,7 +3976,7 @@ function drawAimTrail(ctx) {
   ctx.save(); ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
   ctx.font = '700 ' + (nearStart ? 18 : 13) + 'px Galmuri11B, Galmuri11, monospace';
   ctx.lineWidth = 4; ctx.strokeStyle = '#06070f'; ctx.globalAlpha = nearStart ? 1 : 0.72;
-  const txt = nearStart ? '취소!' : '취소';
+  const txt = nearStart ? LT('취소!', 'CANCEL!') : LT('취소', 'CANCEL');
   const ty = st[1] - CANCEL_R - 12;
   ctx.strokeText(txt, st[0], ty); ctx.fillStyle = nearStart ? '#ffe14a' : '#bfe6ff'; ctx.fillText(txt, st[0], ty);
   ctx.restore();
@@ -3722,9 +4105,40 @@ function draw() {
       const e = en.e;
       drawShadow(ctx, e.x, e.y, e.boss ? 40 : Math.max(14, e.r + 2));
       if (e.spawnT > 0) {
-        ctx.save(); ctx.globalAlpha = clamp(1 - e.spawnT / (e.boss ? 0.8 : 0.42), 0.2, 1);
-        ctx.fillStyle = '#0b0d1c'; ctx.beginPath(); ctx.ellipse(e.x, e.y - e.h * 0.35, e.h * 0.3, e.h * 0.38, 0, 0, TAU); ctx.fill();
-        ctx.fillStyle = 'rgba(160,120,255,.5)'; ctx.fillRect(Math.round(e.x - 4), Math.round(e.y - e.h * 0.6), 8, 8);
+        // 바닥 마법진 링 + 솟아오르는 픽셀 빛기둥 스파크
+        const k = clamp(1 - e.spawnT / (e.boss ? 0.8 : 0.42), 0, 1);
+        const sx = Math.round(e.x), sy = Math.round(e.y); const rr = Math.max(16, Math.round(e.r + 10));
+        const pw = Math.max(10, Math.round(e.imgW * 0.5));
+        ctx.save(); ctx.globalCompositeOperation = 'lighter';
+        // 바닥 마법진 링 2겹 (역회전 점선)
+        ctx.globalAlpha = 0.5 + 0.5 * k;
+        for (let ring = 0; ring < 2; ring++) {
+          const rad = rr * (1 - ring * 0.34) * (1.12 - 0.14 * k); const col = ring === 0 ? '#9a6cff' : '#59e6ff';
+          const cnt = ring === 0 ? 20 : 12;
+          for (let i = 0; i < cnt; i++) {
+            const a = G.t * (ring ? -3.2 : 3.2) + i * TAU / cnt;
+            ctx.fillStyle = col; ctx.fillRect(Math.round(sx + Math.cos(a) * rad) - 1, Math.round(sy + Math.sin(a) * rad * 0.36) - 1, ring === 0 ? 3 : 4, ring === 0 ? 3 : 4);
+          }
+        }
+        // 안쪽 밝은 마법진 중심 링
+        for (let i = 0; i < 8; i++) { const a = G.t * 1.8 + i * TAU / 8; ctx.fillStyle = '#e6fbff'; ctx.fillRect(Math.round(sx + Math.cos(a) * pw * 0.52), Math.round(sy + Math.sin(a) * pw * 0.52 * 0.36), 2, 2); }
+        // 솟아오르는 픽셀 빛기둥 스파크
+        for (let i = 0; i < 10; i++) {
+          const px = sx + Math.round(Math.sin(i * 1.7 + e.uid + G.t * 3) * pw * 0.72);
+          const prog = ((G.t * 1.7 + i * 0.37) % 1);
+          const py = Math.round(sy - prog * e.h * 0.98);
+          ctx.globalAlpha = 0.3 + 0.7 * (1 - prog);
+          ctx.fillStyle = i % 3 === 0 ? '#ffffff' : (i % 3 === 1 ? '#b58cff' : '#59e6ff');
+          ctx.fillRect(px - 1, py - 4, 3, 8);
+          if (i % 2 === 0) ctx.fillRect(px - 4, py - 1, 9, 2);
+        }
+        // 기둥 코어 — 세로 픽셀 광주 5줄 (가운데 밝고 가장자리는 흐리게)
+        const ph = Math.round(e.h * (0.35 + 0.55 * k)); const cw = Math.max(2, Math.round(pw * 0.18));
+        for (let c = 0; c < 5; c++) {
+          ctx.globalAlpha = (c === 2 ? 0.34 : (c === 1 || c === 3 ? 0.2 : 0.1)) * (0.55 + 0.45 * k);
+          ctx.fillStyle = c === 2 ? '#c8a8ff' : '#7a5cff';
+          ctx.fillRect(sx - Math.round(pw * 0.45) + c * cw, sy - ph, cw, ph);
+        }
         ctx.restore();
         continue;
       }
@@ -3735,18 +4149,22 @@ function draw() {
       if (e.atkT > 0) { act = 'attack'; fi = Math.min(3, Math.max(0, Math.floor((1 - e.atkT / 0.46) * 4))); }
       const fa = frames(e.img + '_' + act); const key = (fa && fa[fi % fa.length]) || fr[0];
       drawSpriteAt(ctx, key, e.x, e.y + bobY, e.flip, 1);
-      if (frozen) { drawSpriteAt(ctx, key, e.x, e.y + bobY, e.flip, 0.62, '#7fd8ff'); ctx.save(); ctx.globalCompositeOperation = 'lighter'; ctx.fillStyle = 'rgba(160,230,255,.35)'; ctx.fillRect(Math.round(e.x - e.imgW * 0.3), Math.round(e.y - e.h * 0.85), Math.max(12, e.imgW * 0.6), Math.round(e.h * 0.7)); ctx.restore(); }
+      if (frozen) { drawSpriteAt(ctx, key, e.x, e.y + bobY, e.flip, 0.62, '#7fd8ff'); drawIcePrism(ctx, e, bobY); }
       if (e.hitFlash > 0) drawSpriteAt(ctx, key, e.x, e.y + bobY, e.flip, clamp(e.hitFlash / 0.14, 0, 1) * 0.9, '#ffffff');
       if (e.stun > 0) {
-        ctx.save(); ctx.fillStyle = '#ffe14a';
-        for (let k = 0; k < 3; k++) { const a = G.t * 6 + k * 2.1; ctx.fillRect(Math.round(e.x + Math.cos(a) * e.imgW * 0.22), Math.round(e.y - e.h - 6 + Math.sin(a) * 4), 4, 4); }
+        ctx.save();
+        const cy = Math.round(e.y - e.h - 12);
+        // 옅은 회전 궤적 링
+        ctx.strokeStyle = 'rgba(255,225,74,0.42)'; ctx.lineWidth = 1.5; ctx.setLineDash([4, 4]); ctx.lineDashOffset = -G.t * 20;
+        ctx.beginPath(); ctx.ellipse(Math.round(e.x), cy, Math.round(e.imgW * 0.34 + 10), 7, 0, 0, TAU); ctx.stroke(); ctx.setLineDash([]);
+        // 16비트 십자 별빛 3개
+        for (let k = 0; k < 3; k++) {
+          const a = G.t * 5 + k * 2.094; const sx = Math.round(e.x + Math.cos(a) * (e.imgW * 0.32 + 8)), sy = Math.round(cy + Math.sin(a) * 6 - 3);
+          drawStar16(ctx, sx, sy, k === 0 ? 5 : 4, k === 0 ? '#fffbe0' : '#ffe14a', '#3a2000');
+        }
         ctx.restore();
       }
-      if (e.guard) {
-        ctx.save(); ctx.strokeStyle = 'rgba(120,200,255,.8)'; ctx.lineWidth = 2.4; ctx.beginPath();
-        const fx = e.x + Math.cos(e.face) * 20, fy = e.y - e.h * 0.42 + Math.sin(e.face) * 20;
-        ctx.moveTo(e.x + Math.cos(e.face) * 10, e.y - e.h * 0.42 + Math.sin(e.face) * 10); ctx.lineTo(fx, fy); ctx.stroke(); ctx.restore();
-      }
+      if (e.guard) drawGuardShield(ctx, e);
       // 보스 소형 HP 표기
       if (e.hp < e.maxHp && !e.boss) { /* nothing */ }
     } else {
@@ -3970,7 +4388,14 @@ function draw() {
 
   // ── 파티클 ──
   ctx.save(); ctx.globalCompositeOperation = 'lighter';
-  for (const p of G.particles) { ctx.globalAlpha = clamp(p.life / p.max, 0, 1); ctx.fillStyle = p.col; ctx.fillRect(Math.round(p.x), Math.round(p.y), p.s, p.s); }
+  for (const p of G.particles) {
+    ctx.globalAlpha = clamp(p.life / p.max, 0, 1); ctx.fillStyle = p.col;
+    if (p.shard) {
+      const px = Math.round(p.x), py = Math.round(p.y);
+      if (p.slim) { ctx.fillRect(px - 1, py - p.s * 2, 2, p.s * 4); ctx.fillRect(px - 2, py - p.s, 4, 2); }
+      else { for (let dy = -p.s; dy <= p.s; dy++) { const wd = p.s - Math.abs(dy); ctx.fillRect(px - wd, py + dy, wd * 2, 1); } }
+    } else ctx.fillRect(Math.round(p.x), Math.round(p.y), p.s, p.s);
+  }
   ctx.restore();
 
   // ── 조준 궤적 + 표식 ──
@@ -4073,20 +4498,34 @@ function bindEvents() {
   D.evBack.addEventListener('click', ev => { ev.stopPropagation(); endingToDex(); });
   D.evDexBtn.addEventListener('click', ev => { ev.stopPropagation(); endingToDex(); });
   D.evTitleBtn.addEventListener('click', ev => { ev.stopPropagation(); D.endingView.classList.add('hidden'); G.endingCtx = null; showTitle(); });
-  const unlock = () => { ensureAudio(); if (G.scene === 'title' || G.scene === 'select') playBgm('bgm_title'); };
-  window.addEventListener('pointerdown', unlock, { once: true });
+  // 모바일 자동재생 제한 대비: 타이틀·선택 화면 어디든 첫 터치(pointerdown/touchstart) 순간
+  //   ensureAudio() + playBgm('bgm_title') 즉시 재개 (음소거 상태면 무음 유지)
+  const toggleLang = ev => { ev.stopPropagation(); setLang(G.lang === 'en' ? 'ko' : 'en'); };
+  const lt = document.getElementById('langTitle'); if (lt) lt.addEventListener('click', toggleLang);
+  const ls = document.getElementById('langSelect'); if (ls) ls.addEventListener('click', toggleLang);
+  const unlock = () => {
+    ensureAudio();
+    if (AU.muted) return;
+    if (G.scene === 'title' || G.scene === 'select') playBgm('bgm_title');
+  };
+  window.addEventListener('pointerdown', unlock, { capture: true, passive: true });
+  window.addEventListener('touchstart', unlock, { capture: true, passive: true });
 }
 function boot() {
   cacheDom(); loadSave();
   if (typeof ASSETS.anc === 'object') Object.keys(ASSETS.anc).forEach(k => { ANC[k] = ASSETS.anc[k]; });
   buildTitle(); bindEvents(); fitScreen(); syncMuteUI();
   G.scene = 'title'; G.paused = true;
+  applyLang();
+  // 타이틀 진입 시 전용 BGM 재생 시도 (자동재생 차단 시 첫 터치에서 unlock이 재개)
+  playBgm('bgm_title');
   requestAnimationFrame(frame);
   loadImages().then(() => {
     buildFrameIndex(); G.ready = true; syncTitle();
+    PRELOAD.stage = -1; preloadStage(G.selStage);
     if (G.scene === 'select') syncSelect();
     window.__ISSUM = { G, AU, CHARS, STAGES, SELCFG, ETYPES, FR, IMG, ANC, FAILED, stageOf, buildWaveQueue, startRun, startWave, spawnEnemy, spawnProp, triggerFever, triggerProp, triggerMax, startSlash, bossShatter, damageEnemy, killEnemy, addRing, burst, flashScreen, toast, showChain, showMax, showCutin, openUpgrade, applyUpgrade, gameOver, syncHUD, showTitle, syncTitle, showSelect, syncSelect, selectChar, setSelStage, openHelp, closeHelp, playVoice, haptic, hitFlash,
-      RELICS, DIFFS, BLESSINGS, SYNERGIES, ENDINGS, ENDING_ORDER, diffDef, blessLv, hasSyn, hasRelic, chooseBless, makeBlessCards, setDiff, openDex, renderDex, openRelicModal, renderRelicModal, toggleEquip, openEnding, closeEnding, endingToDex, startIaido, iaidoSuccess, iaidoFail, iaidoEnd, iaidoDown, iaidoMove, iaidoUp, updateIaidoRing, updateIaido, hurtPlayer, checkWaveClear, save };
+      RELICS, DIFFS, BLESSINGS, SYNERGIES, ENDINGS, ENDING_ORDER, diffDef, blessLv, hasSyn, hasRelic, chooseBless, makeBlessCards, blessCardHtml, relicCardHtml, renderBlessChips, renderHelpRows, setLang, applyLang, nfmt, lf, iceShatter, shieldShatter, drawIcePrism, drawGuardShield, drawStar16, preloadStage, PRELOAD, setDiff, openDex, renderDex, openRelicModal, renderRelicModal, toggleEquip, openEnding, closeEnding, endingToDex, startIaido, iaidoSuccess, iaidoFail, iaidoEnd, iaidoDown, iaidoMove, iaidoUp, updateIaidoRing, updateIaido, hurtPlayer, checkWaveClear, save };
     if (G.pendingStart >= 0) { const i = G.pendingStart; G.pendingStart = -1; startRun(i, G.selStage); }
   });
 }
