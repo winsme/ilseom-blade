@@ -1543,7 +1543,7 @@ const G = {
   enemies: [], props: [], particles: [], popups: [], fields: [], rings: [], beams: [], bolts: [],
   slashes: [], after: [], dying: [], phoenix: null, ninjaclones: [], bigsword: null, frostScreen: 0, gems: [], hitFlashes: [],
   boss: null, timers: [], ambient: [], cutinT: 0, cutinTimer: 0, pendingStart: -1,
-  diff: 0, diffUnlock: 0, relics: [], equipped: [], endings: [], guardUsed: -1, revived: false,
+  diff: 0, diffUnlock: 2, relics: [], equipped: [], endings: [], guardUsed: -1, revived: false,
   bless: [], syn: [], blessCards: null, blessT: 0, blessTimer: null,
   iaido: null, iaidoCount: 0, iaidoHits: 0, newRelicName: null, endingCtx: null,
   upg: { trail: 0, zap: 0, hearts: 0, slow: 0, gain: 0, width: 0, score: 0, speed: 0 },
@@ -1770,8 +1770,9 @@ function loadSave() {
   AU.muted = load('issum.mute', '0') === '1';
   try { const m = JSON.parse(load('issum.meta', '{}')); META.forEach(d => { if (m && typeof m[d.key] === 'number') G.meta[d.key] = clamp(m[d.key] | 0, 0, d.max); }); } catch (e) {}
   /* v5 신규 저장 키 — 기존 issum.* 6개 키는 그대로 호환 */
-  const du = parseInt(load('issum.diffUnlock', '0'), 10); G.diffUnlock = clamp(isNaN(du) ? 0 : du, 0, 2);
-  const ds = load('issum.diff', 'normal'); G.diff = DIFFS.findIndex(d => d.id === ds); if (G.diff < 0) G.diff = 0; if (G.diff > G.diffUnlock) G.diff = 0;
+  /* v5.1: 난이도 3단계(일반·수라·지옥)는 처음부터 전부 기본 개방 — 예전 저장값 issum.diffUnlock(0/1)이 남아 있어도 무시한다 */
+  G.diffUnlock = 2;
+  const ds = load('issum.diff', 'normal'); G.diff = DIFFS.findIndex(d => d.id === ds); if (G.diff < 0) G.diff = 0;
   G.relics = []; G.equipped = []; G.endings = [];
   try { const r = JSON.parse(load('issum.relics', '[]')); if (Array.isArray(r)) G.relics = r.filter((id, i, a) => RELICS.some(x => x.id === id) && a.indexOf(id) === i); } catch (e) {}
   try { const eq = JSON.parse(load('issum.equipped', '[]')); if (Array.isArray(eq)) G.equipped = eq.filter((id, i, a) => RELICS.some(x => x.id === id) && a.indexOf(id) === i && G.relics.indexOf(id) >= 0).slice(0, 2); } catch (e) {}
@@ -2129,8 +2130,8 @@ function syncSelect() {
   D.tDexCnt.textContent = G.endings.length + '/5';
   D.diffChip.querySelectorAll('.dopt').forEach((b, i) => {
     b.classList.toggle('on', i === G.diff);
-    b.classList.toggle('lock', i > G.diffUnlock);
-    b.setAttribute('aria-disabled', i > G.diffUnlock ? 'true' : 'false');
+    b.classList.remove('lock');
+    b.setAttribute('aria-disabled', 'false');
   });
   D.relicSlots.querySelectorAll('.rslot').forEach((s, i) => {
     const id = G.equipped[i]; const im = s.querySelector('img');
@@ -3391,12 +3392,6 @@ function applyUpgrade(u) {
 /* ── v5 난이도 · 유물 장착 · 도감 · 엔딩 ───────────────────────── */
 function setDiff(i) {
   i = clamp(i | 0, 0, 2);
-  if (i > G.diffUnlock) {
-    sfx('deny');
-    D.diffChip.classList.remove('shake'); void D.diffChip.offsetWidth; D.diffChip.classList.add('shake');
-    clearTimeout(G.diffShakeT); G.diffShakeT = setTimeout(() => { D.diffChip.classList.remove('shake'); }, 520);
-    return false;
-  }
   G.diff = i; save('issum.diff', DIFFS[i].id); sfx('ui'); syncSelect(); return true;
 }
 function relicCardHtml(r, readonly) {
@@ -3855,14 +3850,12 @@ function checkWaveClear() {
   save('issum.soul', G.soul + G.runSouls);
   sfx('wave');
   const st = stageOf(G.wave);
-  // 최종 결전(7스테이지 최종 보스) 승리 → 엔딩 해금 + 다음 난이도 해금
+  // 최종 결전(7스테이지 최종 보스) 승리 → 엔딩 해금 (난이도 3단계는 처음부터 전부 개방이므로 해금 문구 없음)
   if (bossWave && G.wave === FINAL_WAVE) {
     const cid = G.char.id;
     if (G.endings.indexOf(cid) < 0) { G.endings.push(cid); save('issum.endings', JSON.stringify(G.endings)); }
-    let difMsg = '';
-    if (G.diff < 2 && G.diffUnlock < G.diff + 1) { G.diffUnlock = G.diff + 1; save('issum.diffUnlock', G.diffUnlock); difMsg = LT(' · ' + lf(DIFFS[G.diffUnlock], 'name') + ' 난이도 해금!', ' · ' + lf(DIFFS[G.diffUnlock], 'name') + ' difficulty unlocked!'); }
     if (G.newRelicName) { G.newRelicName = null; }
-    toast(LT('최종 결전 승리! 황혼의 천신 격파! 영혼석 +' + soulG + difMsg, 'Final battle won! Twilight Celestial defeated! Soul +' + soulG + difMsg), 2.8);
+    toast(LT('최종 결전 승리! 황혼의 천신 격파! 영혼석 +' + soulG, 'Final battle won! Twilight Celestial defeated! Soul +' + soulG), 2.8);
     G.timers.push({ t: 1.05, fn: () => { if (G.scene === 'play') openEnding(cid, 'clear'); } });
     return;
   }
