@@ -3429,10 +3429,10 @@ function onSlashEnd(sl) {
     }
     sfx('ice');
   }
-  // v7.1: 게이지 충전 — 처치 1마리당 +0.12, 3연쇄 이상은 추가 보너스(1.0 + 0.25×(추가 킬)), 제1무대(웨이브 1~4)는 ×1.6 초반 보너스
-  //   → 보통 플레이어도 제1무대 안에 5/5 MAX를 보스 전/중에 한 번은 채운다.
+  // v7.1: 게이지 충전 — 처치 1마리당 +0.12, 3연쇄 이상은 추가 보너스(1.0 + 0.25×(추가 킬)), 제1무대(웨이브 1~4)는 ×2.4 초반 보너스
+  //   (+ 웨이브 1~3 클리어 시 +0.5 — checkWaveClear) → 보통 플레이어도 제1무대 안에 5/5 MAX를 보스 전/중에 반드시 한 번은 채운다.
   if (!sl.isMax && sl.kills >= 1) {
-    const early = G.wave <= 4 ? 1.6 : 1;
+    const early = G.wave <= 4 ? 2.4 : 1;
     const chainBonus = sl.kills >= 3 ? (1.0 + 0.25 * (sl.kills - 3)) : 0;
     const gain = (0.12 * sl.kills + chainBonus) * early * c.gaugeMul * (1 + blessLv('focus') * 0.2) * (1 + G.upg.gain * 0.25) * (1 + G.meta.gauge * 0.08) * (hasRelic('charm') ? 1.35 : 1) * (hasSyn('heavenEye') ? 1.4 : 1) * (G.fever > 0 ? 2 : 1);
     const was = G.gauge;
@@ -4546,6 +4546,11 @@ function checkWaveClear() {
   G.waveEnding = true;
   const bossWave = isBossWave(G.wave);
   const d = diffDef();
+  // v7.1: 제1무대 웨이브 1~3 클리어 보너스 게이지 +0.5 — 초반 성장 체감(보스 전/중 MAX 도달 보장)
+  if (!bossWave && G.wave <= 3 && G.gauge < 5) {
+    const wasG = G.gauge; G.gauge = Math.min(5, G.gauge + 0.5); lastHUD.segsOn = -1;
+    if (wasG < 5 && G.gauge >= 5) sfx('gauge');
+  }
   const soulG = Math.round((bossWave ? 5 : 2) * d.soul);
   G.runSouls += soulG;
   save('issum.soul', G.soul + G.runSouls);
