@@ -2221,7 +2221,8 @@ function syncHUD() {
   }
   // v6.6: 게이지 MAX + 발동 가능 상태(play·정지 아님·웨이브 종료 아님·발도 결투 아님)일 때 MAX 버튼에 황금 펄스 'ready'
   const maxReady = G.gauge >= 5 && G.scene === 'play' && !G.paused && !G.waveEnding && !G.iaido;
-  if (maxReady !== lastHUD.maxReady) {
+  // v7.0: 캐시뿐 아니라 실제 DOM(#screen.maxready)과도 대조해 어긋나면 즉시 다시 맞춘다 (게이지 5칸인데 MAX 가 회색으로 남는 상태 방지)
+  if (maxReady !== lastHUD.maxReady || maxReady !== D.screen.classList.contains('maxready')) {
     lastHUD.maxReady = maxReady;
     setMaxReadyUI(maxReady);   // v6.7: 시안 2안 — 상단 MAX 키 확대 + TAP! 펄스 (원복 포함)
   }
@@ -3215,8 +3216,24 @@ function fireMax() {
   syncHUD();
   return true;
 }
+/* v7.0: MAX 필살기 공통 타격 — 5캐릭 모두 필드 전체의 살아 있는 적을 때린다.
+   · 잡몹: 6 피해 — 난이도 불문 한 방(최대 잡몹 HP 5 = 지옥 난이도 가디언·심연 기사·천상 수호자).
+   · 보스: 최대 HP의 25%(최소 6) 피해 + 1.5초 경직. 방패·갑옷은 src:'max' 경로라 완전 관통.
+   · 이전(≤v6.7) 데미지 2~3은 일반 난이도 3HP 몹(가디언·심연 기사·천상 수호자)도 못 잡았고,
+     성광 기사는 평균 좌표 반경 132px 밖의 적을 아예 못 맞혔다 → MAX 가 '컷인만 뜨고 불발'로 보이던 원인. */
+const MAX_DMG = 6;
+function maxStrike(e, sl, stun) {
+  if (!e || e.dead) return;
+  const dmg = e.boss ? Math.max(MAX_DMG, Math.round(e.maxHp * 0.25)) : MAX_DMG;
+  if (e.boss) e.stun = Math.max(e.stun || 0, Math.max(1.5, stun || 0));
+  else if (stun) e.stun = Math.max(e.stun || 0, stun);
+  damageEnemy(e, dmg, { sl, src: 'max', ang: rand(0, TAU) });
+}
 function triggerMax(sl) {
   const c = G.char;
+  // v7.0: 컷인(1.78초) 연출 동안 게임이 계속 진행되므로 무적 — 체력 1일 때 컷인 중 피격 사망하면
+  //        scene 이 'over' 가 되어 아래 after() 콜백이 통째로 취소(=컷인만 뜨고 필살기 무효)되던 문제 차단
+  G.player.inv = Math.max(G.player.inv, 1.85);
   flashScreen(c.c3, 0.24); addShake(7, 0.32); G.hitstop = Math.max(G.hitstop, 0.06);
   haptic([25, 18, 45]);
   showCutin(c); sfx('cutin');
@@ -3230,13 +3247,12 @@ function triggerMax(sl) {
         if (e.dead) continue;
         const cx = e.x, cy = e.y - e.h * 0.42;
         G.bolts.push({ x0: cx + rand(-6, 6), y0: FIELD.y0 - 12, x1: cx, y1: cy, t: 0, dur: 0.3, col: c.c1, w: 4.5 });
-        const onCross = Math.abs(cx - px) < 32 || Math.abs(cy - py) < 32;
-        damageEnemy(e, onCross ? 3 : 2, { sl, src: 'max', ang: rand(0, TAU) });
+        maxStrike(e, sl, 0);
       }
       sfx('thunder'); addShake(9, 0.34); flashScreen('#bff6ff', 0.24);
     } else if (c.id === 'kensei') {
       G.phoenix = { pts: sl.pts, cum: sl.cum, len: sl.len, t: 0, dur: 0.62, col: c.c1, col2: c.c2 };
-      for (const e of [...G.enemies]) { if (e.dead) continue; damageEnemy(e, 3, { sl, src: 'max', ang: rand(0, TAU) }); }
+      for (const e of [...G.enemies]) { if (e.dead) continue; maxStrike(e, sl, 0); }
       addRing(G.player.x, G.player.y - 32, 12, 156, 0.5, 'fire', c.c1);
       burst(G.player.x, G.player.y - 36, 60, ['#ff5a2e', '#ffd24a', '#fff0c0']);
       sfx('fire'); sfx('explode'); addShake(9, 0.38); flashScreen('#ffd08a', 0.22);
@@ -3246,10 +3262,12 @@ function triggerMax(sl) {
         const a = i * Math.PI / 5 + 0.22; const dx = Math.cos(a), dy = Math.sin(a) * 0.92; const L = 560;
         G.ninjaclones.push({ x0: px - dx * L, y0: py - dy * L, x1: px + dx * L, y1: py + dy * L, t: -i * 0.055, dur: 0.42, col: i % 2 ? c.c1 : c.c2, cx: px, cy: py, a });
       }
-      for (const e of [...G.enemies]) { if (e.dead) continue; damageEnemy(e, 2, { sl, src: 'max', ang: rand(0, TAU) }); }
+      for (const e of [...G.enemies]) { if (e.dead) continue; maxStrike(e, sl, 0); }
       sfx('slashBig'); addShake(7.5, 0.3); flashScreen('#d9b8ff', 0.22);
     } else if (c.id === 'knight') {
-      let tx = G.player.x, ty = G.player.y - 60; const es = G.enemies.filter(e => !e.dead && !e.boss);
+      // v7.0: 반경 132px 제한 제거 — 보스 포함 '살아 있는 모든 적'의 평균 위치에 성검 낙하, 필드 전체 적에게 피해 + 1.2초 기절
+      const es = G.enemies.filter(e => !e.dead);
+      let tx = G.player.x, ty = G.player.y - 60;
       if (es.length) { tx = es.reduce((a, b) => a + b.x, 0) / es.length; ty = es.reduce((a, b) => a + (b.y - b.h * 0.42), 0) / es.length; }
       tx = clamp(tx, 68, 326); ty = clamp(ty, FIELD.y0 + 80, FIELD.y1 - 68);
       G.bigsword = { x: tx, y: ty, t: 0, dur: 0.58 };
@@ -3258,14 +3276,13 @@ function triggerMax(sl) {
         addRing(tx, ty, 12, 130, 0.52, 'holy', c.c2); addRing(tx, ty, 8, 88, 0.42, 'holy', c.c1);
         for (const e of [...G.enemies]) {
           if (e.dead) continue;
-          const d = dist(e.x, e.y - e.h * 0.42, tx, ty);
-          if (d < 132) { e.stun = Math.max(e.stun, 1.2); damageEnemy(e, 3, { sl, src: 'max', ang: rand(0, TAU) }); }
+          maxStrike(e, sl, 1.2);
         }
         burst(tx, ty, 64, ['#ffd24a', '#fff6c0', '#ffffff']); sfx('explode'); sfx('thunder'); addShake(10, 0.42); flashScreen('#fff3c0', 0.3);
       });
     } else if (c.id === 'mage') {
       G.frostScreen = 0.95;
-      for (const e of [...G.enemies]) { if (e.dead) continue; damageEnemy(e, 2, { sl, src: 'max', ang: rand(0, TAU) }); }
+      for (const e of [...G.enemies]) { if (e.dead) continue; maxStrike(e, sl, 0); }
       for (const e of G.enemies) { if (!e.dead) e.frozen = Math.max(e.frozen || 0, 2.5); }
       for (const e of G.enemies) { if (!e.dead) burst(e.x, e.y - e.h * 0.42, 10, ['#bff4ff', '#ffffff', '#d488ff']); }
       burst(G.player.x, G.player.y - 40, 64, ['#bff4ff', '#ffffff', '#d488ff']);
@@ -4090,7 +4107,7 @@ function update(rdt) {
   if (G.scene === 'over') { updateFx(rdt); return; }
   if (G.paused) { return; }
   for (let i = G.timers.length - 1; i >= 0; i--) {
-    const tm = G.timers[i]; tm.t -= rdt; if (tm.t <= 0) { G.timers.splice(i, 1); try { tm.fn(); } catch (e) {} }
+    const tm = G.timers[i]; tm.t -= rdt; if (tm.t <= 0) { G.timers.splice(i, 1); try { tm.fn(); } catch (e) { if (window.console && console.error) console.error('timer err', e); } }   // v7.0: 조용히 삼키지 않고 콘솔에 남김
   }
   if (G.hitstop > 0) { G.hitstop -= rdt; updateFx(rdt * 0.35); return; }
   const P = G.player;
