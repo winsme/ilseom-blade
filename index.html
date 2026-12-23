@@ -2031,7 +2031,7 @@ const G = {
   scene: 'title', lang: 'ko', ready: false, char: CHARS[0], charIdx: 0, paused: false, waveEnding: false,
   t: 0, wave: 1, stage: 0, score: 0, best: 0, soul: 0, runSouls: 0, killsForSoul: 0,
   unlock: 0, selStage: 0, startStage: 0,
-  hearts: 3, maxHearts: 3, gauge: 0, combo: 0, comboT: 0, fever: 0, feverQueue: [], feverSpawnT: 0,
+  hearts: 3, maxHearts: 3, gauge: 0, combo: 0, comboT: 0, fever: 0, feverQueue: [], feverSpawnT: 0, feverCount: 0,
   enemies: [], props: [], particles: [], popups: [], fields: [], rings: [], beams: [], bolts: [], remnants: [],
   slashes: [], after: [], dying: [], phoenix: null, ninjaclones: [], bigsword: null, frostScreen: 0, gems: [], hitFlashes: [],
   boss: null, timers: [], ambient: [], cutinT: 0, cutinTimer: 0, pendingStart: -1,
@@ -2415,7 +2415,7 @@ function resumeRun() {
   G.selStage = s.stage;
   clearRun();
   G.scene = 'play'; G.paused = false; G.waveEnding = false;
-  G.score = s.score; G.gauge = s.gauge; G.combo = 0; G.comboT = 0; G.fever = 0;
+  G.score = s.score; G.gauge = s.gauge; G.combo = 0; G.comboT = 0; G.fever = 0; G.feverQueue = []; G.feverSpawnT = 0; G.feverCount = 0;
   G.runSouls = s.runSouls; G.killsForSoul = s.killsForSoul;
   G.maxHearts = s.maxHearts; G.hearts = clamp(s.hearts, 1, s.maxHearts);
   G.bless = s.bless.map(b => ({ id: b.id, lv: b.lv })); G.syn = s.syn.slice(); G.combos = s.combos.slice(); G.slashPower = s.slashPower || 0; G.equipped = s.equipped.slice();
@@ -2501,7 +2501,8 @@ function syncHUD() {
   }
   if (G.combo >= 2) D.comboBar.style.width = (G.fever > 0 ? Math.max(0, G.fever / 9 * 100) : clamp(G.comboT / 3, 0, 1) * 100) + '%';
   const st = STAGES[G.stage];
-  const wtxt = G.fever > 0 ? ('FEVER! ' + G.fever.toFixed(1) + LT('초', 's')) : ('WAVE ' + G.wave + ' · ' + lf(st, 'name') + (isBossWave(G.wave) ? ' · BOSS' : '') + (G.diff ? ' · ' + lf(diffDef(), 'name') : ''));
+  // v7.4.4: FEVER 중에도 몇 웨이브인지 보이게 웨이브 번호를 함께 표기 — 'W10 · FEVER 3.7초' (KO) / 'W10 · FEVER 3.7s' (EN)
+  const wtxt = G.fever > 0 ? ('W' + G.wave + ' · FEVER ' + G.fever.toFixed(1) + LT('초', 's')) : ('WAVE ' + G.wave + ' · ' + lf(st, 'name') + (isBossWave(G.wave) ? ' · BOSS' : '') + (G.diff ? ' · ' + lf(diffDef(), 'name') : ''));
   if (wtxt !== lastHUD.wave) { D.waveChip.style.color = G.fever > 0 ? '#ffe14a' : '#fff3cf'; fitWaveChip(wtxt); lastHUD.wave = wtxt; }
   const bh = (G.boss && !G.boss.dead) ? G.boss.hp : 0;
   if (bh !== lastHUD.boss) {
@@ -3347,7 +3348,7 @@ function startRun(idx, stageIdx) {
   G.startStage = stageIdx;
   clearRun();
   G.scene = 'play'; G.paused = false; G.waveEnding = false;
-  G.score = 0; G.wave = 0; G.gauge = 0; G.combo = 0; G.comboT = 0; G.fever = 0;
+  G.score = 0; G.wave = 0; G.gauge = 0; G.combo = 0; G.comboT = 0; G.fever = 0; G.feverQueue = []; G.feverSpawnT = 0; G.feverCount = 0;
   G.runSouls = 0; G.killsForSoul = 0;
   G.stage = stageIdx; initAmbient();   // v7.3: 체험 유물·최대 하트 계산 전에 G.stage를 먼저 확정 (다른 무대를 돌파한 뒤 제1무대를 다시 시작해도 체험 뿔 +1이 빠지지 않게)
   G.trialActive = (stageIdx === 0 && G.relics.indexOf('horn') < 0);   // v7.1: 첫 스테이지 체험 유물 「귀신 장수의 뿔」(+1 최대 하트) — 제1무대 W2 클리어 시 영구 해금·장착으로 이어짐
@@ -3434,6 +3435,8 @@ function buildWaveQueue(n) {
 function startWave(n) {
   if (DEMO_MODE && stageOf(n) >= DEMO_STAGES) return;   // itch 데모: 스테이지 3 이후 진입 차단
   G.wave = n; G.waveEnding = false;
+  // v7.4.4: 웨이브 진입 시 FEVER 상태 초기화 — 이전 웨이브의 FEVER·잔여 feverQueue·콤보가 넘어오지 않게
+  G.fever = 0; G.feverQueue = []; G.feverSpawnT = 0; G.feverCount = 0; G.combo = 0; G.comboT = 0; lastHUD.combo = -1; lastHUD.wave = '';
   if (n >= 2) markTutorialDone();   // v7.2: 튜토리얼 하단 배너는 첫 판 W1에서만
   if (D.chainPop) D.chainPop.classList.remove('show');   // v7.1: 새 웨이브 시작 전 배너 제거
   if (D.maxPop) D.maxPop.classList.remove('show');
@@ -3738,13 +3741,24 @@ function killEnemy(e, opts) {
   if (G.enemies.length > 60) G.enemies = G.enemies.filter(x => !x.dead);
 }
 
+/* ── v7.4.4: FEVER 무한 몹 루프 수정 ─────────────────────────────────────────────
+   원인: FEVER 중에도 처치마다 콤보가 계속 올라 40·60·80…에서 triggerFever()가 다시 불려 FEVER 9초가 리셋되고
+   feverQueue 에 20마리가 계속 보충 → checkWaveClear()가 영영 끝나지 않았다 (스테이지 공통 코드).
+   수정: ① FEVER 중에는 재점화 금지 ② FEVER 종료 시 콤보·콤보 타이머 리셋 + 아직 스폰 안 된 feverQueue 비움
+         ③ 같은 웨이브에서 FEVER 는 최대 FEVER_WAVE_CAP(2)회까지만 — 정상 플레이(20콤보→1회, 이후 새로 20콤보→재발동)는 유지하되
+            FEVER 종료를 기다렸다가 20마리를 잡아 다시 띄우는 식의 무한 체인은 불가능. */
+const FEVER_DUR = 9.0;        // FEVER 지속 시간(초)
+const FEVER_WAVE_CAP = 2;     // 같은 웨이브에서 FEVER 최대 발동 횟수
 function addCombo() {
   G.combo++; G.comboT = 3.0;
-  if (G.combo % 20 === 0) triggerFever();
+  if (G.fever <= 0 && G.combo % 20 === 0) triggerFever();
 }
 
 function triggerFever() {
-  G.fever = 9.0;
+  if (G.fever > 0) return false;                      // v7.4.4: FEVER 도중 재점화 금지
+  if (G.feverCount >= FEVER_WAVE_CAP) return false;   // v7.4.4: 웨이브당 FEVER 상한 (무한 체인 차단)
+  G.feverCount++;
+  G.fever = FEVER_DUR;
   showMax('FEVER!', LT('광란의 일섬', 'Frenzied Flash'));
   flashScreen('#ffb04a', 0.22); addShake(6, 0.28); sfx('fever');
   toast(LT('20 COMBO 돌파! FEVER — 적이 쏟아진다!', '20 COMBO! FEVER — enemies pour in!'), 2.6);
@@ -3757,6 +3771,7 @@ function triggerFever() {
     else if (r > 0.6) t = S.mobs[0] === 'shield' || ETYPES[S.mobs[0]].guard ? S.mobs[S.mobs.length - 1] : S.mobs[0];
     G.feverQueue.push(t);
   }
+  return true;
 }
 
 /* ── 화약통/번개석 대폭발 (v6.6: 내가 벤 통 딱 1개만 — 다른 통으로 연쇄 전파 없음) ── */
@@ -4840,7 +4855,11 @@ function update(rdt) {
   if (P.landT > 0) P.landT = Math.max(0, P.landT - rdt);                 // v7.4: 착지 스쿼시 시간
   if (G.maxAuraT > 0) G.maxAuraT = Math.max(0, G.maxAuraT - rdt);           // v7.4: MAX 오라 시간
   if (G.comboT > 0) { G.comboT -= rdt; if (G.comboT <= 0) { G.combo = 0; lastHUD.combo = -1; } }
-  if (G.fever > 0) { G.fever -= rdt; if (G.fever <= 0) { G.fever = 0; toast(LT('FEVER 종료!', 'FEVER ended!'), 1.2); lastHUD.combo = -1; lastHUD.wave = ''; } }
+  if (G.fever > 0) { G.fever -= rdt; if (G.fever <= 0) {
+    // v7.4.4: FEVER 종료 — 남은 feverQueue 비우고 콤보·타이머 리셋 (잔당 추가 소환·콤보 이월로 다음 FEVER 가 이어지지 않게)
+    G.fever = 0; G.feverQueue = []; G.feverSpawnT = 0; G.combo = 0; G.comboT = 0;
+    toast(LT('FEVER 종료!', 'FEVER ended!'), 1.2); lastHUD.combo = -1; lastHUD.wave = '';
+  } }
   const sdt = rdt * (G.aim.active ? G.slowFactor() : 1);
   if (G.aim.active) G.aim.t += rdt;
 
@@ -5988,7 +6007,8 @@ function boot() {
     diffDef, blessLv, hasSyn, hasRelic, chooseBless, makeBlessCards, blessCardHtml, relicCardHtml, renderBlessChips, renderHelpRows, setLang, applyLang, nfmt, lf, setNoShake, syncShakeUI, iceShatter, shieldShatter, drawIcePrism, drawGuardShield, drawStar16, preloadStage, preloadChar, PRELOAD, LOADING, essentialKeys, selPrioKeys, stageKeys, charKeys, SEL_LAYERS, warmSelectLayers, layoutSelectSprite, setSelectFrame, setDiff, openDex, renderDex, openRelicModal, renderRelicModal, toggleEquip, openEnding, closeEnding, endingToDex, iaidoSuccess, iaidoFail, iaidoEnd, iaidoDown, iaidoMove, iaidoUp, updateIaidoRing, updateIaido, hurtPlayer, checkWaveClear, save,
     DEMO_MODE, DEMO_CHARS, DEMO_STAGES, DEMO_DIFFS, DEMO_LOCK, DEMO_PRICE, demoCharLocked, demoStageLocked, demoDiffLocked, openFull, closeFull, syncDemoBadge, tryStart, fireMax, canFireMax, maxAutoSl,
     RESUME_KEY, saveResume, clearResume, readResume, syncResumeBtn, resumeRun, openPause, closePause, pauseQuitToTitle, syncPauseUI, canPause, syncSelectDiffUI, enemyTopPad, PLAYER_H, FIELD,
-    PLAY, PLAY_TOP, PLAY_REACH_M, enemyTopY, enemyXRange, propTopMinY, playEdgeSlack, clampEnemyToPlay, updateOrbs };
+    PLAY, PLAY_TOP, PLAY_REACH_M, enemyTopY, enemyXRange, propTopMinY, playEdgeSlack, clampEnemyToPlay, updateOrbs,
+    update, addCombo, FEVER_DUR, FEVER_WAVE_CAP, lastHUD };
   // 1) 1차 필수 에셋(타이틀 배경·5얼굴·선택 캐릭터 4프레임·현재 스테이지 배경/몬스터/보스/프롭)만 기다려 즉시 G.ready
   const ess = essentialKeys();
   const rest = Object.keys(ASSETS.img).filter(k => ess.indexOf(k) < 0);
