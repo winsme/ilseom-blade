@@ -169,6 +169,12 @@ body{font-family:'Galmuri11',monospace;-webkit-font-smoothing:none}
 .bossbar .bn b{color:#ffd24a}
 .bossbar .track{height:8px;margin-top:3px;background:#26101a;position:relative;box-shadow:0 0 0 1px #06070f}
 .bossbar .track i{position:absolute;left:0;top:0;bottom:0;width:100%;background:linear-gradient(180deg,#ff9a6a,#ff3b3b 55%,#a3141c)}
+/* v7.5.0: 지옥 보스 2페이즈 표식 — 보스바 붉은 금테·황금 게이지 + '2페이즈 / PHASE 2' 배지 */
+.bossbar.phase2{box-shadow:inset 0 0 0 2px #06070f,inset 0 0 0 4px #ffb02e,0 0 0 2px #06070f,0 0 16px rgba(255,90,40,.9)}
+.bossbar.phase2 .track i{background:linear-gradient(180deg,#fff0a0,#ff8a2a 45%,#d31c1c)}
+.bossbar .bphase{position:absolute;right:5px;top:-11px;height:13px;display:inline-flex;align-items:center;padding:1px 5px 0;white-space:nowrap;font-family:'Galmuri11B';font-size:8px;line-height:10px;letter-spacing:.3px;color:#fff1e6;background:#7a1414;box-shadow:0 0 0 1.5px #06070f,0 0 8px rgba(255,80,60,.95);z-index:2}
+.bossbar .bphase.hidden{display:none}
+#screen.en .bossbar .bphase{letter-spacing:0;font-size:7.5px}
 
 .chain{position:absolute;left:0;top:198px;width:393px;text-align:center;transform:rotate(-3deg);opacity:0;pointer-events:none}
 .chain.show{animation:chainPop 1.05s cubic-bezier(.2,1.5,.4,1) forwards}
@@ -628,6 +634,15 @@ button.thelp:active{transform:translateY(1px)}
 .hrows .hr:first-child{margin-top:0}
 .hrows .hr b{font-family:'Galmuri11B';color:#ffd24a}
 .hrows .hr .k{display:inline-block;font-family:'Galmuri11B';font-size:9px;line-height:9px;padding:3px 5px 2px;margin-right:5px;color:#04141f;background:#59e6ff;vertical-align:1px}
+/* v7.5.0: 도움말 난이도 3단계 비교 3줄 (#helpRows .hr 밖 — 기존 행 수 검수 유지) */
+.hdiff{margin-top:9px;padding-top:7px;border-top:1px dashed rgba(141,122,60,.7)}
+.hdiff .hdh{font-family:'Galmuri11B';font-size:10px;line-height:12px;letter-spacing:1px;color:#c9b27a;text-align:left}
+.hdiff .hdr{display:block;font-family:'Galmuri11';font-size:10px;line-height:14px;color:#d9e6ff;margin-top:4px;text-align:left;white-space:normal;word-break:keep-all}
+.hdiff .hdr .k{display:inline-block;font-family:'Galmuri11B';font-size:9px;line-height:9px;padding:2px 5px 1px;margin-right:5px;vertical-align:1px;color:#04141f;background:#9aa8c0}
+.hdiff .hdr.normal .k{background:#7fe9ff}
+.hdiff .hdr.shura .k{background:#ffd24a}
+.hdiff .hdr.hell .k{background:#ff7a6a;color:#1a0408}
+#screen.en .hdiff .hdr{font-size:9px;line-height:12px}
 .optrow{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:12px;padding:7px 9px 6px;border:2px solid #1d2c48;background:#0a1220}
 .optrow .ok{font-family:'Galmuri11B';font-size:11px;line-height:11px;color:#9fefff;letter-spacing:.4px}
 .optrow .optbtn{font-family:'Galmuri11B';font-size:11px;line-height:11px;padding:6px 12px 5px;border:2px solid #59e6ff;background:#0f2233;color:#e8fcff;cursor:pointer;min-width:54px;min-height:28px}
@@ -701,6 +716,12 @@ button.thelp:active{transform:translateY(1px)}
 #select .v5lb{font-family:'Galmuri11B';font-size:10px;line-height:12px;letter-spacing:1px;color:#c9b27a;text-shadow:1px 1px 0 #1a0408;opacity:.92}
 #select .reliccnt{font-family:'Galmuri11B';font-size:10px;line-height:12px;color:#ffe14a;text-shadow:1px 1px 0 #1a0408;margin-left:-3px}
 #select .diffchip{display:inline-flex;align-items:center;height:22px;transform:skewX(-12deg);background:#0a0c1c;box-shadow:inset 0 0 0 2px #05060f,inset 0 0 0 3.5px #8d7a3c,0 0 0 2px #05060f,0 2px 0 #03040a}
+/* v7.5.0: 난이도 설명 한 줄 — 스테이지 선택 행(하단 739)과 점 인디케이터(상단 754) 사이 여백 레인. 가능한 폭 296px 안에서 자동 축소 */
+#select .diffdesc{position:absolute;left:50%;top:739px;transform:translateX(-50%);width:296px;height:14px;display:flex;align-items:center;justify-content:center;white-space:nowrap;z-index:6;overflow:hidden;font-family:'Galmuri11B';font-size:9px;line-height:12px;letter-spacing:0;color:#ffe9a8;text-shadow:1.5px 1.5px 0 #1a0408,0 0 6px rgba(0,0,0,.92);pointer-events:none}
+#select .diffdesc.normal{color:#bfe6ff}
+#select .diffdesc.shura{color:#ffd98a}
+#select .diffdesc.hell{color:#ff9e8c}
+#screen.en #select .diffdesc{letter-spacing:0}
 #select .diffchip .dopt{display:block;transform:skewX(12deg);height:22px;padding:0 7px;border:0;background:none;cursor:pointer;font-family:'Galmuri11B';font-size:11px;line-height:22px;color:#8f97b2;letter-spacing:1px;-webkit-appearance:none;appearance:none}
 #select .diffchip .dopt.on{background:linear-gradient(180deg,#ffe9a8 0%,#ffb234 42%,#e8681a 100%);color:#2a0806;box-shadow:0 0 0 1.5px #05060f,0 0 12px rgba(255,170,50,.85);text-shadow:0 1px 0 rgba(255,255,255,.5);padding:0 8px}
 #select .diffchip .dopt.hell{color:#b06a5a}
@@ -1117,6 +1138,7 @@ button.dextab.on{background:linear-gradient(180deg,#3a2b10,#1c1206);box-shadow:i
     <button id="muteBtn2" class="btn-pt" aria-label="소리">♪</button>
     <button id="pauseBtn" class="btn-pt" aria-label="일시정지"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 12 14" width="12" height="14" shape-rendering="crispEdges"><rect x="1" y="1" width="4" height="12" fill="#d8fbff"/><rect x="7" y="1" width="4" height="12" fill="#d8fbff"/></svg></button>
     <div class="bossbar hidden" id="bossBar">
+      <span class="bphase hidden" id="bossPhase">2페이즈</span>
       <div class="bn"><span id="bossName">BOSS</span><b id="bossHp">0</b></div>
       <div class="track"><i id="bossFill"></i></div>
     </div>
@@ -1346,6 +1368,7 @@ button.dextab.on{background:linear-gradient(180deg,#3a2b10,#1c1206);box-shadow:i
       <button type="button" class="arrbtn" id="stNext" aria-label="다음 스테이지"></button>
     </div>
     <div class="dots" id="selDots"></div>
+    <div class="diffdesc" id="diffDesc" aria-live="polite"></div>
 
     <div class="glowring"></div>
     <button type="button" class="tbtn btn-gold b-go" id="bGo"><span id="goIcon"></span><span class="btxt" id="goTxt">출격하기!</span></button>
@@ -1512,6 +1535,7 @@ button.dextab.on{background:linear-gradient(180deg,#3a2b10,#1c1206);box-shadow:i
         <div class="hr"><span class="k">체력</span><b>체력 1 = 하트 1칸</b> — 기본 최대 하트는 캐릭터별 3~4칸, 영구 강화 「체력 단련」·유물 「귀신 장수의 뿔」·축복 「체력 강화」로 늘어나며 0칸이면 사망</div>
         <div class="hr"><span class="k">기폭</span>화약통·번개석은 <b>벤 것 하나만 대폭발</b> · 방패는 <b>휘어서</b> 뒤를!</div>
       </div>
+      <div class="hdiff" id="helpDiff"></div>
       <div class="optrow" id="optRow"><span class="ok" id="optShakeLb">화면 흔들림</span><button type="button" class="optbtn on" id="optShake" aria-pressed="true">ON</button></div>
       <div class="btnrow"><button type="button" class="btn wide" id="helpClose">닫기</button></div>
     </div>
@@ -1530,6 +1554,7 @@ const ASSETS = {"base":"","img":{"boss_abyss_attack_1":"assets/img/f_boss_abyss_
    © 2026 흑풍동자(wins1983). All rights reserved.  100% 오리지널
    ══════════════════════════════════════════════════════════════════ */
 const W = 393, H = 852;
+const GAME_VER = '7.5.0';   // v7.5.0: 수제 진형 · 수라/지옥 재정의 · 지옥 특수 규칙(하트 회복 없음 · 피격 게이지 반감 · 보스 2페이즈 2연발/역습)
 /* v7.4.1: HUD 안전 영역 — 맨 위 HUD 블록(점수·로고·체력·일섬 게이지/MAX 키·WAVE 칩·⏸/♪)의 맨 아래(⏸·♪ bottom 110) + 8px 여유 = 118 을 "필드 상단"으로 통일한다.
    · 플레이어 궤적·착지는 발 y ≥ FIELD.y0 + PLAYER_H (=236) → 머리 끝 118 = 상단 HUD 아래 8px. (v7.4는 상단 보스바 하단 182 기준 186 → 발 304 여서 투기장 위쪽 바닥이 통째로 막혔다: "지금 캐릭터 있는 위치에서 더 위로 선택이 안 된다" 제보)
    · 적 스프라이트 상단(enemyTopPad 포함)도 FIELD.y0 아래로만 그려져 상단 HUD를 가리지 않고, 플레이어와 같은 68px 위로 올라와 접촉·공격이 그대로 닿는다.
@@ -1661,11 +1686,30 @@ const META = [
 ];
 
 /* ── v5: 난이도 3단계 (일반 · 수라 · 지옥) ─────────────────────── */
+/* ── v7.5.0: 난이도 재정의 — 3단계가 서로 다른 약속을 한다 ─────────────────────────────
+   일반 = 배우는 판 (기본 진형 · 여유 스폰 · 속도 ×0.82)
+   수라 = 읽는 판   (겹친(hard) 진형 · 압박 스폰 · 속도 ×1.05 · 체력/보스 ×1.15 · 영혼석 ×1.5)
+   지옥 = 안 틀리는 판 (겹친 진형 · 압박 스폰 · 속도 ×1.15 · 체력/보스 ×1.25 · 영혼석 ×2.0 · 약점 4개 고정
+                       + 특수 규칙 3: 하트 회복 없음 · 피격 시 게이지 절반 · 보스 2페이즈(발도 2연발·실패 시 역습))
+   약점 수(orbs): 일반/수라 = 지금처럼 3 (W12+ 4) / 지옥 = 항상 4 (orbs +1/+2 제거 — 5~6개 없음) */
 const DIFFS = [
-  { id: 'normal', name: '일반', en: { name: 'Normal' }, speed: 0.82, hp: 1.00, orbs: 0, soul: 1.0, bossHp: 1.00 },   // v6.6: 일반 난이도 완화(적 이동 속도 ×0.82) — 수라 1.15 · 지옥 1.30 유지
-  { id: 'shura',  name: '수라', en: { name: 'Asura' }, speed: 1.15, hp: 1.25, orbs: 1, soul: 1.5, bossHp: 1.25 },
-  { id: 'hell',   name: '지옥', en: { name: 'Hell' }, speed: 1.30, hp: 1.50, orbs: 2, soul: 2.0, bossHp: 1.50 },
+  { id: 'normal', name: '일반', en: { name: 'Normal', desc: 'A forgiving run — basic formations' }, speed: 0.82, hp: 1.00, orbs: 0, soul: 1.0, bossHp: 1.00, form: 'def',  hellRules: false, desc: '여유롭게 완주하는 판 — 기본 진형' },
+  { id: 'shura',  name: '수라', en: { name: 'Asura',  desc: 'Layered formation — read the arcs' }, speed: 1.05, hp: 1.15, orbs: 0, soul: 1.5, bossHp: 1.15, form: 'hard', hellRules: false, desc: '겹친 진형 — 궤적을 읽는 판 · 빠른 스폰' },
+  { id: 'hell',   name: '지옥', en: { name: 'Hell',   desc: 'No heart recovery · Gauge halved on hit · Boss Phase 2' }, speed: 1.15, hp: 1.25, orbs: 0, soul: 2.0, bossHp: 1.25, form: 'hard', hellRules: true,  desc: '하트 회복 없음 · 피격 시 게이지 절반 · 보스 2페이즈' },
 ];
+/* 난이도별 스폰 간격 — 일반은 기존 그대로 여유, 수라·지옥은 압박(짧게, 지옥이 수라와 같거나 약간 더 짧게) */
+function spawnIntFor(diffIdx, n) {
+  const di = clamp(diffIdx | 0, 0, 2);
+  if (di === 0) return n <= 8 ? Math.max(0.28, 0.76 - n * 0.02) : Math.max(0.24, 0.62 - n * 0.02);
+  if (di === 1) return Math.max(0.16, 0.40 - n * 0.012);
+  return Math.max(0.12, 0.34 - n * 0.012);
+}
+/* 보스 약점 구체 수 — 일반/수라: 3 (W12+ 4) · 지옥: 항상 4 */
+function bossOrbsFor(wave, diffIdx) {
+  const di = diffIdx == null ? (G.diff | 0) : (diffIdx | 0);
+  if (DIFFS[clamp(di, 0, 2)].hellRules) return 4;
+  return wave >= 12 ? 4 : 3;
+}
 
 /* ── v5: 보스 고유 유물 7종 (첫 격파 시 영구 해금 · 2칸 장착) ─────── */
 const RELICS = [
@@ -2429,7 +2473,7 @@ function resumeRun() {
   G.hitstop = 0; G.shake = 0; G.shakeT = 0; G.flash = 0; G.toastT = 0;
   G.stage = s.stage; initAmbient();
   syncSelectDiffUI();
-  lastHUD.score = -1; lastHUD.hearts = -1; lastHUD.maxHearts = -1; lastHUD.gauge = -1; lastHUD.combo = -1; lastHUD.wave = ''; lastHUD.boss = -1; lastHUD.segsOn = -1; lastHUD.maxReady = null;
+  lastHUD.score = -1; lastHUD.hearts = -1; lastHUD.maxHearts = -1; lastHUD.gauge = -1; lastHUD.combo = -1; lastHUD.wave = ''; lastHUD.boss = -1; lastHUD.bossPhase = -1; lastHUD.segsOn = -1; lastHUD.maxReady = null;
   D.title.classList.add('hidden'); D.select.classList.add('hidden'); D.overModal.classList.add('hidden'); D.upgradeModal.classList.add('hidden'); D.metaModal.classList.add('hidden'); D.helpModal.classList.add('hidden');
   D.dexModal.classList.add('hidden'); D.relicModal.classList.add('hidden'); D.endingView.classList.add('hidden');
   D.cutin.classList.remove('show'); G.cutinT = 0;
@@ -2444,10 +2488,10 @@ function resumeRun() {
 
 /* ── DOM 참조 & HUD 동기화 ─────────────────────────────────────── */
 const D = {};
-const lastHUD = { score: -1, hearts: -1, maxHearts: -1, gauge: -1, combo: -1, wave: '', boss: 0, feverOn: null, segsOn: -1, maxReady: null };
+const lastHUD = { score: -1, hearts: -1, maxHearts: -1, gauge: -1, combo: -1, wave: '', boss: 0, bossPhase: -1, feverOn: null, segsOn: -1, maxReady: null };
 function cacheDom() {
   ['cv', 'screen', 'hud', 'title', 'titleBg', 'scoreVal', 'hearts', 'segs', 'gmax', 'waveChip', 'comboBox', 'comboNum', 'comboBar',
-    'bossBar', 'bossName', 'bossHp', 'bossFill', 'chainPop', 'chainNum', 'chainTxt', 'chainSub', 'chainBolt', 'maxPop', 'maxPop1', 'maxPop2',
+    'bossBar', 'bossName', 'bossHp', 'bossFill', 'bossPhase', 'chainPop', 'chainNum', 'chainTxt', 'chainSub', 'chainBolt', 'maxPop', 'maxPop1', 'maxPop2',
     'toast', 'guideHand', 'guideArrow', 'dragGuide', 'upgradeModal', 'upTitle', 'upCards', 'overModal', 'overScore', 'newRec', 'overBest', 'overWave', 'overSouls', 'overSub', 'overGoal',
     'metaGoal', 'relicCnt', 'statRow1', 'statRow2', 'stats', 'relToast', 'overwriteModal', 'owTitle', 'owSub', 'owCancel', 'owOk',
     'retryBtn', 'changeBtn', 'metaModal', 'metaRows', 'metaSouls', 'metaClose', 'metaBtn', 'muteBtn2', 'stageFlash', 'cutin', 'cutPanel', 'cutBolt', 'cutImg', 'cutName', 'cutSkill', 'cutSub',
@@ -2457,9 +2501,9 @@ function cacheDom() {
     'trDia1', 'trTag1', 'trDia2', 'trTag2', 'mxStar', 'mxSh', 'mxOut', 'mxFill', 'mxDia', 'mxSub', 'skName', 'skDesc', 'skill',
     'faces', 'stagebar', 'stPrev', 'stNext', 'stNum', 'stName', 'stWave', 'selDots', 'goIcon', 'goTxt', 'bGo',
     'helpModal', 'helpClose', 'logoBolt', 'optRow', 'optShakeLb', 'optShake',
-    'iaido', 'iaReady', 'iaClash', 'iaBg', 'iaBgA', 'iaBgB', 'iaSpeed', 'iaAura', 'iaSpike', 'iaSigil', 'iaBoss', 'iaHero', 'iaEmbers', 'iaRing', 'iaGold',
+    'iaido', 'iaReady', 'iaClash', 'iaBg', 'iaBgA', 'iaBgB', 'iaSpeed', 'iaAura', 'iaSpike', 'iaSigil', 'iaBoss', 'iaHero', 'iaEmbers', 'iaRing', 'iaGold', 'iaBadgeB', 'iaBadgeS', 'iaSubB',
     'iaBolt1', 'iaBolt2', 'iaSubChip', 'iaDia', 'iaUltTag', 'iaFlame', 'iaTimeChip', 'iaClock', 'iaTimeTxt', 'iaStartTag',
-    'iaBurst', 'iaGhost1', 'iaGhost2', 'iaBoss2', 'iaHero2', 'iaFxSlash', 'iaSlashG', 'iaFxBlast', 'iaBlastG', 'iaEyeSlit', 'iaSlitEye', 'iaSlitGlint', 'iaSlitBolt', 'iaSlitName', 'iaSlitSub', 'iaPopB1', 'iaPopB2', 'iaPopNum', 'iaPopTag',
+    'iaBurst', 'iaGhost1', 'iaGhost2', 'iaBoss2', 'iaHero2', 'iaFxSlash', 'iaSlashG', 'iaFxBlast', 'iaBlastG', 'iaEyeSlit', 'iaSlitBadge', 'iaSlitEye', 'iaSlitGlint', 'iaSlitBolt', 'iaSlitName', 'iaSlitSub', 'iaPopB1', 'iaPopB2', 'iaPopNum', 'iaPopTag',
     'bmStage', 'bmBg', 'bmEmbers', 'bmDia1', 'bmDia2', 'bmKickTxt', 'bmHaveCnt', 'bmChips', 'bmTimerBar', 'bmTimerVal',
     'tDex', 'tDexIcon', 'tDexCnt', 'v5row', 'diffChip', 'relicSlots', 'demoBadge', 'fullModal', 'fullClose', 'diffLockBadge', 'resumeBtn', 'resumeTxt',
     'dexModal', 'dexTrophy', 'dexCount', 'dexTabE', 'dexTabR', 'dexEC', 'dexRC', 'dexBody', 'dexClose',
@@ -2505,14 +2549,21 @@ function syncHUD() {
   const wtxt = G.fever > 0 ? ('W' + G.wave + ' · FEVER ' + G.fever.toFixed(1) + LT('초', 's')) : ('WAVE ' + G.wave + ' · ' + lf(st, 'name') + (isBossWave(G.wave) ? ' · BOSS' : '') + (G.diff ? ' · ' + lf(diffDef(), 'name') : ''));
   if (wtxt !== lastHUD.wave) { D.waveChip.style.color = G.fever > 0 ? '#ffe14a' : '#fff3cf'; fitWaveChip(wtxt); lastHUD.wave = wtxt; }
   const bh = (G.boss && !G.boss.dead) ? G.boss.hp : 0;
-  if (bh !== lastHUD.boss) {
+  const bph = (G.boss && !G.boss.dead && G.boss.phase2) ? 2 : (bh > 0 ? 1 : 0);
+  if (bh !== lastHUD.boss || bph !== lastHUD.bossPhase) {
     if (bh > 0) {
       D.bossBar.classList.remove('hidden'); D.bossName.textContent = 'BOSS · ' + lf(st, 'boss');
+      // v7.5.0: 지옥 보스 2페이즈 표식 — 보스바 색 변화(.phase2) + '2페이즈/PHASE 2' 배지
+      D.bossBar.classList.toggle('phase2', bph === 2);
+      if (D.bossPhase) { D.bossPhase.classList.toggle('hidden', bph !== 2); D.bossPhase.textContent = LT('2페이즈', 'PHASE 2'); }
       // v7.2: 보스 체력 정수 올림 표기 (0 초과 시 최소 1) — '5.4 / 12' 같은 소수점 제거
       const bhi = Math.max(1, Math.ceil(bh));
       D.bossHp.textContent = bhi + ' / ' + Math.ceil(G.boss.maxHp); D.bossFill.style.width = clamp(bh / G.boss.maxHp * 100, 0, 100) + '%';
-    } else D.bossBar.classList.add('hidden');
-    lastHUD.boss = bh;
+    } else {
+      D.bossBar.classList.add('hidden'); D.bossBar.classList.remove('phase2');
+      if (D.bossPhase) D.bossPhase.classList.add('hidden');
+    }
+    lastHUD.boss = bh; lastHUD.bossPhase = bph;
   }
   syncHudOcclusion();
 }
@@ -2850,6 +2901,10 @@ function renderHelpRows() {
     ['기폭', '화약통·번개석은 <b>벤 것 하나만 대폭발</b> · 방패는 <b>휘어서</b> 뒤를!'],
   ];
   const el = document.getElementById('helpRows'); if (el) el.innerHTML = rows.map(r => '<div class="hr"><span class="k">' + r[0] + '</span>' + r[1] + '</div>').join('');
+  // v7.5.0: 난이도 3단계가 서로 다른 약속을 한다 — 한 줄씩 비교 (KO/EN)
+  const hd = document.getElementById('helpDiff');
+  if (hd) hd.innerHTML = '<div class="hdh">' + LT('난이도', 'DIFFICULTY') + '</div>' + DIFFS.map(d =>
+    '<div class="hdr ' + d.id + '"><span class="k">' + lf(d, 'name') + '</span>' + LT(d.desc, d.en.desc) + '</div>').join('');
 }
 function applyLang() {
   const en = G.lang === 'en';
@@ -2876,7 +2931,12 @@ function applyLang() {
   S('diffLb', en ? 'DIFFICULTY' : '난이도');
   S('relicLb', en ? 'RELICS' : '유물');
   const dnames = en ? ['NORMAL', 'ASURA', 'HELL'] : ['일반', '수라', '지옥'];
-  if (D.diffChip) D.diffChip.querySelectorAll('.dopt').forEach((b, i) => { b.innerHTML = (demoDiffLocked(i) ? '<span class="dlk">' + lockIcon(7, 8, 'pxi ic') + '</span>' : '') + dnames[i]; });
+  if (D.diffChip) D.diffChip.querySelectorAll('.dopt').forEach((b, i) => {
+    b.innerHTML = (demoDiffLocked(i) ? '<span class="dlk">' + lockIcon(7, 8, 'pxi ic') + '</span>' : '') + dnames[i];
+    b.title = lf(DIFFS[i], 'name') + ' — ' + LT(DIFFS[i].desc, DIFFS[i].en.desc);
+    b.setAttribute('aria-label', DIFFS[i].name + ' — ' + LT(DIFFS[i].desc, DIFFS[i].en.desc));
+  });
+  syncDiffDesc();
   if (DEMO_MODE) syncFullTexts();
   if (D.tDex) D.tDex.setAttribute('aria-label', en ? 'Codex' : '도감');
   if (D.relicSlots) D.relicSlots.setAttribute('aria-label', en ? 'Equip relics' : '유물 장착');
@@ -2907,6 +2967,7 @@ function applyLang() {
   S('iaStartTag', en ? 'START' : '시작');
   S('iaSlitBadge', en ? 'IAIDO READ!' : '발도 간파!');
   if (D.iaTimeTxt) D.iaTimeTxt.textContent = G.iaido ? Math.max(0, G.iaido.dur - G.iaido.t).toFixed(1) + (en ? 's' : '초') : (en ? '0.8s' : '0.8초');
+  if (G.iaido) syncIaidoLabels();   // v7.5.0: 2연발·역습 배지 문구도 언어 전환에 맞춰 갱신
   // 축복 선택
   const bt = document.getElementById('bmTline'); if (bt) bt.querySelectorAll('span').forEach(sp => { sp.textContent = en ? 'CHOOSE ONE' : '축복 선택'; });
   S('bmSub', en ? 'Pick one of three blessings to carve into your blade' : '세 축복 중 하나를 골라 일섬에 새기세요');
@@ -2982,6 +3043,16 @@ function setSelectFrame(f, force) {
   if (cur === u || !IMG[k]) return;
   layer.src = u;
 }
+/* v7.5.0: 선택 화면 난이도 설명 한 줄 — 현재 고른 난이도의 약속을 296px 레인 안에 맞춰 표시(자동 축소, 잘림 0) */
+function syncDiffDesc() {
+  const el = document.getElementById('diffDesc'); if (!el) return;
+  const d = diffDef(); const txt = LT(d.desc, d.en.desc);
+  el.className = 'diffdesc ' + d.id; el.textContent = txt;
+  let fs = G.lang === 'en' ? 8.5 : 9; el.style.fontSize = fs + 'px'; el.style.transform = 'translateX(-50%)';
+  const maxW = el.clientWidth || 296; let guard = 0;
+  while (el.scrollWidth > maxW && fs > 7 && guard++ < 10) { fs -= 0.5; el.style.fontSize = fs + 'px'; }
+  if (el.scrollWidth > maxW) el.style.transform = 'translateX(-50%) scaleX(' + (maxW / el.scrollWidth).toFixed(3) + ')';
+}
 function syncSelect() {
   const c = G.char, cf = SELCFG[c.id] || SELCFG.bushi;
   const st = G.selStage, S = STAGES[st], dlock = demoStageLocked(st), locked = st > G.unlock || dlock;
@@ -3054,7 +3125,10 @@ function syncSelect() {
     b.classList.toggle('on', i === G.diff);
     b.classList.toggle('lock', dl);
     b.setAttribute('aria-disabled', dl ? 'true' : 'false');
+    const dd = DIFFS[i]; b.title = lf(dd, 'name') + ' — ' + LT(dd.desc, dd.en.desc);
+    b.setAttribute('aria-label', lf(dd, 'name') + ' — ' + LT(dd.desc, dd.en.desc));
   });
+  syncDiffDesc();
   const trialHorn = cc.trialHorn;   // v7.1: 제1장 체험 유물 표시 (v7.2: collectionCounts 단일 소스)
   D.relicSlots.querySelectorAll('.rslot').forEach((s, i) => {
     const id = G.equipped[i]; const im = s.querySelector('img'); const tr = trialHorn && i === G.equipped.length;
@@ -3249,6 +3323,7 @@ function closeOverwriteConfirm() {
 function syncSelectDiffUI() {
   if (!D.diffChip) return;
   D.diffChip.querySelectorAll('.dopt').forEach((b, i) => { b.classList.toggle('on', i === (G.diff | 0)); });
+  syncDiffDesc();
 }
 /* v7.3: 일시정지 — ⏸ 버튼(재개·음소거·나가기). 나가기는 현재 진행을 이어하기 세이브로 남기고 타이틀로 */
 function canPause() { return G.scene === 'play' && !G.paused && !G.iaido && !(G.cutinT > 0); }
@@ -3359,7 +3434,7 @@ function startRun(idx, stageIdx) {
   G.aim.active = false; G.aim.pts = []; G.aim.len = 0; G.aim.cum = [0]; G.aim.cancel = false; G.aim.start = null;
   G.hitstop = 0; G.shake = 0; G.shakeT = 0; G.flash = 0; G.toastT = 0;
   G.hintShield = false; G.hintProp = false;
-  lastHUD.score = -1; lastHUD.hearts = -1; lastHUD.gauge = -1; lastHUD.combo = -1; lastHUD.wave = ''; lastHUD.boss = -1; lastHUD.segsOn = -1; lastHUD.maxReady = null;
+  lastHUD.score = -1; lastHUD.hearts = -1; lastHUD.gauge = -1; lastHUD.combo = -1; lastHUD.wave = ''; lastHUD.boss = -1; lastHUD.bossPhase = -1; lastHUD.segsOn = -1; lastHUD.maxReady = null;
   D.title.classList.add('hidden'); D.select.classList.add('hidden'); D.overModal.classList.add('hidden'); D.upgradeModal.classList.add('hidden'); D.metaModal.classList.add('hidden'); D.helpModal.classList.add('hidden');
   if (D.pauseModal) D.pauseModal.classList.add('hidden');
   D.dexModal.classList.add('hidden'); D.relicModal.classList.add('hidden'); D.endingView.classList.add('hidden');
@@ -3368,6 +3443,7 @@ function startRun(idx, stageIdx) {
   syncHUD();
   syncGuideBanner();
   startWave(stageIdx * 4 + 1);
+  if (diffDef().hellRules) toast(LT('지옥 — 하트 회복 없음 · 피격 시 게이지 절반 · 보스 2페이즈!', 'HELL — No heart recovery · Gauge halved on hit · Boss Phase 2!'), 3.2);   // v7.5.0: 지옥 특수 규칙 예고
   playVoice(G.char.id, 'start');
   syncDemoBadge();
 }
@@ -3392,44 +3468,106 @@ function setStage(st) {
   D.stageFlash.style.opacity = '1'; setTimeout(() => { D.stageFlash.style.opacity = '0'; }, 140);
 }
 
+/* ── v7.5.0: 수제 진형(formation) 데이터 — 난수 스폰 폐지 ─────────────────────────────────
+   · 7개 무대 × 비보스 21웨이브(W1~3·W5~7·…·W25~27)에 기본(def) · 겹친(hard) 진형을 손으로 작성.
+   · slots: [type, x, y] 목록 — 배열 순서 = 등장 순서(앞줄(아래)→옆→뒷줄(위), ORDER = B2→B1→T6→T5→T4→T3→T2→T1).
+     모든 좌표는 공통 플레이 구역 PLAY 안(도달 가능 · 적 스프라이트 화면 안 · HUD 아래 · 상호 간격 ≥46 · 플레이어 시작점 (196,524)에서 ≥130 · 상단·좌우 한계는 enemyTopY/enemyXRange).
+   · props: [type, x, y] (type = 'barrel' 화약통 h66 | 'stone' 번개석 h68) — propTopMinY 이상 · 플레이어 시작점 ≥84 · 적 슬롯 ≥48 · 서로 ≥62.
+   · 기본 진형 적 수 = 기존 규모 그대로 min(34, 5+floor(1.7n)) (W1 튜토리얼 6 요괴). 겹친 진형 = 기본 +15%(반올림, 상한 34). 기본이 이미 상한 34인 후반 웨이브는 수 대신 구성(방패·폭발형·3체력)과 배치를 한 겹 더 어렵게.
+   · 보스 웨이브(4·8·…·28)는 지금처럼 'boss + 호위 n명' — 호위 등장 위치만 BOSS_FORMS 슬롯으로 정한다(보스 본체는 기존 상단 중앙 스폰). */
+const FORMS = {
+  1: { def: {slots:[['yokai',120,340],['yokai',196,316],['yokai',272,340],['yokai',120,668],['yokai',196,690],['yokai',272,668]],props:[['barrel',116,472]]},
+       hard: {slots:[['yokai',196,300],['yokai',70,420],['yokai',322,420],['yokai',70,600],['yokai',322,600],['yokai',140,672],['yokai',252,672]],props:[['barrel',116,470],['stone',276,470]]} },
+  2: { def: {slots:[['yokai',197,696],['yokai',116,654],['yokai',278,654],['skeleton',89,336],['skeleton',197,336],['skeleton',305,336],['fire',62,280],['fire',332,280]],props:[['barrel',143,448],['stone',251,610]]},
+       hard: {slots:[['yokai',197,696],['yokai',116,654],['yokai',278,654],['skeleton',116,392],['skeleton',89,336],['skeleton',197,336],['skeleton',305,336],['fire',62,280],['fire',332,280]],props:[['barrel',143,448],['stone',251,610]]} },
+  3: { def: {slots:[['yokai',62,504],['yokai',332,504],['shield',116,392],['skeleton',170,392],['skeleton',224,392],['shield',278,392],['fire',89,336],['skeleton',197,336],['fire',305,336],['fire',62,280]],props:[['barrel',143,448],['stone',251,448]]},
+       hard: {slots:[['yokai',62,504],['yokai',332,504],['shield',62,448],['shield',332,448],['skeleton',116,392],['shield',170,392],['shield',224,392],['skeleton',278,392],['fire',89,336],['skeleton',197,336],['fire',305,336],['fire',62,280]],props:[['barrel',143,448],['stone',251,448]]} },
+  5: { def: {slots:[['golem',143,696],['golem',251,696],['golem',62,654],['golem',116,654],['golem',170,654],['golem',224,654],['golem',278,654],['golem',332,654],['fire',89,336],['fire',197,336],['fire',305,336],['fire',62,280],['fire',332,280]],props:[['barrel',143,610],['stone',251,448]]},
+       hard: {slots:[['golem',143,696],['golem',251,696],['golem',62,654],['golem',116,654],['golem',170,654],['golem',224,654],['golem',278,654],['golem',332,654],['golem',62,448],['golem',332,448],['fire',89,336],['fire',197,336],['fire',305,336],['fire',62,280],['fire',332,280]],props:[['barrel',143,610],['stone',251,448]]} },
+  6: { def: {slots:[['golem',89,696],['golem',143,696],['golem',197,696],['golem',251,696],['golem',305,696],['golem',116,654],['golem',170,654],['golem',224,654],['golem',278,654],['golem',62,448],['fire',89,336],['fire',305,336],['fire',62,280],['fire',170,280],['fire',278,280]],props:[['barrel',251,448],['stone',143,610]]},
+       hard: {slots:[['golem',89,696],['golem',143,696],['golem',197,696],['golem',251,696],['golem',305,696],['golem',62,654],['golem',116,654],['golem',170,654],['golem',224,654],['golem',278,654],['golem',332,654],['golem',332,448],['fire',89,336],['fire',62,280],['fire',170,280],['fire',278,280],['fire',332,280]],props:[['barrel',143,448],['stone',251,610]]} },
+  7: { def: {slots:[['golem',89,696],['golem',143,696],['golem',197,696],['golem',251,696],['golem',305,696],['golem',62,654],['golem',116,654],['golem',170,654],['golem',224,654],['golem',278,654],['golem',332,654],['fire',89,336],['fire',143,336],['fire',197,336],['fire',251,336],['fire',305,336]],props:[['barrel',143,448],['stone',251,610]]},
+       hard: {slots:[['golem',89,696],['golem',143,696],['golem',197,696],['golem',251,696],['golem',305,696],['golem',62,654],['golem',116,654],['golem',170,654],['golem',224,654],['golem',278,654],['golem',332,654],['golem',62,448],['golem',332,448],['fire',170,392],['fire',224,392],['fire',251,336],['fire',62,280],['fire',332,280]],props:[['barrel',143,610],['stone',143,448]]} },
+  9: { def: {slots:[['skeleton',197,696],['skeleton',62,654],['skeleton',170,654],['skeleton',278,654],['frostknight',62,448],['frostknight',332,448],['frostknight',62,392],['frostknight',116,392],['frostknight',170,392],['frostknight',224,392],['frostknight',278,392],['frostknight',332,392],['skeleton',89,336],['skeleton',143,336],['skeleton',197,336],['skeleton',251,336],['skeleton',305,336],['skeleton',62,280],['skeleton',170,280],['skeleton',278,280]],props:[['barrel',143,610],['stone',251,448]]},
+       hard: {slots:[['skeleton',116,654],['skeleton',170,654],['skeleton',224,654],['skeleton',278,654],['frostknight',62,560],['frostknight',332,560],['frostknight',62,504],['frostknight',332,504],['frostknight',62,392],['frostknight',116,392],['frostknight',170,392],['frostknight',224,392],['frostknight',278,392],['frostknight',332,392],['skeleton',89,336],['skeleton',143,336],['skeleton',197,336],['skeleton',251,336],['skeleton',305,336],['skeleton',62,280],['skeleton',170,280],['skeleton',278,280],['skeleton',332,280]],props:[['barrel',143,610],['stone',251,448]]} },
+  10: { def: {slots:[['skeleton',197,696],['skeleton',116,654],['skeleton',170,654],['skeleton',224,654],['skeleton',278,654],['frostknight',62,448],['frostknight',332,448],['frostknight',62,392],['frostknight',116,392],['frostknight',170,392],['frostknight',224,392],['frostknight',278,392],['frostknight',332,392],['skeleton',89,336],['skeleton',143,336],['skeleton',197,336],['skeleton',251,336],['skeleton',305,336],['skeleton',62,280],['skeleton',170,280],['skeleton',278,280],['skeleton',332,280]],props:[['barrel',143,610],['stone',251,448]]},
+       hard: {slots:[['skeleton',143,696],['skeleton',251,696],['skeleton',116,654],['skeleton',170,654],['skeleton',224,654],['skeleton',278,654],['frostknight',62,504],['frostknight',332,504],['frostknight',62,448],['frostknight',332,448],['frostknight',62,392],['frostknight',116,392],['frostknight',170,392],['frostknight',224,392],['frostknight',278,392],['frostknight',332,392],['skeleton',89,336],['skeleton',143,336],['skeleton',197,336],['skeleton',251,336],['skeleton',305,336],['skeleton',62,280],['skeleton',170,280],['skeleton',278,280],['skeleton',332,280]],props:[['barrel',143,610],['stone',251,610]]} },
+  11: { def: {slots:[['skeleton',89,696],['skeleton',143,696],['skeleton',251,696],['skeleton',305,696],['skeleton',116,654],['skeleton',170,654],['skeleton',224,654],['skeleton',278,654],['frostknight',62,504],['frostknight',332,504],['frostknight',62,448],['frostknight',332,448],['frostknight',116,392],['frostknight',170,392],['frostknight',224,392],['frostknight',278,392],['frostknight',89,336],['skeleton',197,336],['frostknight',305,336],['skeleton',62,280],['skeleton',170,280],['skeleton',278,280],['skeleton',332,280]],props:[['barrel',143,610],['stone',251,610]]},
+       hard: {slots:[['skeleton',143,696],['skeleton',197,696],['skeleton',251,696],['skeleton',62,654],['skeleton',116,654],['skeleton',170,654],['skeleton',224,654],['skeleton',278,654],['skeleton',332,654],['frostknight',62,504],['frostknight',332,504],['frostknight',62,448],['frostknight',332,448],['frostknight',62,392],['frostknight',116,392],['frostknight',170,392],['frostknight',224,392],['frostknight',278,392],['frostknight',332,392],['frostknight',89,336],['skeleton',197,336],['frostknight',305,336],['skeleton',62,280],['skeleton',170,280],['skeleton',278,280],['skeleton',332,280]],props:[['barrel',143,448],['stone',251,448]]} },
+  13: { def: {slots:[['crow',143,696],['crow',251,696],['crow',116,654],['crow',170,654],['crow',224,654],['crow',278,654],['ronin',62,560],['ronin',332,560],['ronin',62,504],['ronin',332,504],['ronin',62,448],['ronin',332,448],['ronin',62,392],['ronin',170,392],['ronin',224,392],['ronin',332,392],['ronin',89,336],['crow',143,336],['crow',197,336],['crow',251,336],['ronin',305,336],['crow',62,280],['crow',116,280],['crow',170,280],['crow',224,280],['crow',278,280],['crow',332,280]],props:[['barrel',143,610],['stone',251,610]]},
+       hard: {slots:[['crow',89,696],['crow',143,696],['crow',197,696],['crow',251,696],['crow',305,696],['ronin',62,654],['crow',116,654],['crow',170,654],['crow',224,654],['crow',278,654],['ronin',332,654],['ronin',62,560],['ronin',332,560],['ronin',62,504],['ronin',332,504],['ronin',62,448],['ronin',332,448],['ronin',62,392],['crow',170,392],['ronin',332,392],['ronin',89,336],['crow',143,336],['crow',197,336],['crow',251,336],['ronin',305,336],['ronin',62,280],['crow',116,280],['crow',170,280],['crow',224,280],['crow',278,280],['ronin',332,280]],props:[['barrel',143,610],['stone',251,610]]} },
+  14: { def: {slots:[['crow',89,696],['crow',197,696],['crow',305,696],['crow',116,654],['crow',278,654],['ronin',62,560],['ronin',332,560],['ronin',62,504],['ronin',332,504],['ronin',62,448],['ronin',332,448],['ronin',62,392],['crow',116,392],['crow',170,392],['crow',224,392],['crow',278,392],['ronin',332,392],['ronin',89,336],['crow',143,336],['crow',197,336],['crow',251,336],['ronin',305,336],['ronin',62,280],['crow',116,280],['crow',170,280],['crow',224,280],['crow',278,280],['ronin',332,280]],props:[['barrel',143,610],['stone',251,610]]},
+       hard: {slots:[['crow',89,696],['crow',143,696],['crow',197,696],['crow',251,696],['crow',305,696],['ronin',62,654],['crow',116,654],['crow',278,654],['ronin',332,654],['ronin',62,560],['ronin',332,560],['ronin',62,504],['ronin',332,504],['ronin',62,448],['ronin',332,448],['ronin',62,392],['crow',116,392],['crow',170,392],['crow',224,392],['crow',278,392],['ronin',332,392],['ronin',89,336],['crow',143,336],['crow',197,336],['crow',251,336],['ronin',305,336],['ronin',62,280],['crow',116,280],['crow',170,280],['crow',224,280],['crow',278,280],['ronin',332,280]],props:[['barrel',143,610],['stone',251,610]]} },
+  15: { def: {slots:[['crow',89,696],['crow',143,696],['crow',197,696],['crow',251,696],['crow',305,696],['ronin',62,654],['crow',116,654],['crow',224,654],['ronin',332,654],['ronin',62,560],['ronin',332,560],['ronin',62,504],['ronin',332,504],['ronin',62,448],['ronin',332,448],['ronin',62,392],['crow',116,392],['crow',170,392],['crow',224,392],['crow',278,392],['ronin',332,392],['ronin',89,336],['crow',143,336],['crow',197,336],['crow',251,336],['ronin',305,336],['ronin',62,280],['crow',116,280],['crow',224,280],['ronin',332,280]],props:[['barrel',143,610],['stone',251,610]]},
+       hard: {slots:[['crow',89,696],['crow',143,696],['crow',197,696],['crow',251,696],['crow',305,696],['ronin',62,654],['crow',116,654],['crow',170,654],['crow',224,654],['crow',278,654],['ronin',332,654],['ronin',62,560],['ronin',332,560],['ronin',62,504],['ronin',332,504],['ronin',62,448],['ronin',332,448],['ronin',62,392],['ronin',116,392],['crow',170,392],['crow',224,392],['ronin',278,392],['ronin',332,392],['ronin',89,336],['crow',143,336],['crow',197,336],['crow',251,336],['ronin',305,336],['ronin',62,280],['crow',116,280],['crow',170,280],['crow',224,280],['crow',278,280],['ronin',332,280]],props:[['barrel',143,610],['stone',251,610]]} },
+  17: { def: {slots:[['fire',89,696],['fire',143,696],['fire',197,696],['fire',251,696],['fire',62,654],['fire',116,654],['fire',170,654],['fire',224,654],['fire',278,654],['fire',332,654],['skyguard',62,560],['skyguard',332,560],['skyguard',62,504],['skyguard',332,504],['skyguard',62,448],['skyguard',332,448],['skyguard',62,392],['skyguard',116,392],['skyguard',170,392],['skyguard',224,392],['skyguard',278,392],['skyguard',332,392],['skyguard',89,336],['fire',143,336],['fire',197,336],['fire',251,336],['skyguard',305,336],['skyguard',62,280],['fire',116,280],['fire',170,280],['fire',224,280],['fire',278,280],['skyguard',332,280]],props:[['barrel',143,610],['stone',251,610]]},
+       hard: {slots:[['fire',89,696],['fire',143,696],['fire',197,696],['fire',251,696],['fire',305,696],['skyguard',62,654],['fire',116,654],['fire',170,654],['fire',224,654],['fire',278,654],['skyguard',332,654],['skyguard',62,560],['skyguard',332,560],['skyguard',62,504],['skyguard',332,504],['skyguard',62,448],['skyguard',332,448],['skyguard',62,392],['skyguard',116,392],['skyguard',170,392],['skyguard',224,392],['skyguard',278,392],['skyguard',332,392],['skyguard',89,336],['fire',143,336],['fire',197,336],['fire',251,336],['skyguard',305,336],['skyguard',62,280],['fire',116,280],['fire',170,280],['fire',224,280],['fire',278,280],['skyguard',332,280]],props:[['barrel',143,610],['stone',251,610]]} },
+  18: { def: {slots:[['fire',89,696],['fire',143,696],['fire',197,696],['fire',251,696],['fire',305,696],['fire',62,654],['fire',116,654],['fire',170,654],['fire',224,654],['fire',278,654],['fire',332,654],['skyguard',62,560],['skyguard',332,560],['skyguard',62,504],['skyguard',332,504],['skyguard',62,448],['skyguard',332,448],['skyguard',62,392],['skyguard',116,392],['skyguard',170,392],['skyguard',224,392],['skyguard',278,392],['skyguard',332,392],['skyguard',89,336],['skyguard',143,336],['skyguard',197,336],['skyguard',251,336],['skyguard',305,336],['skyguard',62,280],['fire',116,280],['fire',170,280],['fire',224,280],['fire',278,280],['skyguard',332,280]],props:[['barrel',143,610],['stone',251,610]]},
+       hard: {slots:[['fire',89,696],['fire',143,696],['fire',197,696],['fire',251,696],['fire',305,696],['skyguard',62,654],['fire',116,654],['fire',170,654],['fire',224,654],['fire',278,654],['skyguard',332,654],['skyguard',62,560],['skyguard',332,560],['skyguard',62,504],['skyguard',332,504],['skyguard',62,448],['skyguard',332,448],['skyguard',62,392],['skyguard',116,392],['skyguard',170,392],['skyguard',224,392],['skyguard',278,392],['skyguard',332,392],['skyguard',89,336],['skyguard',143,336],['skyguard',197,336],['skyguard',251,336],['skyguard',305,336],['skyguard',62,280],['fire',116,280],['fire',170,280],['fire',224,280],['fire',278,280],['skyguard',332,280]],props:[['barrel',143,610],['stone',251,610]]} },
+  19: { def: {slots:[['fire',89,696],['fire',143,696],['fire',197,696],['fire',251,696],['fire',305,696],['fire',62,654],['fire',116,654],['fire',170,654],['fire',224,654],['fire',278,654],['fire',332,654],['skyguard',62,560],['skyguard',332,560],['skyguard',62,504],['skyguard',332,504],['skyguard',62,448],['skyguard',332,448],['skyguard',62,392],['skyguard',116,392],['fire',170,392],['fire',224,392],['skyguard',278,392],['skyguard',332,392],['skyguard',89,336],['skyguard',143,336],['skyguard',197,336],['skyguard',251,336],['skyguard',305,336],['skyguard',62,280],['fire',116,280],['fire',170,280],['fire',224,280],['fire',278,280],['skyguard',332,280]],props:[['barrel',143,610],['stone',251,610]]},
+       hard: {slots:[['fire',89,696],['fire',143,696],['fire',197,696],['fire',251,696],['fire',305,696],['skyguard',62,654],['skyguard',116,654],['fire',170,654],['fire',224,654],['skyguard',278,654],['skyguard',332,654],['skyguard',62,560],['skyguard',332,560],['skyguard',62,504],['skyguard',332,504],['skyguard',62,448],['skyguard',332,448],['skyguard',62,392],['skyguard',116,392],['skyguard',170,392],['skyguard',224,392],['skyguard',278,392],['skyguard',332,392],['skyguard',89,336],['skyguard',143,336],['skyguard',197,336],['skyguard',251,336],['skyguard',305,336],['skyguard',62,280],['fire',116,280],['fire',170,280],['fire',224,280],['fire',278,280],['skyguard',332,280]],props:[['barrel',143,610],['stone',251,610]]} },
+  21: { def: {slots:[['abyssknight',89,696],['abyssknight',143,696],['abyssknight',197,696],['abyssknight',251,696],['abyssknight',305,696],['abyssknight',62,654],['abyssknight',116,654],['abyssknight',170,654],['abyssknight',224,654],['abyssknight',278,654],['abyssknight',332,654],['shield',62,560],['shield',332,560],['shield',62,504],['shield',332,504],['abyssknight',62,448],['abyssknight',332,448],['shield',62,392],['abyssknight',116,392],['abyssknight',170,392],['abyssknight',224,392],['abyssknight',278,392],['shield',332,392],['abyssknight',89,336],['abyssknight',143,336],['abyssknight',197,336],['abyssknight',251,336],['abyssknight',305,336],['shield',62,280],['shield',116,280],['shield',170,280],['shield',224,280],['shield',278,280],['shield',332,280]],props:[['barrel',143,610],['stone',251,610]]},
+       hard: {slots:[['abyssknight',89,696],['abyssknight',143,696],['abyssknight',197,696],['abyssknight',251,696],['abyssknight',305,696],['abyssknight',62,654],['abyssknight',116,654],['abyssknight',170,654],['abyssknight',224,654],['abyssknight',278,654],['abyssknight',332,654],['shield',62,560],['shield',332,560],['shield',62,504],['shield',332,504],['abyssknight',62,448],['abyssknight',332,448],['abyssknight',62,392],['abyssknight',116,392],['abyssknight',170,392],['abyssknight',224,392],['abyssknight',278,392],['abyssknight',332,392],['abyssknight',89,336],['abyssknight',143,336],['abyssknight',197,336],['abyssknight',251,336],['abyssknight',305,336],['shield',62,280],['shield',116,280],['shield',170,280],['shield',224,280],['shield',278,280],['shield',332,280]],props:[['barrel',143,610],['stone',251,610]]} },
+  22: { def: {slots:[['shield',89,696],['shield',143,696],['shield',197,696],['shield',251,696],['shield',305,696],['abyssknight',62,654],['abyssknight',116,654],['abyssknight',170,654],['abyssknight',224,654],['abyssknight',278,654],['abyssknight',332,654],['abyssknight',62,560],['abyssknight',332,560],['abyssknight',62,504],['abyssknight',332,504],['abyssknight',62,448],['abyssknight',332,448],['shield',62,392],['abyssknight',116,392],['abyssknight',170,392],['abyssknight',224,392],['abyssknight',278,392],['shield',332,392],['abyssknight',89,336],['abyssknight',143,336],['abyssknight',197,336],['abyssknight',251,336],['abyssknight',305,336],['shield',62,280],['shield',116,280],['shield',170,280],['shield',224,280],['shield',278,280],['shield',332,280]],props:[['barrel',143,610],['stone',251,610]]},
+       hard: {slots:[['shield',89,696],['shield',143,696],['shield',197,696],['shield',251,696],['shield',305,696],['abyssknight',62,654],['abyssknight',116,654],['shield',170,654],['shield',224,654],['abyssknight',278,654],['abyssknight',332,654],['abyssknight',62,560],['abyssknight',332,560],['abyssknight',62,504],['abyssknight',332,504],['abyssknight',62,448],['abyssknight',332,448],['abyssknight',62,392],['abyssknight',116,392],['abyssknight',170,392],['abyssknight',224,392],['abyssknight',278,392],['abyssknight',332,392],['abyssknight',89,336],['abyssknight',143,336],['abyssknight',197,336],['abyssknight',251,336],['abyssknight',305,336],['abyssknight',62,280],['abyssknight',116,280],['abyssknight',170,280],['abyssknight',224,280],['abyssknight',278,280],['abyssknight',332,280]],props:[['barrel',143,610],['stone',251,610]]} },
+  23: { def: {slots:[['abyssknight',89,696],['abyssknight',143,696],['abyssknight',197,696],['abyssknight',251,696],['abyssknight',305,696],['abyssknight',62,654],['abyssknight',116,654],['abyssknight',170,654],['abyssknight',224,654],['abyssknight',278,654],['abyssknight',332,654],['shield',62,560],['shield',332,560],['abyssknight',62,504],['abyssknight',332,504],['abyssknight',62,448],['abyssknight',332,448],['abyssknight',62,392],['abyssknight',116,392],['abyssknight',170,392],['abyssknight',224,392],['abyssknight',278,392],['abyssknight',332,392],['abyssknight',89,336],['shield',143,336],['shield',197,336],['shield',251,336],['abyssknight',305,336],['shield',62,280],['shield',116,280],['shield',170,280],['shield',224,280],['shield',278,280],['shield',332,280]],props:[['barrel',143,610],['stone',251,610]]},
+       hard: {slots:[['abyssknight',89,696],['abyssknight',143,696],['abyssknight',197,696],['shield',251,696],['shield',305,696],['abyssknight',62,654],['abyssknight',116,654],['shield',170,654],['shield',224,654],['shield',278,654],['abyssknight',332,654],['abyssknight',62,560],['abyssknight',332,560],['abyssknight',62,504],['abyssknight',332,504],['abyssknight',62,448],['abyssknight',332,448],['abyssknight',62,392],['abyssknight',116,392],['abyssknight',170,392],['abyssknight',224,392],['abyssknight',278,392],['abyssknight',332,392],['abyssknight',89,336],['abyssknight',143,336],['abyssknight',197,336],['abyssknight',251,336],['abyssknight',305,336],['abyssknight',62,280],['abyssknight',116,280],['abyssknight',170,280],['abyssknight',224,280],['abyssknight',278,280],['abyssknight',332,280]],props:[['barrel',143,610],['stone',251,610]]} },
+  25: { def: {slots:[['skeleton',89,696],['skeleton',143,696],['skeleton',197,696],['skeleton',251,696],['skeleton',305,696],['heavenguard',62,654],['skeleton',116,654],['skeleton',170,654],['skeleton',224,654],['skeleton',278,654],['heavenguard',332,654],['heavenguard',62,560],['heavenguard',332,560],['heavenguard',62,504],['heavenguard',332,504],['heavenguard',62,448],['heavenguard',332,448],['heavenguard',62,392],['heavenguard',116,392],['heavenguard',170,392],['heavenguard',224,392],['heavenguard',278,392],['heavenguard',332,392],['heavenguard',89,336],['heavenguard',143,336],['heavenguard',197,336],['heavenguard',251,336],['heavenguard',305,336],['skeleton',62,280],['skeleton',116,280],['skeleton',170,280],['skeleton',224,280],['skeleton',278,280],['skeleton',332,280]],props:[['barrel',143,610],['stone',251,610]]},
+       hard: {slots:[['skeleton',89,696],['skeleton',143,696],['skeleton',197,696],['skeleton',251,696],['skeleton',305,696],['skeleton',62,654],['skeleton',116,654],['skeleton',170,654],['skeleton',224,654],['skeleton',278,654],['skeleton',332,654],['heavenguard',62,560],['heavenguard',332,560],['heavenguard',62,504],['heavenguard',332,504],['heavenguard',62,448],['heavenguard',332,448],['heavenguard',62,392],['heavenguard',116,392],['heavenguard',170,392],['heavenguard',224,392],['heavenguard',278,392],['heavenguard',332,392],['heavenguard',89,336],['heavenguard',143,336],['heavenguard',197,336],['heavenguard',251,336],['heavenguard',305,336],['heavenguard',62,280],['heavenguard',116,280],['heavenguard',170,280],['heavenguard',224,280],['heavenguard',278,280],['heavenguard',332,280]],props:[['barrel',143,610],['stone',251,610]]} },
+  26: { def: {slots:[['skeleton',89,696],['skeleton',143,696],['skeleton',197,696],['skeleton',251,696],['skeleton',305,696],['heavenguard',62,654],['skeleton',116,654],['skeleton',170,654],['skeleton',224,654],['skeleton',278,654],['heavenguard',332,654],['heavenguard',62,560],['heavenguard',332,560],['heavenguard',62,504],['heavenguard',332,504],['heavenguard',62,448],['heavenguard',332,448],['heavenguard',62,392],['heavenguard',116,392],['heavenguard',170,392],['heavenguard',224,392],['heavenguard',278,392],['heavenguard',332,392],['heavenguard',89,336],['heavenguard',143,336],['heavenguard',197,336],['heavenguard',251,336],['heavenguard',305,336],['heavenguard',62,280],['skeleton',116,280],['skeleton',170,280],['skeleton',224,280],['skeleton',278,280],['heavenguard',332,280]],props:[['barrel',143,610],['stone',251,610]]},
+       hard: {slots:[['skeleton',89,696],['skeleton',143,696],['skeleton',197,696],['skeleton',251,696],['skeleton',305,696],['heavenguard',62,654],['skeleton',116,654],['skeleton',170,654],['skeleton',224,654],['skeleton',278,654],['heavenguard',332,654],['heavenguard',62,560],['heavenguard',332,560],['heavenguard',62,504],['heavenguard',332,504],['heavenguard',62,448],['heavenguard',332,448],['heavenguard',62,392],['heavenguard',116,392],['heavenguard',170,392],['heavenguard',224,392],['heavenguard',278,392],['heavenguard',332,392],['heavenguard',89,336],['heavenguard',143,336],['heavenguard',197,336],['heavenguard',251,336],['heavenguard',305,336],['heavenguard',62,280],['heavenguard',116,280],['heavenguard',170,280],['heavenguard',224,280],['heavenguard',278,280],['heavenguard',332,280]],props:[['barrel',143,610],['stone',251,610]]} },
+  27: { def: {slots:[['skeleton',89,696],['skeleton',143,696],['skeleton',197,696],['skeleton',251,696],['skeleton',305,696],['heavenguard',62,654],['skeleton',116,654],['skeleton',170,654],['skeleton',224,654],['skeleton',278,654],['heavenguard',332,654],['heavenguard',62,560],['heavenguard',332,560],['heavenguard',62,504],['heavenguard',332,504],['heavenguard',62,448],['heavenguard',332,448],['heavenguard',62,392],['heavenguard',116,392],['heavenguard',170,392],['heavenguard',224,392],['heavenguard',278,392],['heavenguard',332,392],['heavenguard',89,336],['skeleton',143,336],['skeleton',197,336],['skeleton',251,336],['heavenguard',305,336],['heavenguard',62,280],['skeleton',116,280],['skeleton',170,280],['skeleton',224,280],['skeleton',278,280],['heavenguard',332,280]],props:[['barrel',143,610],['stone',251,610]]},
+       hard: {slots:[['skeleton',89,696],['skeleton',143,696],['skeleton',197,696],['skeleton',251,696],['skeleton',305,696],['skeleton',62,654],['skeleton',116,654],['heavenguard',170,654],['heavenguard',224,654],['skeleton',278,654],['skeleton',332,654],['heavenguard',62,560],['heavenguard',332,560],['heavenguard',62,504],['heavenguard',332,504],['heavenguard',62,448],['heavenguard',332,448],['heavenguard',62,392],['heavenguard',116,392],['heavenguard',170,392],['heavenguard',224,392],['heavenguard',278,392],['heavenguard',332,392],['heavenguard',89,336],['heavenguard',143,336],['heavenguard',197,336],['heavenguard',251,336],['heavenguard',305,336],['heavenguard',62,280],['heavenguard',116,280],['heavenguard',170,280],['heavenguard',224,280],['heavenguard',278,280],['heavenguard',332,280]],props:[['barrel',143,610],['stone',251,610]]} },
+};
+const BOSS_FORMS = {
+  4: { escorts:[['yokai',100,392],['skeleton',292,392]], props:[['barrel',196,640]] },
+  8: { escorts:[['golem',62,448],['fire',170,392],['golem',224,392],['fire',332,448]], props:[['barrel',143,610]] },
+  12: { escorts:[['frostknight',62,448],['skeleton',116,392],['skeleton',170,392],['skeleton',224,392],['frostknight',332,448]], props:[['stone',251,610]] },
+  16: { escorts:[['ronin',62,448],['crow',170,392],['crow',224,392],['ronin',278,392],['crow',332,448]], props:[['barrel',143,610]] },
+  20: { escorts:[['skyguard',62,448],['fire',170,392],['skyguard',224,392],['fire',278,392],['skyguard',332,448]], props:[['stone',251,610]] },
+  24: { escorts:[['abyssknight',62,448],['shield',170,392],['shield',224,392],['shield',278,392],['abyssknight',332,448]], props:[['barrel',143,610]] },
+  28: { escorts:[['heavenguard',62,448],['skeleton',170,392],['heavenguard',224,392],['skeleton',278,392],['heavenguard',332,448]], props:[['stone',251,610]] },
+};
+
+function waveFormKey(diffIdx) {
+  const di = diffIdx == null ? (G.diff | 0) : (diffIdx | 0);
+  return DIFFS[clamp(di, 0, 2)].form === 'hard' ? 'hard' : 'def';
+}
+function getFormation(n, key) {
+  const f = FORMS[n]; if (!f) return null;
+  const k = key || waveFormKey();
+  return f[k] || f.def;
+}
+function bossEscortTypes(n) {
+  const st = stageOf(n); const mobs = STAGES[st].mobs;
+  const nEsc = Math.min(5, 2 + Math.floor((n - 4) / 4) + st);
+  const out = []; for (let i = 0; i < nEsc; i++) out.push(mobs[i % mobs.length]);
+  return out;
+}
+/* 기존 QA 호환(타입 문자열 배열 · 기본 진형 def 기준) — 실제 게임 스폰은 buildSpawnQueue() 슬롯(좌표 포함)을 쓴다 */
 function buildWaveQueue(n) {
-  const q = []; const st = stageOf(n); const S = STAGES[st];
-  // v7.2: 첫 판 W1은 약한 요괴 6마리만 — 궤적 베기와 연쇄를 배우는 판
-  if (n === 1) { for (let i = 0; i < 6; i++) q.push('yokai'); return q; }
+  if (isBossWave(n)) return ['boss'].concat(bossEscortTypes(n));
+  const f = getFormation(n, 'def');
+  return f ? f.slots.map(sl => sl[0]) : [];
+}
+/* startWave 실제 스폰 큐: {t, x, y} 슬롯 배열(보스 웨이브는 {t:'boss'} + 호위 슬롯) */
+function buildSpawnQueue(n, diffIdx) {
   if (isBossWave(n)) {
-    q.push('boss');
-    const esc = 2 + Math.floor((n - 4) / 4) + st; const nEsc = Math.min(5, esc);
-    for (let i = 0; i < nEsc; i++) q.push(S.mobs[i % S.mobs.length]);
-    return q;
+    const bf = BOSS_FORMS[n]; const esc = bf ? bf.escorts.map(e => ({ t: e[0], x: e[1], y: e[2] })) : [];
+    return [{ t: 'boss' }].concat(esc);
   }
-  const total = Math.min(34, 5 + Math.floor(n * 1.7));
-  const roster = S.mobs;
-  if (st === 0) {
-    let fires = 0, guards = 0;
-    for (let i = 0; i < total; i++) {
-      let t = 'yokai'; const r = Math.random();
-      if (n >= 3 && r < 0.12 + Math.min(0.1, n * 0.004) && guards < 3) { t = 'shield'; guards++; }
-      else if (n >= 2 && r < 0.32 && fires < 4) { t = 'fire'; fires++; }
-      else if (n >= 2 && r < 0.68) t = 'skeleton';
-      q.push(t);
-    }
-    return q;
-  }
-  // 후반 스테이지: 고유 몬스터 중심 + 보조 몬스터
-  const prim = roster[0], sec = roster[1] || roster[0];
-  const nonGuard = roster.filter(k => !ETYPES[k].guard);
-  let guards = 0;
-  const secRate = roster.length > 1 ? 0.38 : 0.15;
-  for (let i = 0; i < total; i++) {
-    let t = prim;
-    if (Math.random() < secRate) t = sec;
-    if (ETYPES[t].guard) {
-      if (guards >= 3) t = nonGuard.length ? nonGuard[i % nonGuard.length] : 'yokai';
-      else guards++;
-    }
-    q.push(t);
-  }
-  return q;
+  const f = getFormation(n, waveFormKey(diffIdx));
+  return f ? f.slots.map(sl => ({ t: sl[0], x: sl[1], y: sl[2] })) : [];
+}
+/* 웨이브 진형의 비석·화약통 슬롯 */
+function buildProps(n, diffIdx) {
+  if (isBossWave(n)) { const bf = BOSS_FORMS[n]; return bf ? bf.props.map(p => ({ type: p[0], x: p[1], y: p[2] })) : []; }
+  const f = getFormation(n, waveFormKey(diffIdx));
+  return f ? f.props.map(p => ({ type: p[0], x: p[1], y: p[2] })) : [];
+}
+function makeProp(p) {
+  const type = p.type === 'stone' ? 'stone' : 'barrel';
+  return { uid: ++uidSeq, x: p.x, y: p.y, type: type, img: type === 'barrel' ? 'prop_barrel' : 'prop_stone', h: type === 'barrel' ? 66 : 68, r: 16, dead: false, bob: rand(0, 6) };
 }
 
 function startWave(n) {
@@ -3444,11 +3582,15 @@ function startWave(n) {
   if (st > G.unlock) { G.unlock = DEMO_MODE ? Math.min(DEMO_STAGES - 1, st) : st; save('issum.unlock', G.unlock); }
   setStage(st);
   G.enemies = []; G.props = []; G.boss = null;
-  G.spawnQueue = buildWaveQueue(n); G.spawnT = 0.06;
-  // v6.6: 일반(G.diff===0) 난이도의 초반 웨이브(1~8)는 스폰 간격을 +0.14s 여유 있게(최소 0.28s) — 첫 30초 진입 장벽 완화
-  G.spawnInt = (G.diff === 0 && n <= 8) ? Math.max(0.28, 0.76 - n * 0.02) : Math.max(0.24, 0.62 - n * 0.02); lastHUD.boss = -1;
-  const pn = isBossWave(n) ? 1 : Math.min(3, 1 + (n >= 3 ? 1 : 0) + (Math.random() < 0.5 ? 1 : 0));
-  for (let i = 0; i < pn; i++) spawnProp();
+  // v7.5.0: 난수 스폰 폐지 — 난이도별 수제 진형(일반 def · 수라/지옥 hard) 슬롯 좌표로 등장
+  G.formationKey = waveFormKey();
+  G.spawnQueue = buildSpawnQueue(n); G.spawnT = 0.06;
+  G.spawnInt = spawnIntFor(G.diff, n);   // 일반 여유(기존 v6.6 규칙 유지) · 수라/지옥 압박
+  lastHUD.boss = -1; lastHUD.bossPhase = -1;
+  // v7.5.0: 화약통·번개석도 진형 슬롯으로 배치(보스 웨이브 포함 — 슬롯이 없을 때만 기존 난수 1개)
+  const wprops = buildProps(n);
+  for (const wp of wprops) G.props.push(makeProp(wp));
+  if (!wprops.length && isBossWave(n)) spawnProp();
   lastHUD.wave = '';
   playBgm(STAGES[st].bgm);
   if (n === 1) { toast(LT('궤적을 그려 일섬! 3마리 이상이면 연쇄!', 'Draw an arc to flash-slash! Chain 3+ foes!'), 2.6); }
@@ -3456,7 +3598,7 @@ function startWave(n) {
   else if (n === 3 && st === 0) { toast(LT('웨이브 3 클리어 시 조합 카드 선택!', 'Clear Wave 3 to pick a combo card!'), 2.4); sfx('wave'); }
   else if (n === 25) { toast(LT('최종 결전 · ' + lf(STAGES[6], 'name') + '!', 'Final Battle · ' + lf(STAGES[6], 'name') + '!'), 2.8); sfx('wave'); }
   else if (n % 4 === 1) { toast(LT('제' + (st + 1) + ' 무대 · ' + lf(STAGES[st], 'name') + '!', 'Stage ' + (st + 1) + ' · ' + lf(STAGES[st], 'name') + '!'), 2.6); sfx('wave'); }
-  else if (isBossWave(n)) { toast(LT('BOSS 출현! ' + lf(STAGES[st], 'boss') + ' · 약점 ' + (n >= 12 ? 4 : 3) + '개를 한 번에 꿰어라!', 'BOSS! ' + lf(STAGES[st], 'boss') + ' · Pierce all ' + (n >= 12 ? 4 : 3) + ' weak points at once!'), 3.0); sfx('wave'); sfx('bossWarn'); }
+  else if (isBossWave(n)) { const ob = bossOrbsFor(n); toast(LT('BOSS 출현! ' + lf(STAGES[st], 'boss') + ' · 약점 ' + ob + '개를 한 번에 꿰어라!' + (diffDef().hellRules ? ' (지옥 · 2페이즈 있음)' : ''), 'BOSS! ' + lf(STAGES[st], 'boss') + ' · Pierce all ' + ob + ' weak points at once!' + (diffDef().hellRules ? ' (Hell · Phase 2)' : '')), 3.0); sfx('wave'); sfx('bossWarn'); }
   else { sfx('wave'); }
   if (!G.hintProp && n === 2) { G.hintProp = true; toast(LT('화약통·번개석은 벤 것 하나만 대폭발! 아껴 쓰세요!', 'Slash a powder keg or thunder stone for a big blast — one keg at a time!'), 2.4); }
   syncHUD();
@@ -3490,7 +3632,11 @@ function spawnEnemy(type, pos, minion) {
   const im = IMG[T.img + '_walk_1'] || IMG[T.img + '_walk_1'];
   const imgW = im ? im.width : T.h;
   let x, y; const m = 12;
-  if (pos) { x = pos[0]; y = pos[1]; }
+  if (pos) {
+    // v7.5.0: 진형 슬롯 좌표 — 그래도 공통 플레이 구역 밖이면 클램프(도달 불가 스폰 0)
+    const exr0 = enemyXRange(T.h);
+    x = clamp(pos[0], exr0[0], exr0[1]); y = clamp(pos[1], boss ? (FIELD.y0 + T.h) : enemyTopY(T.h, T.fly), FIELD.y1 - 8);
+  }
   else if (boss) {
     // v7.2→v7.3: 보스는 항상 상단 HUD/로고·보스바 아래 트인 무대 중앙에 등장 (스프라이트 상단이 HUD 뒤로 가려지지 않음)
     // v7.4.1: 보스 스폰 위치는 기존처럼 상단 보스바(하단 182) 아래(top 194) — 그 뒤 플레이어를 쫓아 FIELD.y0(118)까지 올라오며, 그때는 보스바가 반투명(.fade)으로 바뀐다
@@ -3508,13 +3654,14 @@ function spawnEnemy(type, pos, minion) {
   }
   const maxHp = boss ? T.hp : Math.max(1, Math.ceil(T.hp * D_.hp));
   const e = {
-    uid: ++uidSeq, type, img: T.img, imgW, h: T.h, hp: maxHp, maxHp, speed: T.speed * (1 + G.stage * 0.04) * D_.speed, score: T.score, r: T.r, col: T.col,
+    uid: ++uidSeq, type, img: T.img, imgW, h: T.h, hp: maxHp, maxHp, speed: T.speed * (1 + G.stage * 0.04) * D_.speed, score: T.score, r: T.r, col: T.col, phase2: false,
     x, y, flip: x > 196, face: Math.atan2(G.player.y - y, G.player.x - x), spawnT: boss ? 0.8 : 0.42, atkCd: rand(0.4, 1.2),
     hitFlash: 0, frozen: 0, stun: 0, dead: false, guard: !!T.guard, boss, minion: !!minion, spawnCd: 7, ultCd: boss ? 4.8 : 0,
     knockX: 0, knockY: 0, orbs: null, wob: rand(0, 6), walkT: rand(0, 4), atkT: 0, atkHit: false, fly: !!T.fly, volatile: !!T.volatile,
   };
   if (boss) {
-    const nOrb = (G.wave >= 12 ? 4 : 3) + D_.orbs; e.orbs = [];
+    // v7.5.0: 약점 수 — 일반/수라 3(W12+ 4) · 지옥 항상 4 (orbs +1/+2 제거 → 5~6개 없음)
+    const nOrb = bossOrbsFor(G.wave); e.orbs = [];
     for (let i = 0; i < nOrb; i++) e.orbs.push({ ang: i / nOrb * TAU - Math.PI / 2, dist: 62, x: 0, y: 0, broken: 0, respawn: 0, hitBy: 0 });
     updateOrbs(e, 0);   // v7.4.3: 스폰 대기(0.8초) 중에도 (0,0)이 아닌 도달 가능한 궤도 위치에 그린다
     G.boss = e; lastHUD.boss = -1;
@@ -3673,6 +3820,26 @@ function slashHitEnemy(sl, e) {
 
 function addPopup(x, y, txt, col, size) { G.popups.push({ x, y, txt, t: 0, dur: 0.75, col: col || '#fff', size: size || 8 }); }
 
+/* v7.5.0: 지옥 보스 2페이즈 — 보스 체력이 처음 50% 이하가 되는 순간 1회 진입 안내(토스트 + 보스바 표식·색 변화).
+   이후 발도 결투는 2연발(0.8초 창 2번) · 실패 시 짧은 역습 창(0.6초) 1회. 일반·수라는 phase2 가 켜지지 않는다. */
+function checkBossPhase(e) {
+  if (!e || !e.boss || e.dead || e.phase2) return false;
+  if (!diffDef().hellRules) return false;
+  if (e.hp > 0 && e.hp <= e.maxHp * 0.5) {
+    e.phase2 = true;
+    e.atkT = 0; e.stun = Math.max(e.stun || 0, 0.8); e.atkHit = false;
+    e.ultCd = Math.min(e.ultCd == null ? 2.2 : e.ultCd, 2.2);
+    toast(LT('보스 2페이즈! — 발도 2연발 · 실패하면 역습이 온다!', 'BOSS PHASE 2! — Double Iaido · a counter follows a miss!'), 2.8);
+    addPopup(e.x, e.y - e.h - 14, LT('2페이즈!', 'PHASE 2!'), '#ff5a4a', 15);
+    addRing(e.x, e.y - e.h * 0.45, 18, 190, 0.6, 'boom', '#ff5a4a'); addRing(e.x, e.y - e.h * 0.45, 10, 120, 0.42, 'slash', '#ffd24a');
+    burst(e.x, e.y - e.h * 0.45, 46, ['#ff5a4a', '#ff8a1f', '#ffd24a', '#ffffff']);
+    flashScreen('#ff5a4a', 0.3); addShake(12, 0.45); sfx('bossRoar'); sfx('boom');
+    lastHUD.boss = -1; lastHUD.bossPhase = -1;
+    syncHUD();
+    return true;
+  }
+  return false;
+}
 function damageEnemy(e, dmg, opts) {
   if (e.dead) return;
   opts = opts || {};
@@ -3683,7 +3850,7 @@ function damageEnemy(e, dmg, opts) {
   if (e.hp > 0) {
     addPopup(e.x + rand(-5, 5), e.y - e.h * 0.8, String(dmg), '#ffffff', 9);
     burst(e.x, e.y - e.h * 0.45, 7, e.col); sfx('hit');
-    if (e.boss) lastHUD.boss = -1;
+    if (e.boss) { lastHUD.boss = -1; checkBossPhase(e); }
     return;
   }
   killEnemy(e, opts || {});
@@ -3833,7 +4000,9 @@ function fireMax() {
   if (!canFireMax()) { if (G.scene === 'play' && !G.paused && !G.iaido && G.gauge < 5) sfx('deny'); return false; }
   G.gauge = 0; lastHUD.gauge = -1; lastHUD.segsOn = -1; lastHUD.maxReady = null;
   // v7.2 조합 카드 「필살 회복」 — MAX 게이지 소모 시 체력 1 회복
-  if (hasCombo('maxheal')) {
+  if (hasCombo('maxheal') && diffDef().hellRules) {
+    addPopup(G.player.x, G.player.y - 104, LT('지옥 · 회복 없음', 'HELL · NO HEAL'), '#ff8a6a', 10);   // v7.5.0: 지옥은 어떤 경로로도 회복 없음
+  } else if (hasCombo('maxheal')) {
     if (G.hearts < G.maxHearts) {
       G.hearts += 1; lastHUD.hearts = -1;
       addPopup(G.player.x, G.player.y - 104, '+1 ♥', '#7dff8e', 13);
@@ -4296,37 +4465,77 @@ function updateIaidoRing(frac) {
   const hd = $('iaHead'); if (hd) hd.setAttribute('points', pts);
   const dot = $('iaHeadDot'); if (dot) { dot.setAttribute('cx', ex.toFixed(1)); dot.setAttribute('cy', ey.toFixed(1)); }
 }
-function startIaido() {
-  if (G.iaido || G.scene !== 'play' || G.paused || !G.boss || G.boss.dead || G.boss.spawnT > 0) return false;
-  const b = G.boss; const cx = clamp(Math.round(b.x), 112, 296), cy = clamp(Math.round(b.y - b.h * 0.47), 302, 556);
-  const geom = { cx: cx, cy: cy, r: IAIDO_R, sx: cx - 92, sy: cy + 98, ex: cx + 90, ey: cy - 98 };
-  let snap = '';
-  try { snap = D.cv.toDataURL('image/png'); } catch (e) { snap = ASSETS.img[STAGES[G.stage].bg] || ''; }
-  if (!snap) snap = ASSETS.img[STAGES[G.stage].bg] || '';
-  G.iaido = { phase: 'ready', t: 0, dur: IAIDO_DUR, boss: b, geom: geom, snap: snap, grab: null, startOk: false, tries: 0, clash: null };
-  G.iaidoCount++;
-  D.iaBg.src = snap; D.iaBgA.src = snap; D.iaBgB.src = snap;
+/* ── v7.5.0: 지옥 보스 2페이즈 발도 결투 — 2연발(0.8초 창 2번) · 실패 시 짧은 역습 창(0.6초) 1회 ──
+   · 일반·수라: 지금처럼 1회전(rounds=1). 성공 → clash(1.5초) → 종료.
+   · 지옥 2페이즈(hellChain): rounds=2 — 1라운드 성공 뒤 보스가 살아 있으면 clash 연출 후 곧바로 새 좌표·새 문양의 0.8초 2라운드 창을 연다.
+     어느 라운드든 실패하면 기존 '필살기 직격'(하트 -1) 뒤 0.6초 역습 창이 1회 열리고, 역습까지 놓치면 하트가 한 번 더 깎인다(역습은 1회 뒤 종료 — 무한 추격 없음).
+     역습을 성공하면 추가 피해 없이 차단하고 게이지 +1. 새 조작 없이 기존 드래그 UI(시작 원→화살표 끝) 그대로. */
+const IAIDO_RIPOSTE_DUR = 0.6;
+function iaidoGeom(b, round, mode) {
+  const cx = clamp(Math.round(b.x), 112, 288), cy = clamp(Math.round(b.y - b.h * 0.47), 302, 556);   // v7.5.0: 좌우 여유 12px 확보(sx/ex ±92 → 20..380)
+  if (mode === 'riposte') return { cx: cx, cy: cy, r: IAIDO_R, sx: cx + 92, sy: cy - 98, ex: cx - 90, ey: cy + 98 };   // 역습 — 대각선 반대(우상→좌하)
+  if (round >= 2) return { cx: cx, cy: cy, r: IAIDO_R, sx: cx + 92, sy: cy + 98, ex: cx - 90, ey: cy - 98 };        // 2라운드 — 좌우 반전(우하→좌상)
+  return { cx: cx, cy: cy, r: IAIDO_R, sx: cx - 92, sy: cy + 98, ex: cx + 90, ey: cy - 98 };                        // 1라운드(기존 그대로)
+}
+function syncIaidoLabels() {
+  const ia = G.iaido; if (!ia) return;
+  const ko = G.lang !== 'en';
+  const rip = ia.mode === 'riposte';
+  if (D.iaBadgeB) D.iaBadgeB.textContent = rip ? (ko ? '역습 반격!' : 'RIPOSTE!') : (ia.rounds >= 2 ? (ko ? '발도 2연발! ' + ia.round + '타' : 'DOUBLE IAIDO ' + ia.round + '/2') : (ko ? '1초 발도 결투!' : 'IAIDO COUNTER!'));
+  if (D.iaBadgeS) D.iaBadgeS.textContent = rip ? (ko ? '0.6초 안에 끊어라!' : 'Cut it within 0.6s!') : (ko ? '선을 그어 튕겨내라!' : 'Draw to deflect!');
+  if (D.iaSubB) D.iaSubB.textContent = (rip ? IAIDO_RIPOSTE_DUR : ia.dur).toFixed(1) + (ko ? '초' : 's');
+  if (D.iaStartTag) D.iaStartTag.textContent = ko ? '시작' : 'START';
+  if (D.iaTimeTxt) D.iaTimeTxt.textContent = Math.max(0, ia.dur - ia.t).toFixed(1) + (ko ? '초' : 's');
+}
+function openIaidoRound(ia, opt) {
+  const b = ia.boss; if (!b || b.dead) { iaidoEnd(); return false; }
+  opt = opt || {};
+  ia.mode = opt.mode || 'normal';
+  ia.round = opt.round || ia.round || 1;
+  ia.dur = opt.dur != null ? opt.dur : IAIDO_DUR;
+  ia.t = 0; ia.phase = 'ready'; ia.grab = null; ia.startOk = false; ia.tries = 0;
+  ia.geom = iaidoGeom(b, ia.round, ia.mode);
+  const g = ia.geom, cx = g.cx, cy = g.cy;
   D.iaSpeed.innerHTML = iaidoSpeedSvg(cx, cy);
   D.iaSpike.innerHTML = iaidoSpikeSvg(cx, cy);
   D.iaSigil.innerHTML = iaidoSigilSvg(cx, cy);
+  // 라운드·역습마다 다른 문양: 2라운드는 좌우 반전, 역습은 180° 회전
+  D.iaSigil.style.transformOrigin = cx + 'px ' + cy + 'px';
+  D.iaSigil.style.transform = ia.mode === 'riposte' ? 'rotate(180deg)' : (ia.round >= 2 ? 'scaleX(-1)' : '');
   D.iaEmbers.innerHTML = iaidoEmbersSvg(cx, cy);
   D.iaRing.innerHTML = iaidoRingSvgStatic(cx, cy);
-  D.iaGold.innerHTML = iaidoGoldSvg(geom);
+  D.iaGold.innerHTML = iaidoGoldSvg(g);
   D.iaAura.style.left = (cx - 140) + 'px'; D.iaAura.style.top = (cy - 140) + 'px';
   D.iaUltTag.style.left = clamp(cx - 88, 10, 393 - 136) + 'px'; D.iaUltTag.style.top = Math.max(216, cy - 156) + 'px';
   D.iaTimeChip.style.left = clamp(cx - 38, 100, 393 - 86) + 'px'; D.iaTimeChip.style.top = Math.max(246, cy - 128) + 'px';
-  D.iaStartTag.style.left = (geom.sx - 21) + 'px'; D.iaStartTag.style.top = (geom.sy + 24) + 'px';
+  D.iaStartTag.style.left = (g.sx - 21) + 'px'; D.iaStartTag.style.top = (g.sy + 24) + 'px';
   const bfr = frames(b.img + '_attack') || frames(b.img + '_walk') || [];
-  const bkey = bfr[Math.min(bfr.length - 1, 1)] || bfr[0] || null;
+  const bkey = bfr[Math.min(bfr.length - 1, ia.mode === 'riposte' ? 2 : 1)] || bfr[0] || null;
   placeIaSprite(D.iaBoss, bkey, b.x, b.y, null, 0, 0, 1);
   const c = G.char; const hfr = frames(c.hero + '_idle') || []; const hkey = hfr[0] || null;
   placeIaSprite(D.iaHero, hkey, G.player.x, G.player.y, null, 0, 0, 1);
-  D.iaTimeTxt.textContent = LT('0.8초', '0.8s');
+  G.iaidoRounds = (G.iaidoRounds || 0) + 1;
   updateIaidoRing(1);
   D.iaReady.classList.remove('hidden'); D.iaClash.classList.add('hidden');
   D.iaido.classList.remove('hidden');
+  syncIaidoLabels();
+  return true;
+}
+function startIaido() {
+  if (G.iaido || G.scene !== 'play' || G.paused || !G.boss || G.boss.dead || G.boss.spawnT > 0) return false;
+  const b = G.boss;
+  const hellChain = !!(diffDef().hellRules && b.phase2);   // 지옥 보스 2페이즈에서만 2연발
+  let snap = '';
+  try { snap = D.cv.toDataURL('image/png'); } catch (e) { snap = ASSETS.img[STAGES[G.stage].bg] || ''; }
+  if (!snap) snap = ASSETS.img[STAGES[G.stage].bg] || '';
+  G.iaido = { phase: 'ready', t: 0, dur: IAIDO_DUR, boss: b, geom: null, snap: snap, grab: null, startOk: false, tries: 0, clash: null,
+    mode: 'normal', round: 1, rounds: hellChain ? 2 : 1, hellChain: hellChain, riposteUsed: false, pendingRound: null };
+  G.iaidoCount++;
+  D.iaBg.src = snap; D.iaBgA.src = snap; D.iaBgB.src = snap;
+  openIaidoRound(G.iaido, { round: 1, mode: 'normal', dur: IAIDO_DUR });
   ensureAudio(); sfx('bossWarn');
-  toast(LT('발도 카운터 찰나! 0.8초 안에 금빛 선을 그어 튕겨내라!', 'IAIDO COUNTER! Draw the golden line within 0.8s to deflect!'), 2.4);
+  if (hellChain) toast(LT('발도 2연발! 0.8초 창을 연속 두 번 — 놓치면 역습이 온다!', 'DOUBLE IAIDO! Two 0.8s windows in a row — a miss brings a riposte!'), 2.6);
+  else toast(LT('발도 카운터 찰나! 0.8초 안에 금빛 선을 그어 튕겨내라!', 'IAIDO COUNTER! Draw the golden line within 0.8s to deflect!'), 2.4);
   return true;
 }
 function updateIaido(rdt) {
@@ -4343,7 +4552,11 @@ function updateIaido(rdt) {
     if (ia.t >= ia.dur) iaidoFail();
   } else if (ia.phase === 'clash') {
     ia.t += rdt;
-    if (ia.t >= ia.dur) iaidoEnd();
+    if (ia.t >= ia.dur) {
+      // 2연발: 1라운드 성공 후 보스가 살아 있으면 clash 연출 뒤 곧바로 2라운드 창(새 좌표·새 문양)
+      if (ia.pendingRound && ia.boss && !ia.boss.dead) { const pr = ia.pendingRound; ia.pendingRound = null; openIaidoRound(ia, pr); }
+      else iaidoEnd();
+    }
   }
 }
 function iaidoDown(ev) {
@@ -4378,6 +4591,7 @@ function iaidoUp(ev) {
 function iaidoSuccess() {
   const ia = G.iaido; if (!ia || ia.phase !== 'ready') return;
   const b = ia.boss; if (!b || b.dead) { iaidoEnd(); return; }
+  const riposte = ia.mode === 'riposte';
   ia.phase = 'clash'; ia.t = 0; ia.dur = IAIDO_CLASH; G.iaidoHits++;
   const g = ia.geom; const c = G.char;
   /* ① 캐릭터별 눈빛 컷인 슬릿 (cutin_hero1..5 눈 크롭) */
@@ -4398,28 +4612,49 @@ function iaidoSuccess() {
   D.iaSlashG.setAttribute('transform', tr); D.iaBlastG.setAttribute('transform', tr);
   D.iaSlashG.innerHTML = iaidoSlashSvgInner(); D.iaBlastG.innerHTML = iaidoBlastSvgInner(276, 458);
   D.iaBurst.innerHTML = iaidoBurstSvgInner(g.cx, g.cy - 10);
-  D.iaPopNum.textContent = '+3,500'; D.iaPopTag.textContent = LT('약점 전파쇄!', 'WEAK POINTS BROKEN!');
+  D.iaPopNum.textContent = riposte ? LT('역습 차단!', 'COUNTERED!') : '+3,500';
+  D.iaPopTag.textContent = riposte ? LT('반격 무력화', 'RIPOSTE DEFLECTED') : LT('약점 전파쇄!', 'WEAK POINTS BROKEN!');
+  D.iaSlitBadge.textContent = riposte ? LT('역습 간파!', 'RIPOSTE READ!') : LT('발도 간파!', 'IAIDO READ!');
   D.iaReady.classList.add('hidden'); D.iaClash.classList.remove('hidden');
-  /* ③ 전투 반영: 큰 피해 · 약점 전파괴 · 게이지 +1 · 햅틱 [25,18,45] */
-  const bonus = 3500; G.score += bonus;
-  if (b.orbs) b.orbs.forEach(o => { o.broken = 1; o.respawn = 6; o.hitBy = 0; });
-  G.gauge = Math.min(5, G.gauge + 1);
-  b.stun = Math.max(b.stun || 0, 1.0); b.atkT = 0; b.hitFlash = 0.2; b.ultCd = 8;
-  lastHUD.boss = -1; lastHUD.gauge = -1; lastHUD.segsOn = -1; lastHUD.score = -1;
   haptic([25, 18, 45]);
   sfx('cutin'); sfx('slashBig'); sfx('thunder'); sfx('shatter'); sfx('boom');
   playVoice(c.id, 'max');
   flashScreen(c.c3 || '#fff6c0', 0.42); addShake(16, 0.55);
-  b.hp -= 3;
-  addPopup(b.x, b.y - b.h - 6, '+3,500', '#ffe14a', 14);
-  addPopup(b.x, b.y - b.h + 10, LT('약점 전파쇄!', 'WEAK POINTS BROKEN!'), '#ff8a5a', 11);
-  toast(LT('1초 발도 결투 성공! — 3,500 피해 · 약점 전파쇄 · 게이지 +1!', 'IAIDO COUNTER! 3,500 dmg · weak points broken · Gauge +1!'), 3.0);
-  if (b.hp <= 0) killEnemy(b, { src: 'counter', ang: 0 });
+  if (riposte) {
+    /* 역습 차단 성공 — 추가 피해 없음 · 게이지 +1 · 보스 경직 */
+    G.gauge = Math.min(5, G.gauge + 1);
+    b.stun = Math.max(b.stun || 0, 1.0); b.atkT = 0; b.hitFlash = 0.2; b.ultCd = 8;
+    lastHUD.boss = -1; lastHUD.gauge = -1; lastHUD.segsOn = -1; lastHUD.score = -1;
+    addPopup(b.x, b.y - b.h - 6, LT('역습 차단!', 'RIPOSTE DEFLECTED!'), '#9fefff', 13);
+    toast(LT('역습 차단 성공 — 추가 피해 없음 · 게이지 +1', 'Riposte deflected — no extra damage · Gauge +1'), 2.4);
+    ia.pendingRound = null;
+  } else {
+    /* ③ 전투 반영: 큰 피해 · 약점 전파괴 · 게이지 +1 · 햅틱 [25,18,45] (라운드마다 기존 보상 유지) */
+    const bonus = 3500; G.score += bonus;
+    if (b.orbs) b.orbs.forEach(o => { o.broken = 1; o.respawn = 6; o.hitBy = 0; });
+    G.gauge = Math.min(5, G.gauge + 1);
+    b.stun = Math.max(b.stun || 0, 1.0); b.atkT = 0; b.hitFlash = 0.2; b.ultCd = 8;
+    lastHUD.boss = -1; lastHUD.gauge = -1; lastHUD.segsOn = -1; lastHUD.score = -1;
+    b.hp -= 3;
+    addPopup(b.x, b.y - b.h - 6, '+3,500', '#ffe14a', 14);
+    addPopup(b.x, b.y - b.h + 10, LT('약점 전파쇄!', 'WEAK POINTS BROKEN!'), '#ff8a5a', 11);
+    if (b.hp <= 0) {
+      killEnemy(b, { src: 'counter', ang: 0 });
+      toast(LT('1초 발도 결투 성공! — 3,500 피해 · 약점 전파쇄 · 게이지 +1!', 'IAIDO COUNTER! 3,500 dmg · weak points broken · Gauge +1!'), 3.0);
+    } else {
+      const more = ia.round < ia.rounds;
+      if (more) { ia.pendingRound = { round: ia.round + 1, mode: 'normal', dur: IAIDO_DUR }; toast(LT('1타 성공! 곧바로 2타 — 새 문양의 0.8초 창!', '1st hit! Next up: 2nd window with a fresh sigil!'), 2.4); }
+      else toast(LT('1초 발도 결투 성공! — 3,500 피해 · 약점 전파쇄 · 게이지 +1!', 'IAIDO COUNTER! 3,500 dmg · weak points broken · Gauge +1!'), 3.0);
+      checkBossPhase(b);   // 발도 피해로 보스 HP가 50% 이하가 된 경우에도 2페이즈 진입
+    }
+  }
   syncHUD();
 }
 function iaidoFail() {
   const ia = G.iaido; if (!ia) return;
-  const b = ia.boss; G.iaido = null; hideIaido();
+  const b = ia.boss;
+  const riposte = ia.mode === 'riposte';
+  const hellChain = !!ia.hellChain;
   if (b && !b.dead) {
     b.ultCd = 7.5; b.atkT = 0;
     addPopup(b.x, b.y - b.h - 6, LT('필살기 직격!', 'FINISHER STRIKE!'), '#ff5a4a', 12);
@@ -4427,11 +4662,24 @@ function iaidoFail() {
     burst(b.x, b.y - b.h * 0.45, 46, ['#ff5a4a', '#ff8a1f', '#ffd24a']);
     flashScreen('#ff3b3b', 0.4); addShake(14, 0.45); sfx('boom'); sfx('explode');
   }
-  if (G.scene === 'play') hurtPlayer(b || null);
+  if (G.scene === 'play') {
+    if (riposte) G.player.inv = 0;   // 역습 실패분은 직전 실패의 무적(1.05초)에 묻히지 않고 한 번 더 깎인다(반지·깃털 규칙은 그대로)
+    hurtPlayer(b || null);
+  }
+  // 지옥 2페이즈 역습: 일반 라운드 실패 직후 1회만 0.6초 역습 창을 연다(역습 실패 뒤에는 열지 않음 — 무한 추격 없음)
+  if (hellChain && !riposte && b && !b.dead && !ia.riposteUsed && G.scene === 'play' && G.hearts > 0 && G.iaido) {
+    ia.riposteUsed = true; ia.pendingRound = null;
+    toast(LT('발도를 놓쳤다 — 역습! 0.6초 안에 끊어라!', 'Missed — RIPOSTE! Cut it within 0.6s!'), 2.2);
+    addPopup(b.x, b.y - b.h - 4, LT('역습!', 'RIPOSTE!'), '#ff8a3c', 14);
+    flashScreen('#ff8a3c', 0.22); addShake(8, 0.3); sfx('bossWarn');
+    openIaidoRound(ia, { round: ia.round, mode: 'riposte', dur: IAIDO_RIPOSTE_DUR });
+    return;
+  }
+  G.iaido = null; hideIaido();
 }
 function iaidoEnd() {
   G.iaido = null; hideIaido();
-  lastHUD.boss = -1; lastHUD.score = -1; lastHUD.gauge = -1; lastHUD.segsOn = -1;
+  lastHUD.boss = -1; lastHUD.bossPhase = -1; lastHUD.score = -1; lastHUD.gauge = -1; lastHUD.segsOn = -1;
 }
 
 /* ── 플레이어 피격 / 게임오버 ─────────────────────────────────── */
@@ -4442,6 +4690,15 @@ function heartHurtShake() {
   clearTimeout(G.heartShakeTimer);
   G.heartShakeTimer = setTimeout(() => { try { h.classList.remove('hshake'); } catch (e) {} }, 480);
 }
+/* v7.5.0: 지옥 특수 규칙② — 피격 시 일섬 게이지 절반 (0.1 단위 내림). 실제 피격(하트 -1 · 반지 무효 · 깃털 부활 포함)마다 적용 */
+function hellGaugeHalf() {
+  if (!diffDef().hellRules) return false;
+  const before = G.gauge;
+  G.gauge = Math.floor(before * 0.5 * 10) / 10;
+  lastHUD.gauge = -1; lastHUD.segsOn = -1;
+  if (before > 0) addPopup(G.player.x, G.player.y - 128, LT('지옥 · 게이지 반감!', 'HELL · GAUGE HALVED!'), '#ff8a6a', 11);
+  return true;
+}
 function hurtPlayer(src) {
   if (G.scene !== 'play' || G.paused) return;
   const p = G.player; if (p.inv > 0) return;
@@ -4451,9 +4708,11 @@ function hurtPlayer(src) {
     addPopup(p.x, p.y - 92, LT('흑요석 수호!', 'OBSIDIAN WARD!'), '#b06cff', 11);
     addRing(p.x, p.y - 40, 12, 96, 0.42, 'holy', '#b06cff'); burst(p.x, p.y - 40, 26, ['#b06cff', '#e8d8ff', '#ffffff']);
     flashScreen('#b06cff', 0.22); sfx('shatter'); haptic([25, 18, 45]);
+    hellGaugeHalf();   // v7.5.0: 반지로 무효화한 피격도 '실제 피격'에 포함해 게이지 절반
     return;
   }
   p.inv = 1.05; G.hearts--; G.player.hurtFlash = 0.45;
+  hellGaugeHalf();   // v7.5.0: 지옥 — 피격 시 게이지 절반 (깃털 부활 전에 적용)
   playVoice(G.char.id, 'hurt'); sfx('hurt'); flashScreen('#ff3b3b', 0.32); addShake(10, 0.3);
   G.combo = 0; G.comboT = 0; lastHUD.combo = -1;
   // ── 접촉 순간 4박자: ① 묵직한 햅틱 ② 0.05초 역경직 + 서로 튕겨남 ③ 붉은 충격파·파편·-1 ♥ ④ 하트 흔들림·비네트 ──
@@ -4618,21 +4877,23 @@ function blessCardHtml(c, i) {
       '<div class="bm-pick">' + v5icon('check', 9, 8, '#ffe9b8') + '<span>' + LT('조합 선택', 'PICK') + '</span></div></button></div>';
   }
   if (c.kind === 'gift') {
+    const hellGift = diffDef().hellRules;
     return '<div class="bm-cw"><button type="button" class="bm-card ucard c3" data-ci="' + i + '">' +
       '<div class="bm-artbox"><div class="bm-artem">' + ic('gem', 8) + '</div></div>' +
       '<div class="bm-rar">' + LT('보너스 축복', 'BONUS BLESSING') + '</div><div class="bm-nm">' + LT('영혼석 선물', 'Soul Gift') + '</div><div class="bm-div"></div>' +
-      '<div class="bm-desc">' + LT('축복이 가득 차 대신<br>영혼석 +2와<br>하트 1칸을 받는다', 'Blessings are full:<br>gain +2 Soul Stones<br>and one heart') + '</div>' +
-      '<div class="bm-stat">' + LT('영혼석 +2 · 하트 회복', 'Soul +2 · Heal 1') + '</div><div class="bm-pick">' + LT('선택', 'PICK') + '</div></button></div>';
+      '<div class="bm-desc">' + (hellGift ? LT('축복이 가득 차 대신<br>영혼석 +3을 받는다<br>(지옥 — 회복 없음)', 'Blessings are full:<br>gain +3 Soul Stones<br>(Hell — no heal)') : LT('축복이 가득 차 대신<br>영혼석 +2와<br>하트 1칸을 받는다', 'Blessings are full:<br>gain +2 Soul Stones<br>and one heart')) + '</div>' +
+      '<div class="bm-stat">' + (hellGift ? LT('영혼석 +3 · 회복 없음', 'Soul +3 · No heal') : LT('영혼석 +2 · 하트 회복', 'Soul +2 · Heal 1')) + '</div><div class="bm-pick">' + LT('선택', 'PICK') + '</div></button></div>';
   }
   const b = BLESSINGS.find(x => x.id === c.id); const isUp = c.lv >= 2;
+  const hellHeart = b.id === 'heart' && diffDef().hellRules;
   const art = (b.img && ASSETS.img[b.img]) ? '<img class="px" src="' + ASSETS.img[b.img] + '" alt="">' : '<div class="bm-artem">' + ic(b.icon, 8) + '</div>';
   const iw = b.icon === 'heart' ? 8 : 8, ih = b.icon === 'heart' ? 7 : 10;
   return '<div class="bm-cw"><button type="button" class="bm-card ucard ' + b.cls + '" data-ci="' + i + '">' +
     '<div class="bm-artbox">' + art + '</div>' +
     '<div class="bm-rar">' + v5icon(b.icon, iw, ih, b.icoCol) + '<span>' + lf(b, 'rar') + (isUp ? ' · Lv.2' : '') + '</span></div>' +
     '<div class="bm-nm">' + lf(b, 'name') + '</div><div class="bm-div"></div>' +
-    '<div class="bm-desc">' + lf(b, 'desc') + '</div>' +
-    '<div class="bm-stat">' + v5icon(b.icon, iw, ih, b.icoCol) + '<span>' + lf(b, isUp ? 'stat2' : 'stat') + '</span></div>' +
+    '<div class="bm-desc">' + (hellHeart ? LT('지옥 — 최대 하트 1칸만 늘고<br>잃은 체력은<br>회복하지 않는다', 'HELL — Max hearts +1 only;<br>lost hearts are<br>not restored') : lf(b, 'desc')) + '</div>' +
+    '<div class="bm-stat">' + v5icon(b.icon, iw, ih, b.icoCol) + '<span>' + (hellHeart ? LT('최대 체력 +1 · 회복 없음(지옥)', 'Max HP +1 · No heal (Hell)') : lf(b, isUp ? 'stat2' : 'stat')) + '</span></div>' +
     '<div class="bm-pick">' + (isUp ? LT('강화', 'UPGRADE') : LT('선택', 'PICK')) + '</div></button></div>';
 }
 function openUpgrade() {
@@ -4663,7 +4924,13 @@ function chooseBless(i) {
   if (c.kind === 'bless') {
     const b = G.bless.find(x => x.id === c.id);
     if (b) b.lv = Math.min(2, b.lv + 1); else G.bless.push({ id: c.id, lv: 1 });
-    if (c.id === 'heart') { G.maxHearts += 1; G.hearts = Math.min(G.maxHearts, G.hearts + 1); lastHUD.hearts = -1; }
+    if (c.id === 'heart') {
+      // v7.5.0: 지옥 — 최대 하트 +1만, 즉시 회복 없음
+      G.maxHearts += 1;
+      if (diffDef().hellRules) { lastHUD.hearts = -1; addPopup(G.player.x, G.player.y - 108, LT('지옥 · 회복 없음 (최대 하트 +1)', 'HELL · no heal (Max HP +1)'), '#ff8a6a', 10); }
+      else G.hearts = Math.min(G.maxHearts, G.hearts + 1);
+      lastHUD.hearts = -1;
+    }
   } else if (c.kind === 'combo') {
     if (G.combos.indexOf(c.id) < 0) G.combos.push(c.id);
     const cb = COMBOS.find(x => x.id === c.id);
@@ -4675,7 +4942,9 @@ function chooseBless(i) {
     if (sy.id === 'heavenEye') { G.gauge = Math.min(5, G.gauge + 2); lastHUD.gauge = -1; lastHUD.segsOn = -1; }
     toast(LT('진화 시너지 각성! 「' + lf(sy, 'name') + '」', 'Evolution synergy awakened! ' + lf(sy, 'name')), 2.8);
   } else {
-    G.runSouls += 2; G.hearts = Math.min(G.maxHearts, G.hearts + 1); lastHUD.hearts = -1;
+    // v7.5.0: '회복' 보너스 카드 — 지옥에서는 회복분 제거(영혼석 +3만)
+    if (diffDef().hellRules) { G.runSouls += 3; addPopup(G.player.x, G.player.y - 108, LT('지옥 · 영혼석 +3 (회복 없음)', 'HELL · Soul +3 (no heal)'), '#9fefff', 10); }
+    else { G.runSouls += 2; G.hearts = Math.min(G.maxHearts, G.hearts + 1); lastHUD.hearts = -1; }
   }
   sfx('upgrade'); haptic([25, 18, 45]);
   D.upgradeModal.classList.add('hidden');
@@ -4868,8 +5137,10 @@ function update(rdt) {
     G.spawnT -= sdt;
     const alive = G.enemies.filter(e => !e.dead).length;
     if (G.spawnT <= 0 && alive < 11) {
-      const t = G.spawnQueue.shift(); G.spawnT = G.spawnInt;
-      spawnEnemy(t);
+      const it = G.spawnQueue.shift(); G.spawnT = G.spawnInt;
+      if (it && typeof it === 'object' && !Array.isArray(it)) spawnEnemy(it.t, (it.x != null && it.y != null) ? [it.x, it.y] : null);
+      else if (Array.isArray(it)) spawnEnemy(it[0], [it[1], it[2]]);
+      else spawnEnemy(it);
     }
   }
   if (G.feverQueue.length) {
@@ -5225,7 +5496,10 @@ function checkWaveClear() {
     const wasG = G.gauge; G.gauge = Math.min(5, G.gauge + (G.wave === 1 ? 1.0 : 0.5)); lastHUD.segsOn = -1;
     if (wasG < 5 && G.gauge >= 5) sfx('gauge');
   }
-  if (!bossWave && G.wave === 1 && G.hearts < G.maxHearts) { G.hearts += 1; lastHUD.hearts = -1; }   // W1 클리어 소규모 성장: 하트 1 회복
+  if (!bossWave && G.wave === 1 && G.hearts < G.maxHearts) {   // W1 클리어 소규모 성장: 하트 1 회복 — v7.5.0: 지옥에서는 회복 없음
+    if (d.hellRules) addPopup(G.player.x, G.player.y - 112, LT('지옥 · 하트 회복 없음', 'HELL · NO HEART RECOVERY'), '#ff8a6a', 11);
+    else { G.hearts += 1; lastHUD.hearts = -1; }
+  }
   // v7.2: 제1무대 W2 클리어 — 유물 1개 실제 해금 (체험 유물 「귀신 장수의 뿔」이 영구 해금·장착으로 이어짐)
   if (!bossWave && G.wave === RELIC_UNLOCK_WAVE && st === 0) unlockRelic('horn', true);
   const soulG = Math.round((bossWave ? 5 : 2) * d.soul);
@@ -6002,7 +6276,7 @@ function boot() {
   // 타이틀 전용 BGM: 부팅 즉시 preload='auto'로 선로딩(모바일 자동재생 차단 시 첫 터치 unlock이 같은 Audio를 바로 재생)
   playBgm('bgm_title');
   requestAnimationFrame(frame);
-  window.__ISSUM = { G, AU, CHARS, STAGES, SELCFG, ETYPES, FR, IMG, ANC, FAILED, stageOf, buildWaveQueue, startRun, startWave, spawnEnemy, spawnProp, triggerFever, triggerProp, triggerMax, startSlash, bossShatter, damageEnemy, killEnemy, addRing, burst, flashScreen, toast, showChain, showMax, showCutin, clearTransientUI, isUpgradeWave, stageLabel, relicStageLabel, fitCharName, fitStagebar, openUpgrade, applyUpgrade, gameOver, syncHUD, showTitle, syncTitle, showSelect, syncSelect, selectChar, setSelStage, openHelp, closeHelp, playVoice, voiceKey, haptic, hitFlash,
+  window.__ISSUM = { G, AU, CHARS, STAGES, SELCFG, ETYPES, FR, IMG, ANC, FAILED, stageOf, buildWaveQueue, buildSpawnQueue, buildProps, getFormation, waveFormKey, spawnIntFor, bossOrbsFor, checkBossPhase, hellGaugeHalf, openIaidoRound, iaidoGeom, syncIaidoLabels, syncDiffDesc, FORMS, BOSS_FORMS, GAME_VER, IAIDO_DUR, IAIDO_RIPOSTE_DUR, startRun, startWave, spawnEnemy, spawnProp, triggerFever, triggerProp, triggerMax, startSlash, bossShatter, damageEnemy, killEnemy, addRing, burst, flashScreen, toast, showChain, showMax, showCutin, clearTransientUI, isUpgradeWave, stageLabel, relicStageLabel, fitCharName, fitStagebar, openUpgrade, applyUpgrade, gameOver, syncHUD, showTitle, syncTitle, showSelect, syncSelect, selectChar, setSelStage, openHelp, closeHelp, playVoice, voiceKey, haptic, hitFlash,
     RELICS, DIFFS, BLESSINGS, SYNERGIES, ENDINGS, ENDING_ORDER, COMBOS, hasCombo, unlockRelic, collectionCounts, nextUpgradeGoal, metaGoalHtml, fitWaveChip, syncGuideBanner, markTutorialDone, openOverwriteConfirm, closeOverwriteConfirm, SEL_STATS, BLESS_MAX, isBossWave, startIaido,
     diffDef, blessLv, hasSyn, hasRelic, chooseBless, makeBlessCards, blessCardHtml, relicCardHtml, renderBlessChips, renderHelpRows, setLang, applyLang, nfmt, lf, setNoShake, syncShakeUI, iceShatter, shieldShatter, drawIcePrism, drawGuardShield, drawStar16, preloadStage, preloadChar, PRELOAD, LOADING, essentialKeys, selPrioKeys, stageKeys, charKeys, SEL_LAYERS, warmSelectLayers, layoutSelectSprite, setSelectFrame, setDiff, openDex, renderDex, openRelicModal, renderRelicModal, toggleEquip, openEnding, closeEnding, endingToDex, iaidoSuccess, iaidoFail, iaidoEnd, iaidoDown, iaidoMove, iaidoUp, updateIaidoRing, updateIaido, hurtPlayer, checkWaveClear, save,
     DEMO_MODE, DEMO_CHARS, DEMO_STAGES, DEMO_DIFFS, DEMO_LOCK, DEMO_PRICE, demoCharLocked, demoStageLocked, demoDiffLocked, openFull, closeFull, syncDemoBadge, tryStart, fireMax, canFireMax, maxAutoSl,
