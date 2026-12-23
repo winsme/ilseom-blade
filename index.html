@@ -1537,8 +1537,27 @@ const W = 393, H = 852;
 const HUD_BOTTOM = 110;          // 상단 HUD 중 가장 아래 — ⏸(8..38 × 84..110) · ♪(355..385 × 84..110)
 const FIELD = { x0: 18, y0: HUD_BOTTOM + 8, x1: 376, y1: 712 };   // y0 = 118
 const PLAYER_H = 118;            // 주인공 스프라이트 높이(hero*_idle = 118px)
-/* 적이 필드 상단(FIELD.y0)에서 밀려나지 않으면서, 플레이어가 필드 맨 위(발 y = FIELD.y0 + PLAYER_H)에서도 그 적의 중심을 칠 수 있도록 하는 여유(top pad)
-   슬래시 판정: 중심 = top + 0.58h, 히트 반경 = 0.3h + 12 → top + 0.88h + 12 ≥ FIELD.y0 + PLAYER_H → top ≥ FIELD.y0 + 106 − 0.88h. 여유를 두고 110 − 0.88h (최소 8px), 비행형은 상하 흔들림 6px 추가 */
+/* ── v7.4.3: 공통 플레이 구역(플레이어가 실제로 닿을 수 있는 범위) ─────────────────────
+   플레이어의 조준 궤적·착지·베기(aimClamp)는 PLAY 사각형 [x0..x1] × [yTop..yBot] 안에서만 움직인다. (발 기준)
+   모든 대상 — 비석(번개석)·화약통 props · 모든 적(스폰/이동/넉백/보스) · 보스 약점 구체 — 은 반드시 이 사각형의 "판정 반경 안"에서만
+   스폰·이동해야, 플레이어가 닿지 못한 채 걸려 있어 영영 벨 수 없는 대상이 생기지 않는다.
+   (v7.4.1에서 플레이어 상단 한계를 236으로 올린 뒤 드러난 결함: 번개석이 FIELD.y0+70=188부터 스폰돼 상단 한계선 위(발 233 미만)에 걸리면
+    베기가 닿지 않았다 — 제보 "이것도 위로 못 올라가네" / "비석을 못깨는데", 스샷의 빙결 마검사 옆 번개석.) */
+const PLAY = { x0: 48, x1: 346, yTop: FIELD.y0 + PLAYER_H, yBot: FIELD.y1 - 12 };   // yTop = 236 (머리 끝 118)
+const PLAY_TOP = PLAY.yTop;                 // 236 — 플레이어 최상단 발 y (별칭)
+const PLAY_REACH_M = 10;                    // 도달 한계에서 최소한 남겨 둘 판정 여유(px)
+/* 판정 반경 r인 대상의 중심이 PLAY 사각형 밖으로 벗어날 수 있는 최대 거리(축당) — 모서리(대각선)에서도 여유 PLAY_REACH_M 유지:
+   √2·a ≤ r − M → a = (r − M)/√2.  적 h=66 → 15.4 · h=70 → 16.3 · h=100 → 22.6 · h=120 → 26.9 · 보스 h=186 → 40.9 · 약점 구체(r=28) → 12.7 */
+function playEdgeSlack(r) { return Math.max(0, r - PLAY_REACH_M) / Math.SQRT2; }
+/* 적 최상단(발 y): (1) 스프라이트 상단이 HUD 아래 +8(비행형 흔들림 6) · (2) 베기 판정 중심(e.y − 0.42h, 반경 0.3h + 12)이 PLAY_TOP에서 playEdgeSlack 안쪽
+   → e.y ≥ PLAY.yTop − a + 0.42h.  h=100→255.4 · h=120→259.5 · 비행 h=66→248.3 · h=70→249.1. 보스(h≥186)는 FIELD.y0 + h 그대로(여유 57px) */
+function enemyTopY(h, fly) { const r = 0.3 * h + 12; return Math.max(FIELD.y0 + h + 8 + (fly ? 6 : 0), PLAY.yTop - playEdgeSlack(r) + 0.42 * h); }
+/* 적 좌우 한계(발 x): 중심이 PLAY 좌우 끝에서 playEdgeSlack 안쪽 — 작은 적(h=66)만 32.6/361.4, h=70→31.7/362.3, 나머지는 기존 26/368 그대로 */
+function enemyXRange(h) { const a = playEdgeSlack(0.3 * h + 12); return [Math.max(FIELD.x0 + 8, PLAY.x0 - a), Math.min(FIELD.x1 - 8, PLAY.x1 + a)]; }
+/* 비석·화약통 스폰 최소 y(가장 위 허용 발 y): 판정 중심 = y − 0.45h, 반경 = 0.32h + 12 — 중심이 PLAY_TOP보다 8px 아래로 들어오게
+   h=68(번개석) → 274.6 · h=66(화약통) → 273.7 (여유 25px). v7.4.2까지는 188부터 스폰돼 233 미만 구간이 도달 불가였다 */
+function propTopMinY(h) { return PLAY.yTop + 0.45 * h + 8; }
+/* (v7.3~7.4.2 구식 공식 — qa_v741 등 기존 검수가 참조하므로 값은 그대로 남긴다. 게임 로직은 v7.4.3부터 enemyTopY/enemyXRange 사용) */
 const enemyTopPad = h => Math.max(8, 110 - 0.88 * h);
 
 /* ── itch.io 무료 데모 플래그 ──────────────────────────────────────
@@ -3444,12 +3463,14 @@ function startWave(n) {
 
 function spawnProp() {
   for (let tries = 0; tries < 20; tries++) {
-    const x = rand(56, FIELD.x1 - 52), y = rand(FIELD.y0 + 70, FIELD.y1 - 58);   // v7.3: 화약통·번개사 상단도 HUD 아래로
+    const type = Math.random() < 0.55 ? 'barrel' : 'stone';
+    const h = type === 'barrel' ? 66 : 68;
+    // v7.4.3: 공통 플레이 구역 — 비석·화약통 발 y는 propTopMinY(h)(=274.6/273.7)부터. 상단 한계선 위(188~233)에 걸려 벨 수 없던 구간 제거(HUD 아래 +88px도 확보)
+    const x = rand(PLAY.x0 + 8, PLAY.x1 - 22), y = rand(propTopMinY(h), FIELD.y1 - 58);
     if (dist(x, y, G.player.x, G.player.y) < 84) continue;
     if (G.props.some(p => dist(p.x, p.y, x, y) < 62)) continue;
     if (G.enemies.some(e => dist(e.x, e.y, x, y) < 48)) continue;
-    const type = Math.random() < 0.55 ? 'barrel' : 'stone';
-    G.props.push({ uid: ++uidSeq, x, y, type, img: type === 'barrel' ? 'prop_barrel' : 'prop_stone', h: type === 'barrel' ? 66 : 68, r: 16, dead: false, bob: rand(0, 6) });
+    G.props.push({ uid: ++uidSeq, x, y, type, img: type === 'barrel' ? 'prop_barrel' : 'prop_stone', h, r: 16, dead: false, bob: rand(0, 6) });
     return;
   }
 }
@@ -3474,13 +3495,13 @@ function spawnEnemy(type, pos, minion) {
   }
   else {
     const side = randi(0, 3);
-    // v7.3: 모든 스폰(특히 상단 스폰)은 스프라이트 상단이 HUD 아래(FIELD.y0 + topPad)에 오도록 y를 잡는다 — 제2무대 골렘(120px)·도깨비불(70px) 포함
-    const tpad = enemyTopPad(T.h) + (T.fly ? 6 : 0);
-    const yMin = FIELD.y0 + T.h + tpad + 8;
-    if (side === 0) { x = rand(FIELD.x0 + m, FIELD.x1 - m); y = yMin; }
-    else if (side === 1) { x = rand(FIELD.x0 + m, FIELD.x1 - m); y = FIELD.y1 - 16; }
-    else if (side === 2) { x = FIELD.x0 + m + 6; y = rand(yMin, FIELD.y1 - 24); }
-    else { x = FIELD.x1 - m - 6; y = rand(yMin, FIELD.y1 - 24); }
+    // v7.4.3: 공통 플레이 구역 — 상단 스폰은 enemyTopY (HUD 아래 + 플레이어 베기 반경 안, 여유 10px). 좌우 스폰도 enemyXRange(모서리 대각선 여유 포함), 하단(y 696)은 PLAY 안
+    const yMin = enemyTopY(T.h, T.fly);
+    const exr = enemyXRange(T.h);
+    if (side === 0) { x = rand(exr[0], exr[1]); y = yMin; }
+    else if (side === 1) { x = rand(exr[0], exr[1]); y = FIELD.y1 - 16; }
+    else if (side === 2) { x = exr[0]; y = rand(yMin, FIELD.y1 - 24); }
+    else { x = exr[1]; y = rand(yMin, FIELD.y1 - 24); }
   }
   const maxHp = boss ? T.hp : Math.max(1, Math.ceil(T.hp * D_.hp));
   const e = {
@@ -3492,6 +3513,7 @@ function spawnEnemy(type, pos, minion) {
   if (boss) {
     const nOrb = (G.wave >= 12 ? 4 : 3) + D_.orbs; e.orbs = [];
     for (let i = 0; i < nOrb; i++) e.orbs.push({ ang: i / nOrb * TAU - Math.PI / 2, dist: 62, x: 0, y: 0, broken: 0, respawn: 0, hitBy: 0 });
+    updateOrbs(e, 0);   // v7.4.3: 스폰 대기(0.8초) 중에도 (0,0)이 아닌 도달 가능한 궤도 위치에 그린다
     G.boss = e; lastHUD.boss = -1;
     sfx('bossRoar'); after(0.45, () => { if (G.scene === 'play') sfx('orbSpawn'); });
   }
@@ -3506,8 +3528,8 @@ function toDot(ev) {
   return [(ev.clientX - r.left) / r.width * W, (ev.clientY - r.top) / r.height * H];
 }
 const CANCEL_R = 24;
-/* v7.4.1: 조준 궤적·터치 입력·착지가 모두 이 하나의 클램프를 쓴다 (y 최소 = FIELD.y0 + PLAYER_H = 236 = 머리 끝 118) */
-function aimClamp(p) { return [clamp(p[0], 48, 346), clamp(p[1], FIELD.y0 + PLAYER_H, FIELD.y1 - 12)]; }
+/* v7.4.1: 조준 궤적·터치 입력·착지가 모두 이 하나의 클램프를 쓴다 (v7.4.3: 공통 플레이 구역 PLAY — x 48..346 · 발 y 236..700) */
+function aimClamp(p) { return [clamp(p[0], PLAY.x0, PLAY.x1), clamp(p[1], PLAY.yTop, PLAY.yBot)]; }
 function aimDown(ev) {
   if (G.iaido && G.iaido.phase === 'ready') { iaidoDown(ev); return; }
   if (G.scene !== 'play' || G.paused || G.player.dash) return;
@@ -4911,8 +4933,8 @@ function update(rdt) {
     if (e.frozen > 0) e.frozen -= rdt;
     if (e.stun > 0) e.stun -= rdt;
     if (e.knockX || e.knockY) { e.x += e.knockX * Math.min(1, rdt * 12); e.y += e.knockY * Math.min(1, rdt * 12); e.knockX *= 0.82; e.knockY *= 0.82; if (Math.abs(e.knockX) < 0.4) e.knockX = 0; if (Math.abs(e.knockY) < 0.4) e.knockY = 0; }
-    // v7.3: 모든 적의 스프라이트 상단이 HUD 아래로만 이동 (보스는 FIELD.y0, 일반 적은 도달 가능 여유 enemyTopPad + 비행 6)
-    e.x = clamp(e.x, FIELD.x0 + 8, FIELD.x1 - 8); e.y = clamp(e.y, e.boss ? (FIELD.y0 + e.h) : (FIELD.y0 + e.h + enemyTopPad(e.h) + (e.fly ? 6 : 0)), FIELD.y1 - 8);
+    // v7.4.3: 공통 플레이 구역 클램프 — 모든 적(보스 포함)이 플레이어 베기 반경 안(좌우·상단 여유 10px, 스프라이트 상단은 HUD 아래)에서만 스폰·이동·넉백된다
+    clampEnemyToPlay(e);
     if (e.spawnT > 0) { e.spawnT -= sdt; continue; }
     e.wob += sdt * 6;
     if (e.frozen > 0 || e.stun > 0) { updateOrbs(e, sdt); if (e.atkT > 0) e.atkT = 0; continue; }
@@ -4930,7 +4952,7 @@ function update(rdt) {
       e.atkT -= sdt;
       if (!e.atkHit && e.atkT <= 0.24) { e.atkHit = true; if (dHit < stop + 16) hurtPlayer(e); }
     }
-    if (d > stop && e.atkT <= 0) { e.x += dx / d * sp * sdt; e.y += dy / d * sp * sdt; moving = true; }
+    if (d > stop && e.atkT <= 0) { e.x += dx / d * sp * sdt; e.y += dy / d * sp * sdt; moving = true; clampEnemyToPlay(e); }   // v7.4.3: 이동 직후 재클램프 — 프레임 중 미끄러찜 0
     if (e.volatile) {
       if (d < 28) { fireSelfDestruct(e); continue; }
     } else if (dHit < stop + 8 && e.atkCd <= 0 && e.atkT <= 0) {
@@ -4953,13 +4975,19 @@ function update(rdt) {
   checkWaveClear();
   syncHUD();
 }
+function clampEnemyToPlay(e) {
+  const ex = enemyXRange(e.h);
+  e.x = clamp(e.x, ex[0], ex[1]);
+  e.y = clamp(e.y, e.boss ? (FIELD.y0 + e.h) : enemyTopY(e.h, e.fly), FIELD.y1 - 8);
+}
 function updateOrbs(b, sdt) {
   if (!b.orbs || b.dead) return;
   b.orbs.forEach(o => {
     if (o.broken) { o.respawn -= sdt; if (o.respawn <= 0) { o.broken = 0; o.hitBy = 0; if (G.scene === 'play') sfx('orbSpawn'); } }
     o.ang += sdt * 0.5;
-    o.x = b.x + Math.cos(o.ang) * o.dist;
-    o.y = (b.y - b.h * 0.52) + Math.sin(o.ang) * o.dist * 0.72;
+    // v7.4.3: 약점 구체도 공통 플레이 구역 안(PLAY 사각형 ± PLAY_REACH_M = 10px ≤ playEdgeSlack(28)=12.7)으로 클램프 — 보스가 상단·좌우 끝에 붙어도 도달 불가 약점 0 (판정 반경 28, 모서리에서도 여유 ≥13.8px)
+    o.x = clamp(b.x + Math.cos(o.ang) * o.dist, PLAY.x0 - PLAY_REACH_M, PLAY.x1 + PLAY_REACH_M);
+    o.y = clamp((b.y - b.h * 0.52) + Math.sin(o.ang) * o.dist * 0.72, PLAY.yTop - PLAY_REACH_M, PLAY.yBot + PLAY_REACH_M);
   });
 }
 function fireExplode(e) {
@@ -5959,7 +5987,8 @@ function boot() {
     RELICS, DIFFS, BLESSINGS, SYNERGIES, ENDINGS, ENDING_ORDER, COMBOS, hasCombo, unlockRelic, collectionCounts, nextUpgradeGoal, metaGoalHtml, fitWaveChip, syncGuideBanner, markTutorialDone, openOverwriteConfirm, closeOverwriteConfirm, SEL_STATS, BLESS_MAX, isBossWave, startIaido,
     diffDef, blessLv, hasSyn, hasRelic, chooseBless, makeBlessCards, blessCardHtml, relicCardHtml, renderBlessChips, renderHelpRows, setLang, applyLang, nfmt, lf, setNoShake, syncShakeUI, iceShatter, shieldShatter, drawIcePrism, drawGuardShield, drawStar16, preloadStage, preloadChar, PRELOAD, LOADING, essentialKeys, selPrioKeys, stageKeys, charKeys, SEL_LAYERS, warmSelectLayers, layoutSelectSprite, setSelectFrame, setDiff, openDex, renderDex, openRelicModal, renderRelicModal, toggleEquip, openEnding, closeEnding, endingToDex, iaidoSuccess, iaidoFail, iaidoEnd, iaidoDown, iaidoMove, iaidoUp, updateIaidoRing, updateIaido, hurtPlayer, checkWaveClear, save,
     DEMO_MODE, DEMO_CHARS, DEMO_STAGES, DEMO_DIFFS, DEMO_LOCK, DEMO_PRICE, demoCharLocked, demoStageLocked, demoDiffLocked, openFull, closeFull, syncDemoBadge, tryStart, fireMax, canFireMax, maxAutoSl,
-    RESUME_KEY, saveResume, clearResume, readResume, syncResumeBtn, resumeRun, openPause, closePause, pauseQuitToTitle, syncPauseUI, canPause, syncSelectDiffUI, enemyTopPad, PLAYER_H, FIELD };
+    RESUME_KEY, saveResume, clearResume, readResume, syncResumeBtn, resumeRun, openPause, closePause, pauseQuitToTitle, syncPauseUI, canPause, syncSelectDiffUI, enemyTopPad, PLAYER_H, FIELD,
+    PLAY, PLAY_TOP, PLAY_REACH_M, enemyTopY, enemyXRange, propTopMinY, playEdgeSlack, clampEnemyToPlay, updateOrbs };
   // 1) 1차 필수 에셋(타이틀 배경·5얼굴·선택 캐릭터 4프레임·현재 스테이지 배경/몬스터/보스/프롭)만 기다려 즉시 G.ready
   const ess = essentialKeys();
   const rest = Object.keys(ASSETS.img).filter(k => ess.indexOf(k) < 0);
