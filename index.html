@@ -3,9 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, minimum-scale=1, user-scalable=no, viewport-fit=cover">
-<meta name="color-scheme" content="light only">
-<meta name="supported-color-schemes" content="light only">
+<!-- 2026-12-23 (v7.4.2) — 일섬은 자체 다크 테마: 브라우저 자동 다크(강제 어둡게/색반전)가 덮지 않도록 dark 선언.
+     light only 는 안드로이드 Chrome 자동 다크에서 밝은 페이지로 판단돼 금빛 그라데이션 텍스트·노란 버튼·스탯 막대가 어둡게 반전됐다(『여왕』 0008095 검증 해법과 동일). -->
+<meta name="color-scheme" content="dark">
+<meta name="supported-color-schemes" content="dark">
 <meta name="darkreader-lock">
+<style>:root{color-scheme:dark !important;} html{color-scheme:dark;} html,body{background-color:#05060c;forced-color-adjust:none;} html,body,img,canvas,video,svg{forced-color-adjust:none;}</style>
 <meta name="theme-color" content="#06070f">
 <meta name="format-detection" content="telephone=no">
 <meta name="google" content="notranslate">
@@ -18,7 +21,7 @@
 
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
 html,body{height:100%;background:#05060c;overflow:hidden;touch-action:none;overscroll-behavior:none;
-  -webkit-user-select:none;user-select:none;-webkit-text-size-adjust:100%;color-scheme:light only}
+  -webkit-user-select:none;user-select:none;-webkit-text-size-adjust:100%;color-scheme:dark}
 body{font-family:'Galmuri11',monospace;-webkit-font-smoothing:none}
 #wrap{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;background:#05060c}
 #screen{position:relative;width:393px;height:852px;flex:0 0 auto;overflow:hidden;background:#06070f;
@@ -444,6 +447,12 @@ button.thelp:active{transform:translateY(1px)}
   -webkit-mask-composite:source-in;
   mask-image:linear-gradient(to right,#000 0%,#000 var(--mfade,80%),rgba(0,0,0,0) 100%),linear-gradient(to bottom,#000 0%,#000 88%,rgba(0,0,0,0) 100%);
   mask-composite:intersect}
+/* v7.4.2: 선택 화면 5캐릭 컷인·도트 레이어 — 캐릭터마다 전용 <img> 를 두고 .on(display) 만 토글한다.
+   (단일 img.src 교체는 새 그림의 로드·디코딩이 끝나기 전까지 이전 캐릭터(특히 번개무사)가 그대로 남았다) */
+#select .cutwrap img.cut-layer{display:none}
+#select .cutwrap img.cut-layer.on{display:block}
+#select .dsprite.dot-layer{display:none}
+#select .dsprite.dot-layer.on{display:block}
 /* 우측 무대 바닥의 실제 16비트 도트 캐릭터 (2× · 4프레임 호흡) */
 .sprite{position:absolute}
 #select .sprite .cone{position:absolute;left:50%;margin-left:-84px;top:-122px;width:168px;height:356px;pointer-events:none;
@@ -2097,6 +2106,13 @@ function essentialKeys() {
   (G.equipped || []).forEach(id => add('relic_' + id));
   return out;
 }
+function selPrioKeys() {
+  // v7.4.2: 선택 화면 5캐릭 idle 도트 4프레임 — 백그라운드 로딩에서 가장 먼저 받는다
+  //   (컷인 레이어·첫 프레임은 warmSelectLayers 가 레이어 img 로 직접 받는다). 실패해도 나머지 로딩에 영향 없음.
+  const out = [];
+  CHARS.forEach(c => frameKeysOf(c.hero + '_idle', out));
+  return out;
+}
 
 /* ── 오디오 (실제 오디오 BGM·보이스 + WebAudio 고급 합성 SFX) ────── */
 /* 보이스 규칙
@@ -2593,6 +2609,87 @@ function addShake(v, t) {
 
 /* ── 타이틀 v4 · 선택 v4 (스포트라이트 무대) ───────────────────── */
 let selFrameT = 0;
+/* ── v7.4.2: 선택 화면 캐릭터 레이어(컷인 5장 · 도트 5장) ──────────────────────────
+   원인: 단일 <img id="cutinImg"> · <img id="dsprite"> 의 src 를 교체하면 새 이미지가 네트워크에서 도착·디코딩되기 전까지
+   브라우저가 이전 그림(특히 첫 캐릭터 번개무사 hero1)을 그대로 그린다 — 느린 회선에서 다른 캐릭터를 고르면
+   이름·테두리·수치는 바뀌는데 큰 컷인만 번개무사로 남았다(재현 확인).
+   해결: 캐릭터마다 전용 <img> 레이어를 5장 모두 만들어 두고 .on(display) 만 동기로 토글한다.
+   각 레이어의 src 는 자기 캐릭터 것만 가리키므로 로딩·디코딩이 늦어도 다른 캐릭터가 대신 보일 수 없다.
+   SEL_GEN 은 선택 세대 번호 — 레이어 load/decode 콜백이 지금 선택과 어긋나면 폐기하는 가드로 쓴다. */
+const SEL_LAYERS = { cut: [], dot: [] };
+let SEL_GEN = 0;
+function buildSelectLayers() {
+  const cw = D.cutwrap;
+  if (cw) {
+    cw.innerHTML = '';
+    CHARS.forEach((c, i) => {
+      const cf = SELCFG[c.id] || SELCFG.bushi;
+      const im = document.createElement('img');
+      im.className = 'px cut-layer'; im.alt = ''; im.dataset.hero = c.hero; im.dataset.idx = String(i);
+      im.style.left = (-cf.over) + 'px'; im.style.height = '344px';
+      im.style.setProperty('--mfade', cf.mfade);
+      im.addEventListener('load', () => onSelectLayerLoad('cut', i));
+      if (i === G.charIdx) im.src = ASSETS.img['cutin_' + c.hero];   // 현재 캐릭터 레이어는 즉시(필수 에셋으로 이미 로딩 중) — 나머지는 G.ready 후 warmSelectLayers
+      cw.appendChild(im);
+      SEL_LAYERS.cut[i] = im;
+    });
+  }
+  const sp = D.sprite;
+  if (sp) {
+    if (D.dsprite && D.dsprite.parentNode) D.dsprite.parentNode.removeChild(D.dsprite);
+    CHARS.forEach((c, i) => {
+      const fr = frames(c.hero + '_idle');
+      const im = document.createElement('img');
+      im.className = 'dsprite px dot-layer'; im.alt = ''; im.dataset.hero = c.hero; im.dataset.idx = String(i);
+      im.addEventListener('load', () => onSelectLayerLoad('dot', i));
+      if (i === G.charIdx) im.src = ASSETS.img[fr ? fr[0] : (c.hero + '_idle_1')];
+      sp.insertBefore(im, D.spk1 || null);
+      SEL_LAYERS.dot[i] = im;
+    });
+  }
+  SEL_GEN++;
+}
+function warmSelectLayers() {
+  // G.ready 뒤 호출: 다른 4캐릭의 컷인 레이어·idle 도트 레이어에 src 를 달아 최우선으로 받는다.
+  //   (G.ready 전에 달면 느린 회선에서 필수 에셋 대역폭을 뺏으므로 반드시 준비 완료 뒤에)
+  CHARS.forEach((c, i) => {
+    const cut = SEL_LAYERS.cut[i];
+    if (cut && !cut.getAttribute('src') && ASSETS.img['cutin_' + c.hero]) cut.src = ASSETS.img['cutin_' + c.hero];
+    const dot = SEL_LAYERS.dot[i], fr = frames(c.hero + '_idle');
+    if (dot && fr && !dot.getAttribute('src')) dot.src = ASSETS.img[fr[0]];
+    if (fr) fr.slice(1).forEach(decodeKey);   // 나머지 idle 프레임(2~4)은 loadKey 로 미리 받아 캐시
+  });
+}
+function onSelectLayerLoad(kind, i) {
+  // 레이어 그림이 막 도착·디코딩됐을 때: 지금 선택 중인 캐릭터(i === G.charIdx)의 레이어이고 화면이 아직 선택·타이틀일 때만
+  //   naturalWidth 기반 레이아웃(프레임 폭·도트 크기)을 다시 맞춘다. 선택 그림 자체는 이미 레이어 토글로 끝나 있다.
+  const im = kind === 'cut' ? SEL_LAYERS.cut[i] : SEL_LAYERS.dot[i];
+  if (!im) return;
+  const gen = SEL_GEN;
+  const apply = () => {
+    if (gen !== SEL_GEN) return;                     // 그 사이 선택 세대가 넘어가면 늦게 온 디코딩 콜백은 폐기
+    if (i !== G.charIdx) return;                     // 다른 캐릭터 레이어는 현재 선택 UI 를 건드리지 않는다
+    if (G.scene !== 'select' && G.scene !== 'title') return;
+    if (kind === 'cut') syncSelect(); else layoutSelectSprite();
+  };
+  try { if (im.decode) { const p = im.decode(); if (p && p.then) p.then(apply, () => {}); } } catch (e) {}
+  apply();
+}
+function layoutSelectSprite() {
+  // 2× 스포트라이트 도트 캐릭터 — 선택 캐릭터의 레이어 하나만 .on(나머지는 display:none)
+  const c = G.char;
+  const fr1 = frames(c.hero + '_idle'); const k1 = fr1 ? fr1[0] : null; const im1 = k1 ? IMG[k1] : null;
+  const cur = SEL_LAYERS.dot[G.charIdx];
+  const w1 = (im1 && im1.naturalWidth) ? im1.naturalWidth : ((cur && cur.naturalWidth) || 91), h1 = 118;
+  D.sprite.style.left = (392 - w1 * 2) + 'px'; D.sprite.style.top = (396 - h1 * 2) + 'px';
+  D.sprite.style.width = (w1 * 2) + 'px'; D.sprite.style.height = (h1 * 2) + 'px';
+  CHARS.forEach((cc, i) => {
+    const l = SEL_LAYERS.dot[i]; if (!l) return;
+    if (i === G.charIdx) { l.classList.add('on'); l.id = 'dsprite'; l.style.height = (h1 * 2) + 'px'; D.dsprite = l; }
+    else { l.classList.remove('on'); if (l.id === 'dsprite') l.removeAttribute('id'); }
+  });
+  D.spk2.style.left = (w1 * 2) + 'px';
+}
 function buildTitle() {
   const tbSrc = ASSETS.img.title_bg_dots || ASSETS.img.bg_arena;
   if (D.titleBg.getAttribute('src') !== tbSrc) D.titleBg.src = tbSrc;   // v7.1: HTML에 내장된 data URI면 그대로 둔다(첫 페인트 즉시 일러스트 표시)
@@ -2639,6 +2736,7 @@ function buildTitle() {
   D.iaPopB2.innerHTML = v5icon('bolt', 14, 18, '#ffe14a', 'pxi');
   D.dexTrophy.innerHTML = v5icon('trophy', 16, 16, '#ffe14a', 'pxi ic');
   D.evTopIcon.innerHTML = v5icon('trophy', 13, 13, '#ffe14a', 'pxi ic');
+  buildSelectLayers();   // v7.4.2: 선택 화면 5캐릭 컷인·도트 레이어(캐릭터별 전용 img)
   syncTitle();
 }
 function dragArrowSvg() {
@@ -2852,34 +2950,43 @@ function setLang(l) {
   applyLang();
   try { sfx('ui'); } catch (e) {}
 }
-function setSelectFrame(f) {
-  const fr = frames(G.char.hero + '_idle'); if (!fr) return;
-  const u = ASSETS.img[fr[((f % fr.length) + fr.length) % fr.length]];
-  if (u && D.dsprite.getAttribute('src') !== u) D.dsprite.src = u;
+function setSelectFrame(f, force) {
+  // 활성 도트 레이어(선택 캐릭터 전용 img)의 idle 4프레임만 순환 — 레이어가 캐릭터별로 분리돼 있어 다른 캐릭터가 섞일 수 없다
+  const c = CHARS[G.charIdx]; const fr = frames(c.hero + '_idle'); if (!fr) return;
+  const k = fr[((f % fr.length) + fr.length) % fr.length];
+  const u = ASSETS.img[k];
+  const layer = SEL_LAYERS.dot[G.charIdx]; if (!layer || !u) return;
+  const cur = layer.getAttribute('src');
+  // 아직 도착하지 않은 프레임으로 바꾸면 레이어가 빈 그림이 된다 → 그동안은 같은 캐릭터의 현재 프레임을 유지(다른 캐릭터는 원천 불가)
+  if (!cur) { layer.src = u; return; }
+  if (cur === u || !IMG[k]) return;
+  layer.src = u;
 }
 function syncSelect() {
   const c = G.char, cf = SELCFG[c.id] || SELCFG.bushi;
   const st = G.selStage, S = STAGES[st], dlock = demoStageLocked(st), locked = st > G.unlock || dlock;
+  SEL_GEN++;   // 선택 세대 — 이전 선택의 비동기 레이어 콜백 폐기용
   D.select.style.setProperty('--acc', cf.acc);
   D.select.style.setProperty('--acc2', cf.acc2);
   D.select.style.setProperty('--glow', cf.glow);
   D.selBg.src = ASSETS.img[S.bg];
   // 확정 컷인: 누끼 그대로 + 오른쪽·아래 페더 마스크 (캐릭터별 넘침·페더)
-  const cutKey = 'cutin_' + c.hero, cutIm = IMG[cutKey];
-  const cutW = (cutIm && cutIm.naturalWidth) ? cutIm.naturalWidth : 244, cutH = 330;   // v7.1: 프레임 높이 330 — 이름 행(top 398)과 16px 깔끔한 여백(아래 14px는 페더 투명 구간)
+  //   v7.4.2: 단일 img.src 교체 대신 캐릭터별 레이어 5장 중 선택 캐릭터 하나만 .on — 이전 캐릭터 그림이 남지 않는다
+  const cutKey = 'cutin_' + c.hero, cutIm = IMG[cutKey], cutLayer = SEL_LAYERS.cut[G.charIdx];
+  const cutW = (cutIm && cutIm.naturalWidth) ? cutIm.naturalWidth : ((cutLayer && cutLayer.naturalWidth) || 244), cutH = 330;   // v7.1: 프레임 높이 330 — 이름 행(top 398)과 16px 깔끔한 여백(아래 14px는 페더 투명 구간)
   D.cutwrap.style.left = '0px'; D.cutwrap.style.top = '52px';
   D.cutwrap.style.width = (cutW - cf.over) + 'px'; D.cutwrap.style.height = cutH + 'px';
-  if (D.cutinImg.getAttribute('src') !== ASSETS.img[cutKey]) D.cutinImg.src = ASSETS.img[cutKey];
-  D.cutinImg.style.left = (-cf.over) + 'px'; D.cutinImg.style.width = cutW + 'px'; D.cutinImg.style.height = '344px';
-  D.cutinImg.style.setProperty('--mfade', cf.mfade);
+  CHARS.forEach((cc, i) => {
+    const l = SEL_LAYERS.cut[i]; if (!l) return;
+    if (i === G.charIdx) {
+      if (!l.getAttribute('src') && ASSETS.img[cutKey]) l.src = ASSETS.img[cutKey];
+      l.classList.add('on'); l.id = 'cutinImg'; l.style.width = cutW + 'px'; D.cutinImg = l;
+    }
+    else { l.classList.remove('on'); if (l.id === 'cutinImg') l.removeAttribute('id'); }
+  });
   // 2× 스포트라이트 도트 캐릭터 (1프레임 기준 박스 · 오른쪽·아래 정렬 → 4프레임 호흡은 setSelectFrame)
-  const fr1 = frames(c.hero + '_idle'); const k1 = fr1 ? fr1[0] : null; const im1 = k1 ? IMG[k1] : null;
-  const w1 = (im1 && im1.naturalWidth) ? im1.naturalWidth : 91, h1 = (im1 && im1.naturalHeight) ? im1.naturalHeight : 118;
-  D.sprite.style.left = (392 - w1 * 2) + 'px'; D.sprite.style.top = (396 - h1 * 2) + 'px';
-  D.sprite.style.width = (w1 * 2) + 'px'; D.sprite.style.height = (h1 * 2) + 'px';
-  D.dsprite.style.height = (h1 * 2) + 'px';
-  D.spk2.style.left = (w1 * 2) + 'px';
-  setSelectFrame(Math.floor(G.t / 0.22));
+  layoutSelectSprite();
+  setSelectFrame(Math.floor(G.t / 0.22), true);
   // 이름 · 특성 · MAX 필살기 · 스킬 한 줄 (전부 상자 없는 타이포)
   const cn = lf(c, 'name'), mn = lf(c, 'maxName'), skn = lf(c, 'skill'), sk2 = lf(cf, 'skill2');
   D.cnSh.textContent = cn; D.cnOut.textContent = cn; D.cnRim.textContent = cn; D.cnFill.textContent = cn;
@@ -5850,7 +5957,7 @@ function boot() {
   requestAnimationFrame(frame);
   window.__ISSUM = { G, AU, CHARS, STAGES, SELCFG, ETYPES, FR, IMG, ANC, FAILED, stageOf, buildWaveQueue, startRun, startWave, spawnEnemy, spawnProp, triggerFever, triggerProp, triggerMax, startSlash, bossShatter, damageEnemy, killEnemy, addRing, burst, flashScreen, toast, showChain, showMax, showCutin, clearTransientUI, isUpgradeWave, stageLabel, relicStageLabel, fitCharName, fitStagebar, openUpgrade, applyUpgrade, gameOver, syncHUD, showTitle, syncTitle, showSelect, syncSelect, selectChar, setSelStage, openHelp, closeHelp, playVoice, voiceKey, haptic, hitFlash,
     RELICS, DIFFS, BLESSINGS, SYNERGIES, ENDINGS, ENDING_ORDER, COMBOS, hasCombo, unlockRelic, collectionCounts, nextUpgradeGoal, metaGoalHtml, fitWaveChip, syncGuideBanner, markTutorialDone, openOverwriteConfirm, closeOverwriteConfirm, SEL_STATS, BLESS_MAX, isBossWave, startIaido,
-    diffDef, blessLv, hasSyn, hasRelic, chooseBless, makeBlessCards, blessCardHtml, relicCardHtml, renderBlessChips, renderHelpRows, setLang, applyLang, nfmt, lf, setNoShake, syncShakeUI, iceShatter, shieldShatter, drawIcePrism, drawGuardShield, drawStar16, preloadStage, preloadChar, PRELOAD, LOADING, essentialKeys, stageKeys, charKeys, setDiff, openDex, renderDex, openRelicModal, renderRelicModal, toggleEquip, openEnding, closeEnding, endingToDex, iaidoSuccess, iaidoFail, iaidoEnd, iaidoDown, iaidoMove, iaidoUp, updateIaidoRing, updateIaido, hurtPlayer, checkWaveClear, save,
+    diffDef, blessLv, hasSyn, hasRelic, chooseBless, makeBlessCards, blessCardHtml, relicCardHtml, renderBlessChips, renderHelpRows, setLang, applyLang, nfmt, lf, setNoShake, syncShakeUI, iceShatter, shieldShatter, drawIcePrism, drawGuardShield, drawStar16, preloadStage, preloadChar, PRELOAD, LOADING, essentialKeys, selPrioKeys, stageKeys, charKeys, SEL_LAYERS, warmSelectLayers, layoutSelectSprite, setSelectFrame, setDiff, openDex, renderDex, openRelicModal, renderRelicModal, toggleEquip, openEnding, closeEnding, endingToDex, iaidoSuccess, iaidoFail, iaidoEnd, iaidoDown, iaidoMove, iaidoUp, updateIaidoRing, updateIaido, hurtPlayer, checkWaveClear, save,
     DEMO_MODE, DEMO_CHARS, DEMO_STAGES, DEMO_DIFFS, DEMO_LOCK, DEMO_PRICE, demoCharLocked, demoStageLocked, demoDiffLocked, openFull, closeFull, syncDemoBadge, tryStart, fireMax, canFireMax, maxAutoSl,
     RESUME_KEY, saveResume, clearResume, readResume, syncResumeBtn, resumeRun, openPause, closePause, pauseQuitToTitle, syncPauseUI, canPause, syncSelectDiffUI, enemyTopPad, PLAYER_H, FIELD };
   // 1) 1차 필수 에셋(타이틀 배경·5얼굴·선택 캐릭터 4프레임·현재 스테이지 배경/몬스터/보스/프롭)만 기다려 즉시 G.ready
@@ -5861,8 +5968,11 @@ function boot() {
     if (D.bootLoad) D.bootLoad.classList.add('hidden');   // v7.1: 필수 에셋 준비 완료 → 로딩 표시 숨김
     PRELOAD.stage = -1; preloadStage(G.selStage);
     if (G.scene === 'select') syncSelect();
-    // 2) 나머지 스테이지·엔딩·다른 캐릭터 등 100여 장은 백그라운드에서 계속 로딩(완료 순서와 무관하게 안전)
-    rest.forEach(k => { loadKey(k); });
+    // 2) 선택 화면의 다른 4캐릭 컷인·idle 도트(선택 즉시 전환용)를 최우선으로, 나머지 스테이지·엔딩·다른 캐릭터 프레임은 그 뒤에 백그라운드 로딩
+    warmSelectLayers();
+    const prio = selPrioKeys().filter(k => ess.indexOf(k) < 0);
+    prio.forEach(k => { loadKey(k); });
+    rest.forEach(k => { if (prio.indexOf(k) < 0) loadKey(k); });
     if (G.pendingStart >= 0) { const i = G.pendingStart; G.pendingStart = -1; startRun(i, G.selStage); }
   });
 }
