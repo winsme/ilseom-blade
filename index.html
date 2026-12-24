@@ -1602,7 +1602,7 @@ const ASSETS = {"base":"","img":{"boss_abyss_attack_1":"assets/img/f_boss_abyss_
    © 2026 흑풍동자(wins1983). All rights reserved.  100% 오리지널
    ══════════════════════════════════════════════════════════════════ */
 const W = 393, H = 852;
-const GAME_VER = '7.6.0';   // v7.6.0: 4차 검수 10건 — 도감 스포일러 차단 · 배너 정리 · HUD 뒤 적 윤곽 · 보스 약점 규칙/피드백 · 체력 축복 문구 · MAX 키 이름 · 새로고침 유지 · 강화 초기화 · 도움말 · 발도 선 길이
+const GAME_VER = '7.6.1';   // v7.6.1: 축복 카드 요약줄·등급·이름이 카드 폭(104px)을 넘어 잘리던 곳 수정(체력 강화 KO·지옥, 화염 Lv.2 KO·EN, EN 조합 카드) + 자동 축소 안전망
 /* v7.4.1: HUD 안전 영역 — 맨 위 HUD 블록(점수·로고·체력·일섬 게이지/MAX 키·WAVE 칩·⏸/♪)의 맨 아래(⏸·♪ bottom 110) + 8px 여유 = 118 을 "필드 상단"으로 통일한다.
    · 플레이어 궤적·착지는 발 y ≥ FIELD.y0 + PLAYER_H (=236) → 머리 끝 118 = 상단 HUD 아래 8px. (v7.4는 상단 보스바 하단 182 기준 186 → 발 304 여서 투기장 위쪽 바닥이 통째로 막혔다: "지금 캐릭터 있는 위치에서 더 위로 선택이 안 된다" 제보)
    · 적 스프라이트 상단(enemyTopPad 포함)도 FIELD.y0 아래로만 그려져 상단 HUD를 가리지 않고, 플레이어와 같은 68px 위로 올라와 접촉·공격이 그대로 닿는다.
@@ -1774,7 +1774,7 @@ const RELICS = [
 const BLESS_MAX = 6, BLESS_TIME = 12;
 const BLESSINGS = [
   { id: 'flame', name: '화염 검기', rar: '화염 축복', edge: '#ff8a3c', cls: 'c1', icon: 'flameS', icoCol: '#ff8a3c', img: 'bless_flame',
-    desc: '궤적이 불길로 타올라<br>닿은 적을 태우고<br>주변에 화염 피해', en: { name: 'Flame Slash', rar: 'Flame', desc: 'Your trail erupts in<br>flame, burning foes<br>and nearby enemies', stat: 'Ignite · Range +25%', stat2: 'Ignite · Range +45% +1' }, stat: '점화 · 범위 +25%', stat2: '점화 · 범위 +45% · 피해 +1', chip: ['#ff8a3c', 'rgba(255,170,50,.9)'] },
+    desc: '궤적이 불길로 타올라<br>닿은 적을 태우고<br>주변에 화염 피해', en: { name: 'Flame Slash', rar: 'Flame', desc: 'Your trail erupts in<br>flame, burning foes<br>and nearby enemies', stat: 'Ignite · Range +25%', stat2: 'Ignite · Range+45%+1' }, stat: '점화 · 범위 +25%', stat2: '점화·범위+45%·피해+1', chip: ['#ff8a3c', 'rgba(255,170,50,.9)'] },
   { id: 'chain', name: '연쇄 뇌격', rar: '번개 축복', edge: '#5fe2ff', cls: 'c2', icon: 'bolt', icoCol: '#5fe2ff', img: 'bless_chain',
     desc: '적을 베면 번개가 튀어<br>인근 적 2명을 꺾어<br>연쇄 피해를 준다', en: { name: 'Chain Lightning', rar: 'Thunder', desc: 'Struck foes spark<br>lightning to 2 near<br>foes for chain damage', stat: 'Chain 2 · 60% dmg', stat2: 'Chain 3 · 80% dmg' }, stat: '연쇄 2명 · 60%', stat2: '연쇄 3명 · 80%', chip: ['#5fe2ff', 'rgba(90,210,255,.8)'] },
   { id: 'frost', name: '빙결 파동', rar: '냉기 축복', edge: '#5fd0f0', cls: 'cf', icon: 'gem', icoCol: '#9fefff', img: 'bless_frost',
@@ -1782,18 +1782,18 @@ const BLESSINGS = [
   { id: 'wind', name: '질풍', rar: '바람 축복', edge: '#7dff8e', cls: 'cg', icon: 'swirl', icoCol: '#7dff8e', img: 'bless_wind',
     desc: '발끝이 바람처럼<br>가벼워져 일섬 속도와<br>궤적 길이가 는다', en: { name: 'Gale', rar: 'Wind', desc: 'Light as the wind:<br>flash speed and<br>trail length rise', stat: 'Spd +15% · Trail +12%', stat2: 'Spd +30% · Trail +24%' }, stat: '속도+15% · 궤적+12%', stat2: '속도+30% · 궤적+24%', chip: ['#7dff8e', 'rgba(120,255,150,.7)'] },
   { id: 'heart', name: '체력 강화', rar: '수호 축복', edge: '#ff6a6a', cls: 'ch', icon: 'heart', icoCol: '#ff5a5a', img: 'bless_heart',
-    desc: '최대 체력 +1 — 늘어난 만큼<br>현재 체력도 한 칸<br>회복한다', en: { name: 'Vitality', rar: 'Guardian', desc: 'Max HP +1 —<br>current HP also<br>heals one heart', stat: 'Max +1 · Heal +1', stat2: 'Max +1 · Heal +1' }, stat: '최대 +1 · 현재 +1 회복', stat2: '최대 +1 · 현재 +1 회복', chip: ['#ff6a6a', 'rgba(255,100,100,.7)'] },
+    desc: '최대 체력 +1 — 늘어난 만큼<br>현재 체력도 한 칸<br>회복한다', en: { name: 'Vitality', rar: 'Guardian', desc: 'Max HP +1 —<br>current HP also<br>heals one heart', stat: 'Max HP +1 · Heal +1', stat2: 'Max HP +1 · Heal +1' }, stat: '최대 +1 · 현재 +1 회복', stat2: '최대 +1 · 현재 +1 회복', chip: ['#ff6a6a', 'rgba(255,100,100,.7)'] },
   { id: 'focus', name: '심안', rar: '집중 축복', edge: '#b06cff', cls: 'cz', icon: 'star', icoCol: '#b06cff', img: 'bless_focus',
     desc: '적의 흐름이 천천히 보여<br>3연쇄 이상 베면<br>게이지가 더 빨리 찬다', en: { name: "Mind's Eye", rar: 'Focus', desc: 'See the flow;<br>slash 3+ in a chain<br>to charge faster', stat: 'Gauge charge +20%', stat2: 'Gauge charge +40%' }, stat: '게이지 충전 +20%', stat2: '게이지 충전 +40%', chip: ['#b06cff', 'rgba(170,110,255,.8)'] },
 ];
 /* ── v7.2: 조합형 카드 4종 (W3부터 등장 — 빌드가 갈리기 시작) ─────────────── */
 const COMBOS = [
   { id: 'chainjump', name: '연쇄 번개', rar: '조합 · 번개', cls: 'km', icon: 'bolt', icoCol: '#6fe8ff', img: 'combo_chainjump', edge: '#6fe8ff',
-    desc: '3연쇄 이상 베면<br>번개가 튀어 주변 적을<br>친다', en: { name: 'Chain Arc', rar: 'COMBO · Thunder', desc: 'Slash 3+ at once:<br>lightning leaps to<br>nearby foes', stat: 'Chain 3+ → arc ×2' }, stat: '3연쇄 시 주변 2명 감전', chip: ['#6fe8ff', 'rgba(90,220,255,.85)'] },
+    desc: '3연쇄 이상 베면<br>번개가 튀어 주변 적을<br>친다', en: { name: 'Chain Arc', rar: 'COMBO · Storm', desc: 'Slash 3+ at once:<br>lightning leaps to<br>nearby foes', stat: 'Chain 3+ → arc ×2' }, stat: '3연쇄 시 주변 2명 감전', chip: ['#6fe8ff', 'rgba(90,220,255,.85)'] },
   { id: 'afterslash', name: '잔상 검기', rar: '조합 · 검기', cls: 'ka', icon: 'spark', icoCol: '#9fe8ff', img: 'combo_afterslash', edge: '#9fe8ff',
-    desc: '착지 지점에 검기 잔상이<br>남아 닿은 적을<br>벤다', en: { name: 'Afterimage Blade', rar: 'COMBO · Blade', desc: 'Your landing leaves<br>a blade afterimage<br>that cuts foes', stat: 'Landing zone · 1 dmg' }, stat: '착지점 잔상 · 1 피해', chip: ['#9fe8ff', 'rgba(120,225,255,.85)'] },
+    desc: '착지 지점에 검기 잔상이<br>남아 닿은 적을<br>벤다', en: { name: 'Afterimage Cut', rar: 'COMBO · Blade', desc: 'Your landing leaves<br>a blade afterimage<br>that cuts foes', stat: 'Landing zone · 1 dmg' }, stat: '착지점 잔상 · 1 피해', chip: ['#9fe8ff', 'rgba(120,225,255,.85)'] },
   { id: 'pierceup', name: '관통 연참', rar: '조합 · 관통', cls: 'kp', icon: 'star', icoCol: '#ffd24a', img: 'combo_pierceup', edge: '#ffd24a',
-    desc: '궤적이 적을 관통할수록<br>다음 베기 공격력이<br>오른다', en: { name: 'Piercing Momentum', rar: 'COMBO · Pierce', desc: 'Each extra foe pierced<br>raises your next<br>slash damage', stat: 'Next slash +1 per hit' }, stat: '2킬+ → 다음 베기 +1', chip: ['#ffd24a', 'rgba(255,200,60,.9)'] },
+    desc: '궤적이 적을 관통할수록<br>다음 베기 공격력이<br>오른다', en: { name: 'Piercing Flurry', rar: 'COMBO · Pierce', desc: 'Each extra foe pierced<br>raises your next<br>slash damage', stat: 'Next slash +1 per hit' }, stat: '2킬+ → 다음 베기 +1', chip: ['#ffd24a', 'rgba(255,200,60,.9)'] },
   { id: 'maxheal', name: '필살 회복', rar: '조합 · 회복', cls: 'kh', icon: 'heart', icoCol: '#ff9a4a', img: 'combo_maxheal', edge: '#ff9a4a',
     desc: 'MAX 게이지를 소모하면<br>체력 1칸을<br>회복한다', en: { name: 'Finisher Mend', rar: 'COMBO · Heal', desc: 'Spending your MAX<br>gauge restores<br>1 heart', stat: 'MAX use → heal 1' }, stat: 'MAX 발동 시 하트 +1', chip: ['#ff9a4a', 'rgba(255,140,70,.85)'] },
 ];
@@ -5085,8 +5085,27 @@ function blessCardHtml(c, i) {
     '<div class="bm-rar">' + v5icon(b.icon, iw, ih, b.icoCol) + '<span>' + lf(b, 'rar') + (isUp ? ' · Lv.2' : '') + '</span></div>' +
     '<div class="bm-nm">' + lf(b, 'name') + '</div><div class="bm-div"></div>' +
     '<div class="bm-desc">' + (hellHeart ? LT('지옥 — 최대 하트 1칸만 늘고<br>잃은 체력은<br>회복하지 않는다', 'HELL — Max hearts +1 only;<br>lost hearts are<br>not restored') : lf(b, 'desc')) + '</div>' +
-    '<div class="bm-stat">' + v5icon(b.icon, iw, ih, b.icoCol) + '<span>' + (hellHeart ? LT('최대 체력 +1 · 회복 없음(지옥)', 'Max HP +1 · No heal (Hell)') : (b.id === 'heart' ? LT('최대 체력 +1 · 현재 체력 +1 회복', 'Max HP +1 · Heal +1') : lf(b, isUp ? 'stat2' : 'stat'))) + '</span></div>' +
+    '<div class="bm-stat">' + v5icon(b.icon, iw, ih, b.icoCol) + '<span>' + (hellHeart ? LT('최대+1 · 회복 없음(지옥)', 'Max +1 · No heal (Hell)') : lf(b, isUp ? 'stat2' : 'stat')) + '</span></div>' +
     '<div class="bm-pick">' + (isUp ? LT('강화', 'UPGRADE') : LT('선택', 'PICK')) + '</div></button></div>';
+}
+function fitBlessCardText() {
+  // v7.6.1: 축복 카드 안쪽 폭(118 - 좌우 패딩 7×2 = 104px)을 넘는 줄(요약줄 .bm-stat · 등급 .bm-rar · 이름 .bm-nm)을
+  // 0.5px씩 줄여 자동으로 맞춘다 — 글자 잘림·카드 밖 삐져나옴 방지. (시너지 2줄 이름 .bm-nm.big 는 대상 아님)
+  const cards = D.upCards ? D.upCards.querySelectorAll('.bm-card') : [];
+  cards.forEach(card => {
+    const cs = getComputedStyle(card);
+    const maxW = card.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
+    card.querySelectorAll('.bm-stat, .bm-rar, .bm-nm:not(.big)').forEach(el => {
+      el.style.fontSize = '';
+      let guard = 0;
+      const over = () => el.scrollWidth > el.clientWidth + 0.5 || el.getBoundingClientRect().width > maxW + 0.5;
+      while (over() && guard++ < 16) {
+        const cur = parseFloat(getComputedStyle(el).fontSize) || 8;
+        if (cur <= 5.5) break;
+        el.style.fontSize = Math.max(5.5, cur - 0.5) + 'px';
+      }
+    });
+  });
 }
 function openUpgrade() {
   G.paused = true;
@@ -5108,6 +5127,7 @@ function openUpgrade() {
   D.bmTimerVal.textContent = '∞';
   D.bmTimerBar.style.width = '100%';
   D.upgradeModal.classList.remove('hidden');
+  fitBlessCardText();   // v7.6.1: 모달을 보인 뒤(레이아웃 산출 뒤) 요약줄·등급·이름이 카드 안(104px)을 넘으면 글자를 단계적으로 줄인다
   clearInterval(G.blessTimer); G.blessTimer = null;
 }
 function chooseBless(i) {
@@ -6480,7 +6500,7 @@ function boot() {
   // 타이틀 전용 BGM: 부팅 즉시 preload='auto'로 선로딩(모바일 자동재생 차단 시 첫 터치 unlock이 같은 Audio를 바로 재생)
   playBgm('bgm_title');
   requestAnimationFrame(frame);
-  window.__ISSUM = { G, AU, CHARS, STAGES, SELCFG, ETYPES, FR, IMG, ANC, FAILED, stageOf, buildWaveQueue, buildSpawnQueue, buildProps, getFormation, waveFormKey, spawnIntFor, bossOrbsFor, checkBossPhase, hellGaugeHalf, openIaidoRound, iaidoGeom, syncIaidoLabels, syncDiffDesc, FORMS, BOSS_FORMS, GAME_VER, IAIDO_DUR, IAIDO_RIPOSTE_DUR, startRun, startWave, spawnEnemy, spawnProp, triggerFever, triggerProp, triggerMax, startSlash, bossShatter, damageEnemy, killEnemy, addRing, burst, flashScreen, toast, showChain, showMax, showCutin, clearTransientUI, isUpgradeWave, stageLabel, relicStageLabel, fitCharName, fitStagebar, openUpgrade, applyUpgrade, gameOver, syncHUD, showTitle, syncTitle, showSelect, syncSelect, selectChar, setSelStage, openHelp, closeHelp, playVoice, voiceKey, haptic, hitFlash,
+  window.__ISSUM = { G, AU, CHARS, STAGES, SELCFG, ETYPES, FR, IMG, ANC, FAILED, stageOf, buildWaveQueue, buildSpawnQueue, buildProps, getFormation, waveFormKey, spawnIntFor, bossOrbsFor, checkBossPhase, hellGaugeHalf, openIaidoRound, iaidoGeom, syncIaidoLabels, syncDiffDesc, FORMS, BOSS_FORMS, GAME_VER, IAIDO_DUR, IAIDO_RIPOSTE_DUR, startRun, startWave, spawnEnemy, spawnProp, triggerFever, triggerProp, triggerMax, startSlash, bossShatter, damageEnemy, killEnemy, addRing, burst, flashScreen, toast, showChain, showMax, showCutin, clearTransientUI, isUpgradeWave, stageLabel, relicStageLabel, fitCharName, fitStagebar, fitBlessCardText, openUpgrade, applyUpgrade, gameOver, syncHUD, showTitle, syncTitle, showSelect, syncSelect, selectChar, setSelStage, openHelp, closeHelp, playVoice, voiceKey, haptic, hitFlash,
     RELICS, DIFFS, BLESSINGS, SYNERGIES, ENDINGS, ENDING_ORDER, COMBOS, hasCombo, unlockRelic, collectionCounts, nextUpgradeGoal, metaGoalHtml, fitWaveChip, syncGuideBanner, markTutorialDone, openOverwriteConfirm, closeOverwriteConfirm, SEL_STATS, BLESS_MAX, isBossWave, startIaido,
     diffDef, blessLv, hasSyn, hasRelic, chooseBless, makeBlessCards, blessCardHtml, relicCardHtml, renderBlessChips, renderHelpRows, setLang, applyLang, nfmt, lf, setNoShake, syncShakeUI, iceShatter, shieldShatter, drawIcePrism, drawGuardShield, drawStar16, preloadStage, preloadChar, PRELOAD, LOADING, essentialKeys, selPrioKeys, stageKeys, charKeys, SEL_LAYERS, warmSelectLayers, layoutSelectSprite, setSelectFrame, setDiff, openDex, renderDex, openRelicModal, renderRelicModal, toggleEquip, openEnding, closeEnding, endingToDex, iaidoSuccess, iaidoFail, iaidoEnd, iaidoDown, iaidoMove, iaidoUp, updateIaidoRing, updateIaido, hurtPlayer, checkWaveClear, save,
     DEMO_MODE, DEMO_CHARS, DEMO_STAGES, DEMO_DIFFS, DEMO_LOCK, DEMO_PRICE, demoCharLocked, demoStageLocked, demoDiffLocked, openFull, closeFull, syncDemoBadge, tryStart, fireMax, canFireMax, maxAutoSl,
