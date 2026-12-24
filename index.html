@@ -1536,7 +1536,7 @@ button.dextab.on{background:linear-gradient(180deg,#3a2b10,#1c1206);box-shadow:i
   <div id="fullModal" class="modal hidden">
     <div class="mbox fullbox">
       <div class="fhrow"><span class="lk" id="fullLockIcon"></span><span id="fullTitle">FULL VERSION</span></div>
-      <div class="fpwrap"><span id="fullPrice">$1.99 on itch.io</span></div>
+      <div class="fpwrap"><span id="fullPrice">$1.49 on itch.io (25% off)</span></div>
       <div id="fullWhy">This item is locked in the demo.</div>
       <div id="fullLead">Unlock the complete game:</div>
       <ul id="fullList"></ul>
@@ -1603,7 +1603,7 @@ const ASSETS = {"base":"","img":{"boss_abyss_attack_1":"assets/img/f_boss_abyss_
    © 2026 흑풍동자(wins1983). All rights reserved.  100% 오리지널
    ══════════════════════════════════════════════════════════════════ */
 const W = 393, H = 852;
-const GAME_VER = '7.6.1';   // v7.6.1: 축복 카드 요약줄·등급·이름이 카드 폭(104px)을 넘어 잘리던 곳 수정(체력 강화 KO·지옥, 화염 Lv.2 KO·EN, EN 조합 카드) + 자동 축소 안전망
+const GAME_VER = '7.6.2';   // v7.6.2: EN 모드 한글 잔존 정리(축복 모달 헤더가 언어 전환에 따라 즉시 영문으로) + 데모 잠금 안내 가격을 Winter Sale 실제가 $1.49(25% off)로 정합
 /* v7.4.1: HUD 안전 영역 — 맨 위 HUD 블록(점수·로고·체력·일섬 게이지/MAX 키·WAVE 칩·⏸/♪)의 맨 아래(⏸·♪ bottom 110) + 8px 여유 = 118 을 "필드 상단"으로 통일한다.
    · 플레이어 궤적·착지는 발 y ≥ FIELD.y0 + PLAYER_H (=236) → 머리 끝 118 = 상단 HUD 아래 8px. (v7.4는 상단 보스바 하단 182 기준 186 → 발 304 여서 투기장 위쪽 바닥이 통째로 막혔다: "지금 캐릭터 있는 위치에서 더 위로 선택이 안 된다" 제보)
    · 적 스프라이트 상단(enemyTopPad 포함)도 FIELD.y0 아래로만 그려져 상단 HUD를 가리지 않고, 플레이어와 같은 68px 위로 올라와 접촉·공격이 그대로 닿는다.
@@ -1643,7 +1643,7 @@ const DEMO_CHARS = 2;                  // 번개 무사(bushi) · 홍련 검희(
 const DEMO_STAGES = 2;                 // 스테이지 1~2 오픈 (3~7 잠금)
 const DEMO_DIFFS = 1;                  // 일반(Normal)만 오픈 (수라·지옥 잠금)
 const DEMO_LOCK = '🔒 FULL VERSION';
-const DEMO_PRICE = '$1.99 on itch.io';
+const DEMO_PRICE = '$1.49 on itch.io (25% off)';   // v7.6.2: Winter Sale 25% 할인가(2027-01-06 03:00 KST까지) — 정가 $1.99. 세일 종료 뒤에는 정가로 되돌리는 문구 갱신 필요
 const demoCharLocked = i => DEMO_MODE && i >= DEMO_CHARS;
 const demoStageLocked = i => DEMO_MODE && i >= DEMO_STAGES;
 const demoDiffLocked = i => DEMO_MODE && i >= DEMO_DIFFS; 
@@ -3153,6 +3153,15 @@ function applyLang() {
   if (D.overModal && !D.overModal.classList.contains('hidden') && G.overInfo) renderOverTexts();
   if (D.dexModal && !D.dexModal.classList.contains('hidden')) renderDex();
   if (D.relicModal && !D.relicModal.classList.contains('hidden')) renderRelicModal();
+  // v7.6.2: 축복 모달이 떠 있는 동안 언어가 바뀌면 헤더(보스 '격파!'→'BOSS DOWN!' 등)와 카드 글자도 즉시 새 언어로
+  if (D.upgradeModal && !D.upgradeModal.classList.contains('hidden') && G.blessCards) { syncBlessHeader(); renderUpgradeCards(); }
+  // v7.6.2: 선택 화면 5인 얼굴 버튼의 title·aria-label 도 현재 언어로(buildTitle 이 부팅 시 언어로 한 번만 만들던 한글 잔존)
+  if (D.faces) D.faces.querySelectorAll('.fwrap').forEach(b => {
+    const i = parseInt(b.dataset.idx, 10); const c = CHARS[i]; if (!c) return;
+    const dl = demoCharLocked(i);
+    b.title = lf(c, 'name') + (dl ? ' — FULL VERSION' : '');
+    b.setAttribute('aria-label', lf(c, 'name') + (dl ? ' (FULL VERSION)' : ''));
+  });
 }
 function setLang(l) {
   const nl = l === 'en' ? 'en' : 'ko';
@@ -5121,22 +5130,31 @@ function openUpgrade() {
   clearMaxReadyUI();   // v6.7: 일시정지(축복 선택) 즉시 MAX 키 원복
   ensureAudio(); sfx('ui');
   D.bmBg.src = (ASSETS.img[STAGES[G.stage].bg] || '');
-  const comboWave = (G.wave % 4 === 3) && COMBOS.some(c => !hasCombo(c.id));
-  D.bmKickTxt.textContent = isBossWave(G.wave) ? LT('WAVE ' + G.wave + ' · BOSS 격파!', 'WAVE ' + G.wave + ' · BOSS DOWN!')
-    : (G.wave === 1 ? LT('WAVE 1 · 첫 축복!', 'WAVE 1 · FIRST BLESSING!')
-    : (comboWave ? LT('WAVE ' + G.wave + ' · 조합 카드!', 'WAVE ' + G.wave + ' · COMBO CARDS!') : LT('WAVE ' + G.wave + ' · 레벨 업!', 'WAVE ' + G.wave + ' · LEVEL UP!')));
+  syncBlessHeader();   // v7.6.2: 헤더 문구를 단일 함수로 — 언어 전환(applyLang)·QA 캡처에서도 항상 현재 언어로 맞춘다
   D.bmEmbers.innerHTML = [[28, 88], [64, 44], [120, 70], [176, 34], [232, 62], [300, 52], [352, 96], [374, 188], [16, 202], [340, 280], [26, 356], [368, 404], [14, 500], [378, 540], [48, 620], [332, 640], [188, 112], [258, 126], [96, 132]].map(p => '<i style="left:' + p[0] + 'px;top:' + p[1] + 'px"></i>').join('');
   G.blessCards = makeBlessCards();
-  D.upCards.innerHTML = G.blessCards.map((c, i) => blessCardHtml(c, i)).join('');
-  D.upCards.querySelectorAll('.ucard').forEach(b => b.addEventListener('click', ev => { ev.stopPropagation(); ensureAudio(); chooseBless(parseInt(b.dataset.ci, 10)); }));
-  renderBlessChips();
   // v7.2: 축복 선택 시간 제한 없음 — 자동 선택 없이 플레이어가 고를 때까지 유지
   G.blessT = 0;
   D.bmTimerVal.textContent = '∞';
   D.bmTimerBar.style.width = '100%';
   D.upgradeModal.classList.remove('hidden');
-  fitBlessCardText();   // v7.6.1: 모달을 보인 뒤(레이아웃 산출 뒤) 요약줄·등급·이름이 카드 안(104px)을 넘으면 글자를 단계적으로 줄인다
+  renderUpgradeCards();   // v7.6.2: 카드 렌더·픽 버튼 연결·칩·자동 축소를 한 함수로(applyLang 재렌더와 공용)
   clearInterval(G.blessTimer); G.blessTimer = null;
+}
+/* v7.6.2: 축복 모달 헤더 문구 — openUpgrade·applyLang·QA 캡처가 모두 이 함수를 쓴다(EN 모드에 한글 '격파!' 잔존 방지) */
+function blessHeaderText() {
+  const comboWave = (G.wave % 4 === 3) && COMBOS.some(c => !hasCombo(c.id));
+  return isBossWave(G.wave) ? LT('WAVE ' + G.wave + ' · BOSS 격파!', 'WAVE ' + G.wave + ' · BOSS DOWN!')
+    : (G.wave === 1 ? LT('WAVE 1 · 첫 축복!', 'WAVE 1 · FIRST BLESSING!')
+    : (comboWave ? LT('WAVE ' + G.wave + ' · 조합 카드!', 'WAVE ' + G.wave + ' · COMBO CARDS!') : LT('WAVE ' + G.wave + ' · 레벨 업!', 'WAVE ' + G.wave + ' · LEVEL UP!')));
+}
+function syncBlessHeader() { if (D.bmKickTxt) D.bmKickTxt.textContent = blessHeaderText(); }
+function renderUpgradeCards() {
+  if (!G.blessCards || !D.upCards) return;
+  D.upCards.innerHTML = G.blessCards.map((c, i) => blessCardHtml(c, i)).join('');
+  D.upCards.querySelectorAll('.ucard').forEach(b => b.addEventListener('click', ev => { ev.stopPropagation(); ensureAudio(); chooseBless(parseInt(b.dataset.ci, 10)); }));
+  renderBlessChips();
+  fitBlessCardText();   // v7.6.1: 모달을 보인 뒤(레이아웃 산출 뒤) 요약줄·등급·이름이 카드 안(104px)을 넘으면 글자를 단계적으로 줄인다
 }
 function chooseBless(i) {
   if (!G.blessCards || !G.blessCards[i]) return;
@@ -6530,7 +6548,7 @@ function boot() {
   // 타이틀 전용 BGM: 부팅 즉시 preload='auto'로 선로딩(모바일 자동재생 차단 시 첫 터치 unlock이 같은 Audio를 바로 재생)
   playBgm('bgm_title');
   requestAnimationFrame(frame);
-  window.__ISSUM = { G, AU, CHARS, STAGES, SELCFG, ETYPES, FR, IMG, ANC, FAILED, stageOf, buildWaveQueue, buildSpawnQueue, buildProps, getFormation, waveFormKey, spawnIntFor, bossOrbsFor, checkBossPhase, hellGaugeHalf, openIaidoRound, iaidoGeom, syncIaidoLabels, syncDiffDesc, FORMS, BOSS_FORMS, GAME_VER, IAIDO_DUR, IAIDO_RIPOSTE_DUR, startRun, startWave, spawnEnemy, spawnProp, triggerFever, triggerProp, triggerMax, startSlash, bossShatter, damageEnemy, killEnemy, addRing, burst, flashScreen, toast, showChain, showMax, showCutin, clearTransientUI, isUpgradeWave, stageLabel, relicStageLabel, fitCharName, fitStagebar, fitBlessCardText, openUpgrade, applyUpgrade, gameOver, syncHUD, showTitle, syncTitle, showSelect, syncSelect, selectChar, setSelStage, openHelp, closeHelp, playVoice, voiceKey, haptic, hitFlash,
+  window.__ISSUM = { G, AU, CHARS, STAGES, SELCFG, ETYPES, FR, IMG, ANC, FAILED, stageOf, buildWaveQueue, buildSpawnQueue, buildProps, getFormation, waveFormKey, spawnIntFor, bossOrbsFor, checkBossPhase, hellGaugeHalf, openIaidoRound, iaidoGeom, syncIaidoLabels, syncDiffDesc, FORMS, BOSS_FORMS, GAME_VER, IAIDO_DUR, IAIDO_RIPOSTE_DUR, startRun, startWave, spawnEnemy, spawnProp, triggerFever, triggerProp, triggerMax, startSlash, bossShatter, damageEnemy, killEnemy, addRing, burst, flashScreen, toast, showChain, showMax, showCutin, clearTransientUI, isUpgradeWave, stageLabel, relicStageLabel, fitCharName, fitStagebar, fitBlessCardText, syncBlessHeader, renderUpgradeCards, blessHeaderText, openUpgrade, applyUpgrade, gameOver, syncHUD, showTitle, syncTitle, showSelect, syncSelect, selectChar, setSelStage, openHelp, closeHelp, playVoice, voiceKey, haptic, hitFlash,
     RELICS, DIFFS, BLESSINGS, SYNERGIES, ENDINGS, ENDING_ORDER, COMBOS, hasCombo, unlockRelic, collectionCounts, nextUpgradeGoal, metaGoalHtml, fitWaveChip, syncGuideBanner, markTutorialDone, openOverwriteConfirm, closeOverwriteConfirm, SEL_STATS, BLESS_MAX, isBossWave, startIaido,
     diffDef, blessLv, hasSyn, hasRelic, chooseBless, makeBlessCards, blessCardHtml, relicCardHtml, renderBlessChips, renderHelpRows, setLang, applyLang, nfmt, lf, setNoShake, syncShakeUI, iceShatter, shieldShatter, drawIcePrism, drawGuardShield, drawStar16, preloadStage, preloadChar, PRELOAD, LOADING, essentialKeys, selPrioKeys, stageKeys, charKeys, SEL_LAYERS, warmSelectLayers, layoutSelectSprite, setSelectFrame, setDiff, openDex, renderDex, openRelicModal, renderRelicModal, toggleEquip, openEnding, closeEnding, endingToDex, iaidoSuccess, iaidoFail, iaidoEnd, iaidoDown, iaidoMove, iaidoUp, updateIaidoRing, updateIaido, hurtPlayer, checkWaveClear, save,
     DEMO_MODE, DEMO_CHARS, DEMO_STAGES, DEMO_DIFFS, DEMO_LOCK, DEMO_PRICE, demoCharLocked, demoStageLocked, demoDiffLocked, openFull, closeFull, syncDemoBadge, tryStart, fireMax, canFireMax, maxAutoSl,
