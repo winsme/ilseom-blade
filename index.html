@@ -69,7 +69,7 @@ body{font-family:'Galmuri11',monospace;-webkit-font-smoothing:none}
 .segs i.on{background:linear-gradient(180deg,#fff6c0 0%,#ffd24a 45%,#ff9a1f 100%)}
 .segs i.cy{background:linear-gradient(180deg,#e6fbff 0%,#59e6ff 45%,#1f8fb8 100%)}
 /* v7.3: 게이지가 비어 있어도 MAX 버튼이 온전히 보이는 금테 버튼(44×18) — 5/5가 되면 아래 .ready 황금 키로 확대 */
-.gmax{font-family:'Galmuri11B';font-size:10px;line-height:12px;color:#d9b45a;text-shadow:1px 1px 0 #06070f;opacity:1;display:inline-flex;align-items:center;justify-content:center;width:44px;height:18px;padding:0 0 1px;margin-left:2px;border:0;background:rgba(8,10,24,.86);box-shadow:inset 0 0 0 2px #8d7a3c,0 0 0 2px #06070f;pointer-events:auto;cursor:pointer;-webkit-appearance:none;appearance:none}
+.gmax{font-family:'Galmuri11B';font-size:10px;line-height:12px;color:#d9b45a;text-shadow:1px 1px 0 #06070f;opacity:1;display:inline-flex;align-items:center;justify-content:center;width:44px;height:18px;padding:0 0 1px;margin-left:2px;border:0;background:rgba(8,10,24,.86);box-shadow:inset 0 0 0 2px #8d7a3c,0 0 0 2px #06070f;pointer-events:auto;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent;-webkit-appearance:none;appearance:none}
 .gmax.on{color:#ffd24a;box-shadow:inset 0 0 0 2px #ffd24a,0 0 0 2px #06070f;animation:maxPulse .5s steps(2) infinite}
 @keyframes maxPulse{50%{color:#fff6c0;transform:scale(1.15)}}
 
@@ -88,7 +88,7 @@ body{font-family:'Galmuri11',monospace;-webkit-font-smoothing:none}
 /* v7.3: WAVE 칩은 중앙 레인(108..272) 고정 — MAX 키(279..385)·일시정지(8..38)·음소거(355..385)와 항상 0 겹침 */
 
 /* 확장된 MAX 키: x 279..385 (106×46), y 57..103 — 우측 여백 8px 는 체력 패널과 일치 */
-#screen.c2 #gmax.ready{position:absolute;right:8px;top:-5px;width:106px;height:46px;margin:0;padding:2px 3px 2px 6px;
+#screen.c2 #gmax.ready{position:absolute;right:8px;top:-7px;width:106px;height:48px;margin:0;padding:2px 3px 2px 6px;touch-action:manipulation;
   display:flex;align-items:center;gap:3px;opacity:1;cursor:pointer;border:0;overflow:visible;
   color:#220705;text-shadow:0 1px 0 rgba(255,255,255,.62);
   background:linear-gradient(180deg,#fffbe0 0%,#fff0a2 9%,#ffdd54 22%,#ffc531 46%,#ffab1e 66%,#f58e12 84%,#e27a0c 100%);
@@ -106,8 +106,9 @@ body{font-family:'Galmuri11',monospace;-webkit-font-smoothing:none}
 #screen.c2 #gmax.ready .c2-shine{position:absolute;left:6px;top:5px;width:94px;height:7px;pointer-events:none;
   background:linear-gradient(90deg,rgba(255,255,255,.74) 0 40px,rgba(255,255,255,.40) 40px 72px,rgba(255,255,255,.14) 72px 94px);
   clip-path:polygon(0 0,100% 0,calc(100% - 4px) 100%,4px 100%)}
-#screen.c2 #gmax.ready .c2-burst{position:absolute;right:-2px;top:6px;width:38px;height:36px;z-index:1;transform:rotate(8deg);transform-origin:50% 50%;animation:mxcTapPulse2 .46s steps(2) infinite}
-#screen.c2 #gmax.ready .c2-col{position:relative;z-index:2;display:flex;flex-direction:column;justify-content:center;min-width:0}
+#screen.c2 #gmax.ready .c2-burst{position:absolute;right:-2px;top:6px;width:38px;height:36px;z-index:1;transform:rotate(8deg);transform-origin:50% 50%;animation:mxcTapPulse2 .46s steps(2) infinite;pointer-events:none}
+#screen.c2 #gmax.ready .c2-col{position:relative;z-index:2;display:flex;flex-direction:column;justify-content:center;min-width:0;pointer-events:none}
+#screen.c2 #gmax.ready .c2-l1,#screen.c2 #gmax.ready .c2-nm{pointer-events:none}
 #screen.c2 #gmax.ready .c2-l1{display:flex;align-items:center;gap:3px;font-family:'Galmuri11B';font-size:17px;line-height:17px;letter-spacing:0;color:#220705;white-space:nowrap}
 #screen.c2 #gmax.ready .c2-nm{font-family:'Galmuri11B';font-size:11px;line-height:12px;letter-spacing:.2px;color:#6a2606;white-space:nowrap;margin-top:1px}
 /* EN 긴 필살기명(Phoenix Fire Rush 등)은 8px 두 줄로 — MAX 줄과 합쳐 36px 로 키 안에 정확히 들어감
@@ -116,7 +117,7 @@ body{font-family:'Galmuri11',monospace;-webkit-font-smoothing:none}
 /* v7.4.1: 3줄(EN 'Five Shadows Fury')은 line-height 8px — 세 낱말이 키 안쪽에 고르게 들어간다 */
 #screen.c2 #gmax.ready .c2-nm.two.three{line-height:8px}
 /* v7.6.0: TAP! 배지를 30px 로 줄여 필살기명 폭을 49 → 56px 로 넓혔다(긴 이름이 두 줄에서 더 크게 들어간다) */
-#screen.c2 #gmax.ready .c2-tap{position:relative;z-index:2;margin-left:auto;flex:0 0 auto;display:flex;align-items:center;justify-content:center;width:30px;height:22px;padding-bottom:1px;
+#screen.c2 #gmax.ready .c2-tap{position:relative;z-index:2;margin-left:auto;flex:0 0 auto;display:flex;align-items:center;justify-content:center;width:30px;height:22px;padding-bottom:1px;pointer-events:none;
   background:linear-gradient(180deg,#ff7a44 0%,#ee2f1c 48%,#a8140e 100%);color:#fff8e0;
   font-family:'Galmuri11B';font-size:10px;line-height:12px;letter-spacing:.2px;
   box-shadow:inset 0 0 0 1px #ffe6a0,0 0 0 1px #1a0408;
@@ -4173,7 +4174,14 @@ function maxAutoSl() {
 }
 function canFireMax() { return G.scene === 'play' && !G.paused && !G.waveEnding && !G.iaido && G.gauge >= 5; }
 function fireMax() {
-  if (!canFireMax()) { if (G.scene === 'play' && !G.paused && !G.iaido && G.gauge < 5) sfx('deny'); return false; }
+  if (!canFireMax()) {
+    if (G.scene === 'play' && !G.paused && !G.iaido) {
+      if (G.gauge < 5) sfx('deny');
+      // v7.6.1: 게이지 5/5 인데 웨이브 전환(waveEnding) 순간에 눌렀다 — 씹힌 게 아니라 잠시 뒤 발동 가능하다고 알려 준다
+      else if (G.waveEnding) { sfx('deny'); toast(LT('웨이브 전환 중 — 다음 웨이브에서 다시 탭!', 'Wave changing — tap MAX again next wave!'), 1.8); }
+    }
+    return false;
+  }
   G.gauge = 0; lastHUD.gauge = -1; lastHUD.segsOn = -1; lastHUD.maxReady = null;
   // v7.2 조합 카드 「필살 회복」 — MAX 게이지 소모 시 체력 1 회복
   if (hasCombo('maxheal') && diffDef().hellRules) {
@@ -6404,8 +6412,18 @@ function fitScreen() {
 }
 function bindEvents() {
   const sc = D.screen;
-  sc.addEventListener('pointerdown', ev => { ev.preventDefault(); aimDown(ev); }, { passive: false });
-  window.addEventListener('pointermove', ev => { ev.preventDefault(); aimMove(ev); }, { passive: false });
+  // v7.6.1: 버튼·링크·입력·모달 위에서는 preventDefault 하지 않는다 — 터치(안드로이드 Chrome·웹뷰)에서 pointerdown 을 취소하면
+  // 뒤따르는 click 이 씹혀 MAX 버튼·타이틀 버튼이 '잘 안 눌리는' 일이 생겼다. 플레이 필드(캔버스 등) 위에서만 preventDefault + aimDown.
+  sc.addEventListener('pointerdown', ev => {
+    if (G.iaido && G.iaido.phase === 'ready') { ev.preventDefault(); aimDown(ev); return; }   // 발도 결투 중에는 화면 어디를 잡아도 시작 원 잡기
+    const t = ev.target;
+    if (t && t.closest && t.closest('button, .modal, a, input, select, textarea')) return;
+    ev.preventDefault(); aimDown(ev);
+  }, { passive: false });
+  window.addEventListener('pointermove', ev => {
+    if (G.aim.active || (G.iaido && G.iaido.phase === 'ready')) ev.preventDefault();
+    aimMove(ev);
+  }, { passive: false });
   window.addEventListener('pointerup', ev => { aimUp(ev); }, { passive: false });
   window.addEventListener('pointercancel', ev => { aimUp(ev); }, { passive: false });
   window.addEventListener('resize', fitScreen);
@@ -6450,7 +6468,19 @@ function bindEvents() {
   // HUD·게임오버
   $('muteBtn2').addEventListener('click', ev => { ev.stopPropagation(); ensureAudio(); setMute(!AU.muted); });
   // v6.6: HUD MAX 버튼 — 게이지 5/5일 때 탭하면 즉시 게이지 0 + 필살기(컷인) 발동
-  if (D.gmax) D.gmax.addEventListener('click', ev => { ev.stopPropagation(); ensureAudio(); fireMax(); });
+  // v7.6.1: 모바일 터치에서 확실히 발동하도록 pointerdown 에서 바로 fireMax — 뒤따르는 click·키보드(Enter/Space)는 400ms 가드로 중복 발동 금지
+  if (D.gmax) {
+    let maxTapAt = -1e9;
+    const maxTap = ev => {
+      ev.stopPropagation(); if (ev.cancelable) ev.preventDefault();
+      const now = (window.performance && performance.now) ? performance.now() : Date.now();
+      if (now - maxTapAt < 400) return;
+      maxTapAt = now;
+      ensureAudio(); fireMax();
+    };
+    D.gmax.addEventListener('pointerdown', ev => { if (typeof ev.button === 'number' && ev.button > 0) return; maxTap(ev); });
+    D.gmax.addEventListener('click', maxTap);
+  }
   $('retryBtn').addEventListener('click', ev => { ev.stopPropagation(); ensureAudio(); sfx('ui'); tryStart(G.charIdx, G.startStage); });
   $('changeBtn').addEventListener('click', ev => { ev.stopPropagation(); sfx('ui'); showSelect(G.startStage); });
   // v5 선택 화면: 난이도 칩 · 유물 슬롯 · 도감
