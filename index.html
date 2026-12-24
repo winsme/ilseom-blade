@@ -65,9 +65,16 @@ body{font-family:'Galmuri11',monospace;-webkit-font-smoothing:none}
 .gauge{position:absolute;left:0;top:66px;width:393px;display:flex;align-items:center;justify-content:center;gap:5px}
 .glabel{font-family:'Galmuri11B';font-size:11px;color:#9fefff;text-shadow:2px 0 #06070f,-2px 0 #06070f,0 2px #06070f,0 -2px #06070f}
 .segs{display:flex;gap:2px}
-.segs i{display:block;width:15px;height:11px;background:#1a2238;box-shadow:inset 0 0 0 1px #06070f,0 0 0 2px #06070f}
+.segs i{position:relative;display:block;width:15px;height:11px;background:#1a2238;box-shadow:inset 0 0 0 1px #06070f,0 0 0 2px #06070f;overflow:hidden}
+.segs i::after{content:'';position:absolute;left:0;top:0;bottom:0;width:var(--p,0%);background:linear-gradient(180deg,#e6fbff 0%,#59e6ff 45%,#1f8fb8 100%)}
 .segs i.on{background:linear-gradient(180deg,#fff6c0 0%,#ffd24a 45%,#ff9a1f 100%)}
+.segs i.on::after{display:none}
 .segs i.cy{background:linear-gradient(180deg,#e6fbff 0%,#59e6ff 45%,#1f8fb8 100%)}
+/* v7.7.0 (#2): 현재 충전량 수치(예: 2.40/5) + 획득/감소 플로팅 피드백(게이지 줄 위 중앙) */
+.gval{font-family:'Galmuri11B';font-size:9px;line-height:11px;color:#ffe9a8;text-shadow:1px 1px 0 #06070f;letter-spacing:0;white-space:nowrap;min-width:34px;text-align:left}
+.gpop{position:absolute;left:50%;top:-13px;transform:translateX(-50%);font-family:'Galmuri11B';font-size:10px;line-height:12px;letter-spacing:0;white-space:nowrap;color:#9fefff;text-shadow:1px 1px 0 #06101c,-1px -1px 0 #06101c,1px -1px 0 #06101c,-1px 1px 0 #06101c,0 0 6px rgba(90,220,255,.55);opacity:0;pointer-events:none;z-index:2}
+.gpop.on{animation:gaugeFloat .85s ease-out both}
+@keyframes gaugeFloat{0%{opacity:0;transform:translate(-50%,6px) scale(.92)}15%{opacity:1;transform:translate(-50%,0) scale(1.06)}70%{opacity:1;transform:translate(-50%,-6px) scale(1)}100%{opacity:0;transform:translate(-50%,-13px) scale(.96)}}
 /* v7.3: 게이지가 비어 있어도 MAX 버튼이 온전히 보이는 금테 버튼(44×18) — 5/5가 되면 아래 .ready 황금 키로 확대 */
 .gmax{font-family:'Galmuri11B';font-size:10px;line-height:12px;color:#d9b45a;text-shadow:1px 1px 0 #06070f;opacity:1;display:inline-flex;align-items:center;justify-content:center;width:44px;height:18px;padding:0 0 1px;margin-left:2px;border:0;background:rgba(8,10,24,.86);box-shadow:inset 0 0 0 2px #8d7a3c,0 0 0 2px #06070f;pointer-events:auto;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent;-webkit-appearance:none;appearance:none}
 .gmax.on{color:#ffd24a;box-shadow:inset 0 0 0 2px #ffd24a,0 0 0 2px #06070f;animation:maxPulse .5s steps(2) infinite}
@@ -1175,6 +1182,8 @@ button.dextab.on{background:linear-gradient(180deg,#3a2b10,#1c1206);box-shadow:i
     <div class="gauge">
       <span class="glabel" id="gaugeLb">일섬 게이지</span>
       <span class="segs" id="segs"><i></i><i></i><i></i><i></i><i></i></span>
+      <span class="gval" id="gaugeVal" aria-live="off">0.00/5</span>
+      <i class="gpop" id="gaugePop" aria-live="polite"></i>
       <button type="button" class="gmax" id="gmax" aria-label="MAX 필살기" aria-disabled="true">MAX</button>
     </div>
     <div class="wavechip" id="waveChip">WAVE 1</div>
@@ -1603,7 +1612,7 @@ const ASSETS = {"base":"","img":{"boss_abyss_attack_1":"assets/img/f_boss_abyss_
    © 2026 흑풍동자(wins1983). All rights reserved.  100% 오리지널
    ══════════════════════════════════════════════════════════════════ */
 const W = 393, H = 852;
-const GAME_VER = '7.6.2';   // v7.6.2: EN 모드 한글 잔존 정리(축복 모달 헤더가 언어 전환에 따라 즉시 영문으로) + 데모 잠금 안내 가격을 Winter Sale 실제가 $1.49(25% off)로 정합
+const GAME_VER = '7.7.0';   // v7.7.0: 축복 아이콘 프리로드 · 게이지 규칙/수치/피드백 · 보스 진입·축복 후 무적 유예 · 선택 스탯 합산 · 겹친 적 공격 예고 · 체크포인트 웨이브 · 미획득 유물 체험 잠금 · 이어하기 문구 정리
 /* v7.4.1: HUD 안전 영역 — 맨 위 HUD 블록(점수·로고·체력·일섬 게이지/MAX 키·WAVE 칩·⏸/♪)의 맨 아래(⏸·♪ bottom 110) + 8px 여유 = 118 을 "필드 상단"으로 통일한다.
    · 플레이어 궤적·착지는 발 y ≥ FIELD.y0 + PLAYER_H (=236) → 머리 끝 118 = 상단 HUD 아래 8px. (v7.4는 상단 보스바 하단 182 기준 186 → 발 304 여서 투기장 위쪽 바닥이 통째로 막혔다: "지금 캐릭터 있는 위치에서 더 위로 선택이 안 된다" 제보)
    · 적 스프라이트 상단(enemyTopPad 포함)도 FIELD.y0 아래로만 그려져 상단 HUD를 가리지 않고, 플레이어와 같은 68px 위로 올라와 접촉·공격이 그대로 닿는다.
@@ -2138,6 +2147,7 @@ const G = {
   diff: 0, diffUnlock: 2, relics: [], equipped: [], endings: [], guardUsed: -1, revived: false, demoEnding: false, trialActive: false,
   bless: [], syn: [], combos: [], slashPower: 0, tutDone: false, pendingOverwrite: null, blessCards: null, blessT: 0, blessTimer: null,
   iaido: null, iaidoCount: 0, iaidoHits: 0, newRelicName: null, endingCtx: null, bossTipT: 0, bossShatterSeen: false,
+  graceT: 0, graceKind: '', postBless: false, lastGaugeFeed: null,
   upg: { trail: 0, zap: 0, hearts: 0, slow: 0, gain: 0, width: 0, score: 0, speed: 0 },
   meta: { trail: 0, crit: 0, hp: 0, gauge: 0 }, resume: null,
   player: { x: 196, y: 524, flip: false, dash: null, inv: 0, hurtFlash: 0, landT: 0 }, maxAuraT: 0,
@@ -2214,8 +2224,18 @@ function charKeys(i) {
   if (ASSETS.img['cutin_' + c.hero] && out.indexOf('cutin_' + c.hero) < 0) out.push('cutin_' + c.hero);
   return out;
 }
+/* v7.7.0: 축복 선택 모달(축복·조합·진화 시너지·선물)과 유물/도감에서 쓰는 모든 이미지 키.
+   부팅(필수 에셋)과 startRun에서 미리 로드 + img.decode()까지 끝내, 첫 openUpgrade부터 검은 사각형(미로드 칸)이 없다. */
+function blessModalImgKeys() {
+  const out = []; const add = k => { if (k && ASSETS.img[k] && out.indexOf(k) < 0) out.push(k); };
+  BLESSINGS.forEach(b => add(b.img));
+  COMBOS.forEach(c => add(c.img));
+  RELICS.forEach(r => add(r.img));
+  add('bless_synergy');
+  return out;
+}
 function essentialKeys() {
-  // 공통 이펙트는 전부 코드 드로잉(이미지 에셋 없음). + 장착 유물 아이콘
+  // 공통 이펙트는 전부 코드 드로잉(이미지 에셋 없음). + 장착 유물 아이콘 + 축복 모달 이미지 전부
   const out = []; const add = k => { if (k && ASSETS.img[k] && out.indexOf(k) < 0) out.push(k); };
   add('title_bg_dots');
   add('relic_horn');
@@ -2223,6 +2243,7 @@ function essentialKeys() {
   charKeys(G.charIdx).forEach(add);
   stageKeys(G.selStage).forEach(add);
   (G.equipped || []).forEach(id => add('relic_' + id));
+  blessModalImgKeys().forEach(add);
   return out;
 }
 function selPrioKeys() {
@@ -2495,13 +2516,14 @@ function syncResumeBtn() {
     const tx = document.getElementById('resumeTxt');
     const dn = lf(DIFFS[clamp(s.diff | 0, 0, 2)], 'name');   // v7.3: 이어하기에 적용될 난이도를 버튼에 명시
     if (tx) {
-      tx.textContent = LT('▶ 이어하기 · 제' + (s.stage + 1) + '무대 W' + s.wave + ' · ' + dn, '▶ CONTINUE · Stage ' + (s.stage + 1) + ' W' + s.wave + ' · ' + dn);
+      // v7.7.0 (#8): 제2무대 · W5 처럼 항목 사이를 ' · '로 고르게 — 띄어쓰기·구분자 통일
+      tx.textContent = LT('▶ 이어하기 · 제' + (s.stage + 1) + '무대 · W' + s.wave + ' · ' + dn, '▶ CONTINUE · Stage ' + (s.stage + 1) + ' · W' + s.wave + ' · ' + dn);
       tx.style.fontSize = '';
       let fs = parseFloat(getComputedStyle(tx).fontSize) || 18; let guard = 0;
       while (tx.scrollWidth > D.resumeBtn.clientWidth - 16 && fs > 10 && guard++ < 12) { fs -= 1; tx.style.fontSize = fs + 'px'; }
     }
     D.resumeBtn.classList.remove('hidden');
-    D.resumeBtn.setAttribute('aria-label', LT('이어하기 제' + (s.stage + 1) + '무대 웨이브 ' + s.wave + ' · 난이도 ' + dn, 'Continue Stage ' + (s.stage + 1) + ' Wave ' + s.wave + ' · ' + dn));
+    D.resumeBtn.setAttribute('aria-label', LT('이어하기 · 제' + (s.stage + 1) + '무대 · 웨이브 ' + s.wave + ' · ' + dn, 'Continue · Stage ' + (s.stage + 1) + ' · Wave ' + s.wave + ' · ' + dn));
   } else D.resumeBtn.classList.add('hidden');
 }
 function resumeRun() {
@@ -2548,7 +2570,7 @@ function resumeRun() {
 const D = {};
 const lastHUD = { score: -1, hearts: -1, maxHearts: -1, gauge: -1, combo: -1, wave: '', boss: 0, bossPhase: -1, feverOn: null, segsOn: -1, maxReady: null, orbSig: '', tipSig: '' };
 function cacheDom() {
-  ['cv', 'screen', 'hud', 'title', 'titleBg', 'scoreVal', 'hearts', 'segs', 'gmax', 'waveChip', 'comboBox', 'comboNum', 'comboBar',
+  ['cv', 'screen', 'hud', 'title', 'titleBg', 'scoreVal', 'hearts', 'segs', 'gaugeVal', 'gaugePop', 'gmax', 'waveChip', 'comboBox', 'comboNum', 'comboBar',
     'bossBar', 'bossName', 'bossHp', 'bossFill', 'bossPhase', 'bossOrbs', 'bossTip', 'chainPop', 'chainNum', 'chainTxt', 'chainSub', 'chainBolt', 'maxPop', 'maxPop1', 'maxPop2',
     'toast', 'guideHand', 'guideArrow', 'dragGuide', 'upgradeModal', 'upTitle', 'upCards', 'overModal', 'overScore', 'newRec', 'overBest', 'overWave', 'overSouls', 'overSub', 'overGoal',
     'metaGoal', 'relicCnt', 'statRow1', 'statRow2', 'stats', 'relToast', 'overwriteModal', 'owTitle', 'owSub', 'owCancel', 'owOk', 'metaReset', 'metaResetTx',
@@ -2579,14 +2601,82 @@ function heartHtml(max, cur) {
   for (let i = 0; i < max; i++) h += '<span style="opacity:' + (i < cur ? 1 : 0.22) + ';filter:' + (i < cur ? 'none' : 'grayscale(1)') + '">' + ic('heart', px) + '</span>';
   return h;
 }
+/* ── v7.7.0: 일섬 게이지 — 충전 규칙 단일 함수 · HUD 수치/부분 칸 · 획득 피드백 ─────────────────
+   도움말(CHARGE/KEEP)과 코드가 같은 상수·배율을 쓴다.
+   · 처치 1마리 +0.12 (모든 처치 — MAX 필살기 처치·발도 결투 처치 제외, 발도 성공은 +1.0 별도)
+   · 한 번의 일섬으로 3마리 이상 처치 시 연쇄 보너스 +1.0 (+추가 1마리마다 +0.25)
+   · 제1무대 W1~2 ×1.8 · W3~4 ×2.4 (초반 보상) — 이 배율은 처치·연쇄 충전에만 적용
+   · 제1무대 W1 클리어 +1.0 · W2~3 클리어 +0.5 · 발도 결투 성공 +1.0 · 천명의 심안 즉시 +2.0 · 황금 깃털 부활 +1.0
+   · 유지: 웨이브 전환·축복 선택·보스 진입 / 초기화: 새 판·MAX 발동 + 지옥 피격 시 절반 */
+const GAUGE_MAX = 5, GAUGE_KILL = 0.12, GAUGE_CHAIN = 1.0, GAUGE_CHAIN_EXTRA = 0.25;
+let gaugeFeedBuf = [];
+function gaugeChargeMul() {
+  const early = G.wave <= 2 ? 1.8 : (G.wave <= 4 ? 2.4 : 1);
+  return G.char.gaugeMul * (1 + blessLv('focus') * 0.2) * (1 + (G.upg.gain || 0) * 0.25) * (1 + (G.meta.gauge | 0) * 0.08) * (hasRelic('charm') ? 1.35 : 1) * (hasSyn('heavenEye') ? 1.4 : 1) * (G.fever > 0 ? 2 : 1) * early;
+}
+function fmtGaugeAmt(v) { v = Math.abs(v); return v >= 1 ? v.toFixed(1) : v.toFixed(2); }
+function queueGaugeFeedback(amt, tag) {
+  if (!amt || Math.abs(amt) < 1e-6) return;
+  gaugeFeedBuf.push({ amt: amt, tag: tag || '' });
+}
+function showGaugePop(text, col) {
+  if (!D.gaugePop) return;
+  D.gaugePop.textContent = text;
+  D.gaugePop.style.color = col;
+  D.gaugePop.classList.remove('on'); void D.gaugePop.offsetWidth; D.gaugePop.classList.add('on');
+}
+function flushGaugeFeedback() {
+  if (!gaugeFeedBuf.length) return;
+  const evs = gaugeFeedBuf; gaugeFeedBuf = [];
+  let gain = 0, loss = 0; const gTags = [], lTags = [];
+  evs.forEach(ev => {
+    if (ev.amt > 0) { gain += ev.amt; if (ev.tag && gTags.indexOf(ev.tag) < 0) gTags.push(ev.tag); }
+    else { loss += -ev.amt; if (ev.tag && lTags.indexOf(ev.tag) < 0) lTags.push(ev.tag); }
+  });
+  const parts = [];
+  if (loss > 1e-6) parts.push('−' + fmtGaugeAmt(loss) + (lTags.length ? ' ' + lTags.join('·') : ''));
+  if (gain > 1e-6) parts.push('+' + fmtGaugeAmt(gain) + (gTags.length ? ' ' + gTags.join('·') : ''));
+  const text = parts.join('  ');
+  const col = gain > 1e-6 ? (gTags.length ? '#ffe14a' : '#9fefff') : '#ff8a6a';
+  G.lastGaugeFeed = { text: text, gain: gain, loss: loss, tags: gTags.concat(lTags) };
+  showGaugePop(text, col);
+}
+function addGauge(amount, tag) {
+  amount = +amount || 0; if (amount <= 0) return 0;
+  const was = clamp(G.gauge || 0, 0, GAUGE_MAX);
+  const now = Math.min(GAUGE_MAX, was + amount);
+  const gained = now - was;
+  G.gauge = now;
+  if (gained > 1e-6) { lastHUD.gauge = -1; lastHUD.segsOn = -1; queueGaugeFeedback(gained, tag || ''); }
+  if (was < GAUGE_MAX && now >= GAUGE_MAX) {
+    sfx('gauge');
+    const c = G.char;
+    toast(LT('일섬 게이지 MAX! MAX 버튼을 눌러 「' + lf(c, 'maxName') + '」 발동!', 'Flash Gauge MAX! Tap the MAX button to unleash ' + lf(c, 'maxName') + '!'), 2.4);
+  }
+  return gained;
+}
+function syncGaugeHUD() {
+  const g = clamp(G.gauge || 0, 0, GAUGE_MAX);
+  const segOn = Math.floor(g + 1e-6);
+  if (Math.abs(g - lastHUD.gauge) > 0.004 || segOn !== lastHUD.segsOn) {
+    const segs = D.segs ? [...D.segs.children] : [];
+    segs.forEach((el, i) => {
+      const fill = clamp(g - i, 0, 1);
+      el.classList.toggle('on', fill >= 0.999);
+      el.classList.toggle('cy', fill >= 0.999 && g < GAUGE_MAX);
+      el.classList.toggle('part', fill > 0.004 && fill < 0.999);
+      el.style.setProperty('--p', (fill * 100).toFixed(1) + '%');
+    });
+    if (D.gaugeVal) D.gaugeVal.textContent = (Math.floor(g * 100 + 1e-6) / 100).toFixed(2) + '/' + GAUGE_MAX;
+    if (D.gmax) { D.gmax.classList.toggle('on', g >= GAUGE_MAX); D.gmax.setAttribute('aria-disabled', g >= GAUGE_MAX ? 'false' : 'true'); }
+    lastHUD.gauge = g; lastHUD.segsOn = segOn;
+  }
+}
 function syncHUD() {
+  flushGaugeFeedback();
   if (G.score !== lastHUD.score) { D.scoreVal.textContent = nfmt(G.score); lastHUD.score = G.score; }
   if (G.hearts !== lastHUD.hearts || G.maxHearts !== lastHUD.maxHearts) { D.hearts.innerHTML = heartHtml(G.maxHearts, G.hearts); lastHUD.hearts = G.hearts; lastHUD.maxHearts = G.maxHearts; }
-  const segOn = Math.floor(G.gauge);
-  if (segOn !== lastHUD.segsOn) {
-    [...D.segs.children].forEach((el, i) => { el.classList.toggle('on', i < segOn); el.classList.toggle('cy', i < segOn && G.gauge < 5); });
-    D.gmax.classList.toggle('on', G.gauge >= 5); lastHUD.segsOn = segOn;
-  }
+  syncGaugeHUD();
   // v6.6: 게이지 MAX + 발동 가능 상태(play·정지 아님·웨이브 종료 아님·발도 결투 아님)일 때 MAX 버튼에 황금 펄스 'ready'
   const maxReady = G.gauge >= 5 && G.scene === 'play' && !G.paused && !G.waveEnding && !G.iaido;
   // v7.0: 캐시뿐 아니라 실제 DOM(#screen.maxready)과도 대조해 어긋나면 즉시 다시 맞춘다 (게이지 5칸인데 MAX 가 회색으로 남는 상태 방지)
@@ -2731,6 +2821,8 @@ function clearTransientUI() {
   if (D.maxPop1) D.maxPop1.textContent = '';
   if (D.maxPop2) D.maxPop2.textContent = '';
   if (D.toast) { D.toast.classList.remove('on'); D.toast.textContent = ''; }
+  if (D.gaugePop) { D.gaugePop.classList.remove('on'); D.gaugePop.textContent = ''; }
+  G.lastGaugeFeed = null;
   if (D.cutin) D.cutin.classList.remove('show');
   if (D.stageFlash) D.stageFlash.style.opacity = '0';
   clearTimeout(G.cutinTimer); G.cutinTimer = 0;
@@ -3007,27 +3099,27 @@ function renderHelpRows() {
     ['DRAG', 'Hold and drag to <b>slow time to 0.25×</b> — release to <b>flash-slash</b> along your arc!'],
     ['TRAIL', '<b>A foe is cut only when your trail actually passes through it</b> — a near-miss does nothing. Hit width grows with hero, upgrades and blessings.'],
     ['CANCEL', 'Drawn the wrong arc? <b>Drag back to the start point and release</b> to cancel aim.'],
-    ['CHARGE', 'Each kill <b>+0.12</b> · <b>3+ chain +1.0</b> (+0.25 per extra) · Stage 1 Wave 1–3 clear <b>+1.0/+0.5</b> · Stage 1 ×1.8–2.4 — at <b>5/5</b>, tap the <b>MAX</b> button for your finisher!'],
-    ['KEEP', 'The gauge is <b>kept on wave changes, after picking a blessing and on entering a boss wave</b> — it resets to 0 only on a <b>new run</b> or when <b>MAX</b> is used'],
+    ['CHARGE', 'Each kill <b>+0.12</b> (slash, clone, lightning, kegs — all kills except <b>MAX finisher</b> &amp; Iaido kills) · <b>3+ foes in one slash +1.0</b> (+0.25 per extra) · Stage 1 W1–2 <b>×1.8</b> · W3–4 <b>×2.4</b> · Stage 1 W1 clear <b>+1.0</b> · W2–3 clear <b>+0.5</b> · Iaido success <b>+1.0</b> · Heaven\'s Eye <b>+2.0</b> — reach <b>5/5</b> and tap <b>MAX</b>! (charge × hero · Mind\'s Eye · Gauge Training · relic · synergy · FEVER ×2)'],
+    ['KEEP', 'The gauge is <b>kept on wave changes, after picking a blessing and on entering a boss wave</b> — it resets to 0 only on a <b>new run</b> or <b>MAX</b>. In <b>Hell</b>, getting hit <b>halves</b> the gauge'],
     ['HP', '<b>1 HP = 1 heart</b> — base max hearts 3–4 per hero; more from Vitality Training, Ghost Champion\'s Horn and Vitality blessing. <b>Vitality blessing: Max +1 and current +1 heal at once</b> (Hell: max only)'],
     ['BOSS', '<b>Weak points</b>: slash <b>all</b> weak points orbiting a boss to <b>shatter it — HP −6</b>. Hitting only some breaks those only: <b>no HP change</b>. Broken weak points revive after <b>8s</b>, so finish the rest within 8s. Hitting the boss body deals 1.'],
     ['IAIDO', 'Bosses may challenge you to a <b>1-second Iaido duel</b>: grab the <b>START ring</b>, then within <b>0.8s</b> draw one stroke to the <b>arrow tip</b>. Success: <b>boss HP −3</b> + all weak points broken · Miss: <b>heart −1</b>.'],
     ['BLAST', 'Powder kegs and thunder stones <b>blast only the one you slash</b> · <b>curve around</b> to hit shields from behind!'],
     ['KEYS', '<b>No keyboard controls</b> — touch drag only (a mouse drag works on PC as well).'],
-    ['SAVE', 'On reload the <b>difficulty, last stage and hero</b> stay as they were. An unfinished run is kept in <b>CONTINUE</b> on the title (saved at every wave; cleared on death or ending).'],
+    ['SAVE', 'On reload the <b>difficulty · last stage · hero</b> stay as they were. Resume an unfinished run from <b>CONTINUE</b> on the title (saved on every wave; cleared on death or ending).'],
     ['META', 'Spend Soul Stones on 4 permanent upgrades. After maxing them, <b>RESET</b> refunds every Soul Stone so you can re-allocate your build.'],
   ] : [
     ['조작', '누르고 끌면 <b>0.25× 슬로우</b> — 떼는 순간 궤적 따라 <b>일섬!</b>'],
     ['궤적', '<b>궤적이 적을 직접 지나가야 베인다</b> — 스치는 정도로는 맞지 않는다. 판정 폭은 캐릭터·영구 강화·축복으로 는다.'],
     ['취소', '잘못 그렸으면 <b>시작점으로 되돌려 떼기</b> — 조준 취소'],
-    ['충전', '처치 <b>1마리 +0.12</b> · 한 번에 <b>3연쇄 이상 +1.0</b>(추가 1마리마다 +0.25) · 제1무대 웨이브 1~3 클리어 <b>+1.0/+0.5</b> · 제1무대 ×1.8~2.4 — <b>5칸</b>이 차면 <b>MAX 버튼</b>으로 필살기!'],
-    ['유지', '게이지는 <b>웨이브 전환·축복 선택·보스전 진입 뒤에도 그대로 유지</b> — <b>새 판 시작·MAX 발동</b> 시에만 0으로 초기화'],
+    ['충전', '처치 <b>1마리 +0.12</b> (베기·분신·번개·화약통 등 모든 처치 — <b>MAX 필살기</b>·발도 결투 처치 제외) · 한 번의 일섬으로 <b>3마리 이상 +1.0</b>(추가 1마리마다 +0.25) · 제1무대 W1~2 <b>×1.8</b> · W3~4 <b>×2.4</b> · 제1무대 W1 클리어 <b>+1.0</b> · W2~3 클리어 <b>+0.5</b> · 발도 결투 성공 <b>+1.0</b> · 천명의 심안 <b>+2.0</b> — <b>5칸</b>이 차면 <b>MAX 버튼</b>으로 필살기! (충전 배율: 캐릭터·심안·게이지 단련·유물·시너지·FEVER ×2)'],
+    ['유지', '게이지는 <b>웨이브 전환·축복 선택·보스전 진입 뒤에도 그대로 유지</b> — <b>새 판 시작·MAX 발동</b> 시에만 0으로 초기화. <b>지옥</b>에서는 피격 시 <b>절반</b>'],
     ['체력', '<b>체력 1 = 하트 1칸</b> — 기본 최대 하트는 캐릭터별 3~4칸, 영구 강화 「체력 단련」·유물 「귀신 장수의 뿔」·축복 「체력 강화」로 늘어나며 0칸이면 사망. <b>축복 「체력 강화」 = 최대 +1·현재 +1 즉시 회복</b> (지옥은 최대만)'],
     ['보스', '<b>약점</b> — 보스 주위의 약점을 <b>모두</b> 베면 <b>파쇄 일섬: HP −6</b>. <b>일부만 베면 그 약점만 파괴되고 HP는 그대로</b>. 파괴된 약점은 <b>8초 뒤 부활</b> — 8초 안에 남은 약점을 마저 베도 파쇄. 보스 본체를 베면 1 피해.'],
     ['발도', '보스가 <b>1초 발도 결투</b>를 건다 — <b>시작 원을 잡으면 0.8초</b>, 그 안에 <b>화살표 끝까지</b> 한 번에 긋기. 성공: <b>보스 HP −3</b> + 약점 전부 파괴 · 실패: <b>하트 −1</b>.'],
     ['기폭', '화약통·번개석은 <b>벤 것 하나만 대폭발</b> · 방패는 <b>휘어서</b> 뒤를!'],
     ['키보드', '<b>키보드 조작은 지원하지 않는다</b> — 터치 드래그 전용 (PC에서는 마우스 드래그로도 가능)'],
-    ['저장', '새로고침해도 <b>난이도·마지막 선택 스테이지·캐릭터</b>는 그대로 유지된다. 진행 중인 판은 타이틀 <b>「▶ 이어하기」</b>로(매 웨이브 진입 시 저장, 사망·엔딩 시 삭제)'],
+    ['저장', '새로고침해도 <b>난이도 · 마지막 선택 스테이지 · 캐릭터</b>는 그대로 유지된다. 진행 중인 판은 타이틀의 <b>「▶ 이어하기」</b>로 이어서 플레이 (매 웨이브 진입 시 저장, 사망 · 엔딩 시 삭제)'],
     ['영구강화', '영혼석으로 4종 영구 강화 — 다 찍은 뒤에는 <b>「강화 초기화」</b>로 투자한 영혼석을 <b>전액 환불</b>해 빌드를 바꿀 수 있다'],
   ];
   const el = document.getElementById('helpRows'); if (el) el.innerHTML = rows.map(r => '<div class="hr"><span class="k">' + r[0] + '</span>' + r[1] + '</div>').join('');
@@ -3129,7 +3221,7 @@ function applyLang() {
   S('retryBtn', en ? 'RETRY!' : '다시 도전!');
   S('changeBtn', en ? 'CHANGE HERO' : '캐릭터 변경');
   // v7.2: 이어하기 덮어쓰기 경고 팝업
-  S('owTitle', en ? 'Continue save exists' : '이어하기 기록이 있습니다');
+  S('owTitle', en ? 'Saved run found' : '이어하기 기록이 있습니다');
   S('owCancel', en ? 'Cancel' : '취소');
   S('owOk', en ? 'Start new' : '새로 시작');
   // 영구 강화
@@ -3246,7 +3338,8 @@ function syncSelect() {
   D.stNum.innerHTML = locked ? '<span class="lk">' + lockIcon(11, 13) + '</span>' : '<span>' + (st + 1) + '</span>';
   D.stName.textContent = stn;
   if (dlock) D.stWave.innerHTML = '<span class="stlockv">' + lockIcon(10, 12, 'pxi ic') + '<span>FULL VERSION</span></span>';
-  else D.stWave.textContent = '· W' + (st * 4 + 1) + '~' + (st * 4 + 4);
+  else D.stWave.textContent = LT('· W' + (st * 4 + 1) + '부터', '· From W' + (st * 4 + 1));   // v7.7.0: 체크포인트 시작 웨이브 안내 (제2무대 → W5부터 / From W5)
+  D.stWave.title = LT('제' + (st + 1) + '무대 체크포인트 · W' + (st * 4 + 1) + '부터 W' + (st * 4 + 4) + ' (보스 W' + (st * 4 + 4) + ')', 'Stage ' + (st + 1) + ' checkpoint · W' + (st * 4 + 1) + '–W' + (st * 4 + 4) + ' (boss W' + (st * 4 + 4) + ')');
   D.selDots.querySelectorAll('.ddot').forEach((d, i) => d.classList.toggle('on', i === st));
   // 출격 버튼: 해금 스테이지 = 출격하기! / 미해금 = 잠금 표시 + 비활성 + 안내
   D.bGo.classList.toggle('disabled', locked);
@@ -3268,13 +3361,12 @@ function syncSelect() {
     b.setAttribute('aria-label', lf(dd, 'name') + ' — ' + LT(dd.desc, dd.en.desc));
   });
   syncDiffDesc();
-  const trialHorn = cc.trialHorn;   // v7.1: 제1장 체험 유물 표시 (v7.2: collectionCounts 단일 소스)
+  // v7.7.0 (#7): 미획득 유물의 '체험' 미리보기(아이콘·이름·효과)를 선택 화면에서 잠근다 — 해금된(장착한) 유물만 표시
   D.relicSlots.querySelectorAll('.rslot').forEach((s, i) => {
-    const id = G.equipped[i]; const im = s.querySelector('img'); const tr = trialHorn && i === G.equipped.length;
-    s.classList.toggle('trial', !!tr);
+    const id = G.equipped[i]; const im = s.querySelector('img');
+    s.classList.remove('trial');
     if (id) { const r = RELICS.find(x => x.id === id); s.classList.remove('empty'); im.src = ASSETS.img['relic_' + id]; s.title = r ? lf(r, 'name') : ''; }
-    else if (tr) { s.classList.remove('empty'); im.src = ASSETS.img['relic_horn']; s.title = LT('제1무대 체험 유물(미해금) · 자동 적용 중 — 해금 후 장착하면 모든 무대에서 최대 체력 +1', 'Stage 1 trial relic (locked) · auto-applied — equip after unlocking for +1 max HP in every stage'); }
-    else { s.classList.add('empty'); im.removeAttribute('src'); s.title = LT('유물 장착', 'Equip Relics'); }
+    else { s.classList.add('empty'); im.removeAttribute('src'); s.title = LT('유물 장착 — 미획득 유물은 획득 후 공개', 'Equip Relics — locked relics stay hidden until unlocked'); }
   });
   renderSelectStats();
   fitTopbar(); fitCharName(); fitStagebar();
@@ -3284,23 +3376,36 @@ function syncSelect() {
 }
 /* ── v7.2→v7.3: 선택 화면 캐릭터 비교 수치 (실제 반영 능력치 6종 — 막대는 현재 영구 강화 반영 5캐릭 최댓값 대비) ──
    영구 강화 보너스(궤적 단툈 +6%/Lv · 체력 단툈 +1/Lv · 게이지 단툈 +8%/Lv)를 합산한 실제 값으로 표시한다 (게임 내 maxTrail/게이지 毅/최대 하트과 동일한 계산). */
+/* v7.7.0 (#4): 선택 화면 스탯 = 영구 강화 + 장착 유물까지 합산한 최종 단일 수치 (기본+추가 '+' 표기 제거).
+   · hp: 기본 + 체력 단련 + 장착 뿔 유물(귀신 장수의 뿔) +1
+   · gauge: 기본 × 영구 강화 + 장착 번개 부적 +35%
+   · chain: 기본 × 장착 붉은 칼집 +25% (처치 점수 +25%) */
 const SEL_STATS = [
-  { key: 'hp',    lb: ['체력', 'HP'],       title: ['최대 하트(체력)', 'Max hearts (HP)'], base: c => c.hp, get: c => c.hp + (G.meta.hp | 0), fmt: v => String(v) },
-  { key: 'trail', lb: ['궤적', 'TRAIL'],    title: ['궤적 최대 길이', 'Max trail length'], base: c => Math.round(c.trailMul * 100), get: c => Math.round(c.trailMul * 100 * (1 + (G.meta.trail | 0) * 0.06)), fmt: v => v + '%' },
-  { key: 'speed', lb: ['속도', 'SPEED'],    title: ['일섬 돌진 속도', 'Flash dash speed'], base: c => Math.round(c.dashMul * 100), get: c => Math.round(c.dashMul * 100), fmt: v => v + '%' },
-  { key: 'width', lb: ['폭', 'WIDTH'],      title: ['베기 판정 폭', 'Slash width'], base: c => Math.round(c.widthMul * 100), get: c => Math.round(c.widthMul * 100), fmt: v => v + '%' },
-  { key: 'gauge', lb: ['게이지', 'GAUGE'],  title: ['게이지 충전량', 'Gauge charge'], base: c => Math.round(c.gaugeMul * 100), get: c => Math.round(c.gaugeMul * 100 * (1 + (G.meta.gauge | 0) * 0.08)), fmt: v => v + '%' },
-  { key: 'chain', lb: ['연쇄', 'CHAIN'],    title: ['연쇄 점수', 'Chain score'], base: c => Math.round(c.chainScoreMul * 100), get: c => Math.round(c.chainScoreMul * 100), fmt: v => v + '%' },
+  { key: 'hp',    lb: ['체력', 'HP'],       title: ['최대 하트(체력)', 'Max hearts (HP)'], base: c => c.hp,
+    get: c => c.hp + (G.meta.hp | 0) + (hasRelic('horn') ? 1 : 0), fmt: v => String(v),
+    parts: c => { const a = []; if ((G.meta.hp | 0) > 0) a.push(['영구 강화', 'permanent', '+' + (G.meta.hp | 0)]); if (hasRelic('horn')) a.push(['유물', 'relic', '+1']); return a; } },
+  { key: 'trail', lb: ['궤적', 'TRAIL'],    title: ['궤적 최대 길이', 'Max trail length'], base: c => Math.round(c.trailMul * 100),
+    get: c => Math.round(c.trailMul * 100 * (1 + (G.meta.trail | 0) * 0.06)), fmt: v => v + '%',
+    parts: c => (G.meta.trail | 0) > 0 ? [['영구 강화', 'permanent', '+' + Math.round(c.trailMul * 100 * (G.meta.trail | 0) * 0.06) + '%']] : [] },
+  { key: 'speed', lb: ['속도', 'SPEED'],    title: ['일섬 돌진 속도', 'Flash dash speed'], base: c => Math.round(c.dashMul * 100), get: c => Math.round(c.dashMul * 100), fmt: v => v + '%', parts: c => [] },
+  { key: 'width', lb: ['폭', 'WIDTH'],      title: ['베기 판정 폭', 'Slash width'], base: c => Math.round(c.widthMul * 100), get: c => Math.round(c.widthMul * 100), fmt: v => v + '%', parts: c => [] },
+  { key: 'gauge', lb: ['게이지', 'GAUGE'],  title: ['게이지 충전량', 'Gauge charge'], base: c => Math.round(c.gaugeMul * 100),
+    get: c => Math.round(c.gaugeMul * 100 * (1 + (G.meta.gauge | 0) * 0.08) * (hasRelic('charm') ? 1.35 : 1)), fmt: v => v + '%',
+    parts: c => { const a = []; if ((G.meta.gauge | 0) > 0) a.push(['영구 강화', 'permanent', '+' + (G.meta.gauge | 0) * 8 + '%']); if (hasRelic('charm')) a.push(['유물', 'relic', '+35%']); return a; } },
+  { key: 'chain', lb: ['연쇄', 'CHAIN'],    title: ['연쇄 점수', 'Chain score'], base: c => Math.round(c.chainScoreMul * 100),
+    get: c => Math.round(c.chainScoreMul * 100 * (hasRelic('scabbard') ? 1.25 : 1)), fmt: v => v + '%',
+    parts: c => hasRelic('scabbard') ? [['유물', 'relic', '+25%']] : [] },
 ];
 function renderSelectStats() {
   if (!D.statRow1 || !D.statRow2) return;
   const c = G.char, en = G.lang === 'en';
   const cells = SEL_STATS.map(s => {
     const v = s.get(c); const b = s.base(c); const bonus = v - b;
-    const mx = Math.max.apply(null, CHARS.map(x => s.get(x)));   // 현재 영구 강화 반영 5캐릭 최댓값
+    const mx = Math.max.apply(null, CHARS.map(x => s.get(x)));   // 현재 영구 강화·장착 유물 반영 5캐릭 최댓값
     const pct = clamp(v / Math.max(1, mx) * 100, 8, 100);
-    const tt = s.title[en ? 1 : 0] + (bonus > 0 ? (en ? (' — base ' + s.fmt(b) + ' + permanent upgrade ' + (bonus > 0 ? '+' : '') + s.fmt(bonus)) : (' — 기본 ' + s.fmt(b) + ' + 영구 강화 +' + s.fmt(bonus))) : '');
-    return '<span class="statcell' + (bonus > 0 ? ' boost' : '') + '" data-sk="' + s.key + '" data-base="' + s.fmt(b) + '" data-val="' + s.fmt(v) + '" data-bonus="' + bonus + '" title="' + tt + '"><b class="slb">' + s.lb[en ? 1 : 0] + '</b><span class="sbar"><i style="width:' + pct.toFixed(1) + '%"></i></span><b class="sval' + (bonus > 0 ? ' boost' : '') + '">' + s.fmt(v) + (bonus > 0 ? '<i class="sup">+</i>' : '') + '</b></span>';
+    const pts = (s.parts ? s.parts(c) : []).map(p => (en ? p[1] + ' ' + p[2] : p[0] + ' ' + p[2]));
+    const tt = s.title[en ? 1 : 0] + (bonus > 0 ? ((en ? ' — base ' : ' — 기본 ') + s.fmt(b) + (pts.length ? ' + ' + pts.join(' + ') : '') + ' = ' + s.fmt(v)) : '');
+    return '<span class="statcell' + (bonus > 0 ? ' boost' : '') + '" data-sk="' + s.key + '" data-base="' + s.fmt(b) + '" data-val="' + s.fmt(v) + '" data-bonus="' + bonus + '" title="' + tt + '"><b class="slb">' + s.lb[en ? 1 : 0] + '</b><span class="sbar"><i style="width:' + pct.toFixed(1) + '%"></i></span><b class="sval' + (bonus > 0 ? ' boost' : '') + '">' + s.fmt(v) + '</b></span>';
   });
   D.statRow1.innerHTML = cells.slice(0, 3).join('');
   D.statRow2.innerHTML = cells.slice(3, 6).join('');
@@ -3444,13 +3549,14 @@ function openOverwriteConfirm(rs, idx, stage) {
   if (!D.overwriteModal) { G.pendingOverwrite = null; tryStart(idx, stage); return; }
   const rdn = lf(DIFFS[clamp(rs.diff | 0, 0, 2)], 'name');
   const ndn = lf(DIFFS[clamp(G.diff | 0, 0, 2)], 'name');
+  // v7.7.0 (#8): 요약 기록을 한 줄로 떼어 <br>로 나눠 — 문장 중간의 어색한 자동 줄바꿈·고아 단어 제거
   if (D.owSub) D.owSub.innerHTML = LT(
-    '새로 시작하면 <b>제' + (rs.stage + 1) + '무대 · W' + rs.wave + ' · ' + rdn + ' · ' + nfmt(rs.score) + '점</b> 이어하기 기록이 삭제됩니다.<br>정말 새로 시작할까요?',
-    'Starting new will erase your <b>Stage ' + (rs.stage + 1) + ' · W' + rs.wave + ' · ' + rdn + ' · ' + nfmt(rs.score) + ' pts</b> continue save.<br>Start a new run anyway?');
-  // v7.3: 새로 시작 시 적용될 내용(난이도·캐릭터·무대)을 다이얼로그에 명시
+    '새로 시작하면 저장된 이어하기 기록이 삭제됩니다.<br><b>제' + (rs.stage + 1) + '무대 · W' + rs.wave + ' · ' + rdn + ' · ' + nfmt(rs.score) + '점</b><br>정말 새로 시작할까요?',
+    'Starting a new run will erase this save:<br><b>Stage ' + (rs.stage + 1) + ' · W' + rs.wave + ' · ' + rdn + ' · ' + nfmt(rs.score) + ' pts</b><br>Start a new run anyway?');
+  // v7.3: 새로 시작 시 적용될 내용(난이도·캐릭터·무대)을 다이얼로그에 명시 — 한 줄에 들어가게 간결히
   if (D.owNew) D.owNew.innerHTML = LT(
-    '새로 시작 적용: <b>제' + (((stage == null ? G.selStage : stage) | 0) + 1) + '무대</b> · 난이도 <b>' + ndn + '</b> · <b>' + lf(CHARS[clamp(idx | 0, 0, CHARS.length - 1)], 'name') + '</b>',
-    'New run: <b>Stage ' + (((stage == null ? G.selStage : stage) | 0) + 1) + '</b> · Difficulty <b>' + ndn + '</b> · <b>' + lf(CHARS[clamp(idx | 0, 0, CHARS.length - 1)], 'name') + '</b>');
+    '새로 시작: <b>제' + (((stage == null ? G.selStage : stage) | 0) + 1) + '무대</b> · <b>' + ndn + '</b> · <b>' + lf(CHARS[clamp(idx | 0, 0, CHARS.length - 1)], 'name') + '</b>',
+    'New run: <b>Stage ' + (((stage == null ? G.selStage : stage) | 0) + 1) + '</b> · <b>' + ndn + '</b> · <b>' + lf(CHARS[clamp(idx | 0, 0, CHARS.length - 1)], 'name') + '</b>');
   D.overwriteModal.classList.remove('hidden');
   sfx('deny');
 }
@@ -3474,7 +3580,8 @@ function syncPauseUI() {
   if (D.pauseResume) D.pauseResume.textContent = en ? 'RESUME' : '계속하기';
   if (D.pauseQuit) D.pauseQuit.textContent = en ? 'QUIT' : '나가기';
   if (D.pauseMute) D.pauseMute.textContent = en ? ('Sound: ' + (AU.muted ? 'OFF' : 'ON')) : ('음소거: ' + (AU.muted ? '켜짐' : '꺼짐'));
-  if (D.pauseNote) D.pauseNote.textContent = LT('나가면 지금 진행이 저장되어 타이틀의 「이어하기」로 다시 도전할 수 있습니다. (현재 웨이브는 처음부터)', 'Quitting saves your run — resume it from CONTINUE on the title. (Current wave restarts)');
+  // v7.7.0 (#8): 문장 단위 <br> 줄바꿈 — 모달 안에서 어색하게 잘리지 않게
+  if (D.pauseNote) D.pauseNote.innerHTML = LT('나가면 지금 진행이 저장됩니다.<br>타이틀의 「이어하기」로 이어서 플레이할 수 있습니다.<br>(현재 웨이브는 처음부터)', 'Quitting saves your progress.<br>Resume it from CONTINUE on the title.<br>(The current wave restarts from the beginning.)');
 }
 function openPause() {
   if (!canPause()) { if (G.scene === 'play' && !G.paused) sfx('deny'); return false; }
@@ -3573,6 +3680,7 @@ function clearRun() {
   G.enemies = []; G.props = []; G.particles = []; G.popups = []; G.fields = []; G.rings = []; G.beams = []; G.bolts = []; G.hitFlashes = [];
   G.slashes = []; G.after = []; G.dying = []; G.phoenix = null; G.ninjaclones = []; G.bigsword = null; G.frostScreen = 0; G.gems = [];
   G.timers = []; G.spawnQueue = []; G.feverQueue = []; G.boss = null;
+  G.graceT = 0; G.graceKind = ''; G.postBless = false; gaugeFeedBuf = [];
   G.bless = []; G.syn = []; G.blessCards = null; G.guardUsed = -1; G.revived = false; G.newRelicName = null; G.trialActive = false;
   G.combos = []; G.slashPower = 0; G.remnants = [];
   syncGuideBanner();
@@ -3588,6 +3696,7 @@ function startRun(idx, stageIdx) {
     if (demoDiffLocked(G.diff | 0)) G.diff = 0;
   }
   ensureAudio();
+  blessModalImgKeys().forEach(decodeKey);   // v7.7.0: 게임 시작 시 축복 모달 아이콘 이미지 로드·디코드 보장
   if (stageIdx == null) stageIdx = G.selStage; stageIdx = clamp(stageIdx | 0, 0, 6);
   G.charIdx = idx; G.char = CHARS[idx]; save('issum.char', idx);
   G.startStage = stageIdx; G.selStage = stageIdx; save('issum.selStage', stageIdx);
@@ -3744,6 +3853,12 @@ function startWave(n) {
   if (DEMO_MODE && stageOf(n) >= DEMO_STAGES) return;   // itch 데모: 스테이지 3 이후 진입 차단
   hideToast();   // v7.6.0: '웨이브 클리어' 배너는 다음 웨이브 스폰 전에 반드시 사라진다
   G.wave = n; G.waveEnding = false;
+  /* v7.7.0: 진입 유예 — 축복 선택 직후 다음 웨이브 1.5초 · 보스 웨이브 진입 연출 1.2초(겹치면 1.5초).
+     이 동안 플레이어는 무적(hurtPlayer 차단)이고 적은 이동·공격을 멈춘다(겹친 호위의 선제 공격 방지). */
+  const postBless = !!G.postBless; G.postBless = false;
+  G.graceT = 0; G.graceKind = '';
+  if (postBless) { G.graceT = 1.5; G.graceKind = 'bless'; }
+  if (isBossWave(n) && G.graceT < 1.2) { G.graceT = 1.2; G.graceKind = 'boss'; }
   // v7.4.4: 웨이브 진입 시 FEVER 상태 초기화 — 이전 웨이브의 FEVER·잔여 feverQueue·콤보가 넘어오지 않게
   G.fever = 0; G.feverQueue = []; G.feverSpawnT = 0; G.feverCount = 0; G.combo = 0; G.comboT = 0; lastHUD.combo = -1; lastHUD.wave = '';
   if (n >= 2) markTutorialDone();   // v7.2: 튜토리얼 하단 배너는 첫 판 W1에서만
@@ -4042,11 +4157,15 @@ function enemyFrameKey(e) {
 function killEnemy(e, opts) {
   if (e.dead) return;
   e.dead = true;
+  opts = opts || {};
   const sl = opts.sl || null;
   let mul = ((sl && sl.isMax) || opts.src === 'max' ? 2 : 1) * (G.fever > 0 ? 3 : 1) * (1 + G.upg.score * 0.1) * (hasRelic('scabbard') ? 1.25 : 1);
   const pts = Math.round(e.score * mul);
   G.score += pts; if (sl) { sl.kills++; sl.score += pts; }
   addCombo();
+  // v7.7.0: 처치 1마리 +0.12 — 궤적 직접 베기·분신·연쇄 번개·불길·화약통 등 모든 처치에 적용.
+  //   MAX 필살기 처치(opts.src 'max')와 발도 결투 처치('counter' — 성공 보상 +1.0 별도)는 제외(도움말 CHARGE와 동일).
+  if (G.scene === 'play' && opts.src !== 'max' && opts.src !== 'counter') addGauge(GAUGE_KILL * gaugeChargeMul(), '');
   G.killsForSoul++; if (G.killsForSoul >= 3) { G.killsForSoul = 0; G.runSouls++; addPopup(e.x, e.y - e.h - 14, LT('◆영혼+1', '◆SOUL+1'), '#9fefff', 8); sfx('soul'); }
   addPopup(e.x + rand(-6, 6), e.y - e.h * 0.9, '+' + pts, e.boss ? '#ffe14a' : '#fff3cf', e.boss ? 13 : 8);
   // 절단 연출 (위·아래 두 동강 + 파편 + 영혼석 드롭)
@@ -4191,7 +4310,9 @@ function fireMax() {
     }
     return false;
   }
+  const spentGauge = G.gauge;
   G.gauge = 0; lastHUD.gauge = -1; lastHUD.segsOn = -1; lastHUD.maxReady = null;
+  queueGaugeFeedback(-spentGauge, 'MAX');   // v7.7.0: MAX 발동으로 게이지가 0이 된 이유를 HUD에 표시
   // v7.2 조합 카드 「필살 회복」 — MAX 게이지 소모 시 체력 1 회복
   if (hasCombo('maxheal') && diffDef().hellRules) {
     addPopup(G.player.x, G.player.y - 104, LT('지옥 · 회복 없음', 'HELL · NO HEAL'), '#ff8a6a', 10);   // v7.5.0: 지옥은 어떤 경로로도 회복 없음
@@ -4291,7 +4412,7 @@ function triggerMax(sl) {
 function onSlashEnd(sl) {
   const c = G.char;
   if (sl.clone) {
-    if (sl.kills >= 3) { showChain(sl.kills, 'max'); G.hitstop = Math.max(G.hitstop, 0.05); addShake(3, 0.12); }
+    if (sl.kills >= 3) { showChain(sl.kills, 'max'); G.hitstop = Math.max(G.hitstop, 0.05); addShake(3, 0.12); addGauge((GAUGE_CHAIN + GAUGE_CHAIN_EXTRA * (sl.kills - 3)) * gaugeChargeMul(), LT('연쇄!', 'CHAIN!')); }
     sl.done = true; return;
   }
   if (G.player.dash === sl) G.player.dash = null;
@@ -4343,16 +4464,10 @@ function onSlashEnd(sl) {
     }
     sfx('ice');
   }
-  // v7.1→v7.2: 게이지 충전 — 처치 1마리당 +0.12, 3연쇄 이상은 추가 보너스(1.0 + 0.25×(추가 킬)), 제1무대는 W1~W2 ×1.8 · W3~W4 ×2.4
-  //   (+ W1 클리어 +1.0 · W2~W3 +0.5 — checkWaveClear) → 보통 플레이어도 제1무대 안에 5/5 MAX를 보스 전/중에 반드시 한 번은 채운다.
-  if (!sl.isMax && sl.kills >= 1) {
-    const early = G.wave <= 2 ? 1.8 : (G.wave <= 4 ? 2.4 : 1);
-    const chainBonus = sl.kills >= 3 ? (1.0 + 0.25 * (sl.kills - 3)) : 0;
-    const gain = (0.12 * sl.kills + chainBonus) * early * c.gaugeMul * (1 + blessLv('focus') * 0.2) * (1 + G.upg.gain * 0.25) * (1 + G.meta.gauge * 0.08) * (hasRelic('charm') ? 1.35 : 1) * (hasSyn('heavenEye') ? 1.4 : 1) * (G.fever > 0 ? 2 : 1);
-    const was = G.gauge;
-    G.gauge = Math.min(5, G.gauge + gain);
-    lastHUD.segsOn = -1;
-    if (was < 5 && G.gauge >= 5) { sfx('gauge'); toast(LT('일섬 게이지 MAX! MAX 버튼을 눌러 「' + lf(c, 'maxName') + '」 발동!', 'Flash Gauge MAX! Tap the MAX button to unleash ' + lf(c, 'maxName') + '!'), 2.4); }
+  // v7.7.0: 게이지 충전 — 처치분 +0.12/kill 은 killEnemy에서 즉시 합산(모든 처치원 공통, MAX·발도 처치 제외).
+  //   여기서는 한 번의 일섬으로 3연쇄 이상 처치했을 때의 연쇄 보너스(+1.0, 추가 1마리마다 +0.25)만 더한다.
+  if (!sl.isMax && sl.kills >= 3) {
+    addGauge((GAUGE_CHAIN + GAUGE_CHAIN_EXTRA * (sl.kills - 3)) * gaugeChargeMul(), LT('연쇄!', 'CHAIN!'));
   }
   if (sl.kills >= 3) {
     if (c.id === 'ninja') { const bonus = Math.round(sl.score * 0.3); G.score += bonus; addPopup(G.player.x, G.player.y - 92, LT('암영 보너스 +' + bonus, 'Shadow Bonus +' + bonus), '#d9b8ff', 9); }
@@ -4831,7 +4946,7 @@ function iaidoSuccess() {
   flashScreen(c.c3 || '#fff6c0', 0.42); addShake(16, 0.55);
   if (riposte) {
     /* 역습 차단 성공 — 추가 피해 없음 · 게이지 +1 · 보스 경직 */
-    G.gauge = Math.min(5, G.gauge + 1);
+    addGauge(1.0, LT('발도', 'IAIDO'));
     b.stun = Math.max(b.stun || 0, 1.0); b.atkT = 0; b.hitFlash = 0.2; b.ultCd = 8;
     lastHUD.boss = -1; lastHUD.gauge = -1; lastHUD.segsOn = -1; lastHUD.score = -1;
     addPopup(b.x, b.y - b.h - 6, LT('역습 차단!', 'RIPOSTE DEFLECTED!'), '#9fefff', 13);
@@ -4841,7 +4956,7 @@ function iaidoSuccess() {
     /* ③ 전투 반영: 큰 피해 · 약점 전파괴 · 게이지 +1 · 햅틱 [25,18,45] (라운드마다 기존 보상 유지) */
     const bonus = 3500; G.score += bonus;
     if (b.orbs) b.orbs.forEach(o => { o.broken = 1; o.respawn = 6; o.hitBy = 0; });
-    G.gauge = Math.min(5, G.gauge + 1);
+    addGauge(1.0, LT('발도', 'IAIDO'));
     b.stun = Math.max(b.stun || 0, 1.0); b.atkT = 0; b.hitFlash = 0.2; b.ultCd = 8;
     lastHUD.boss = -1; lastHUD.gauge = -1; lastHUD.segsOn = -1; lastHUD.score = -1;
     b.hp -= 3;
@@ -4905,11 +5020,16 @@ function hellGaugeHalf() {
   const before = G.gauge;
   G.gauge = Math.floor(before * 0.5 * 10) / 10;
   lastHUD.gauge = -1; lastHUD.segsOn = -1;
-  if (before > 0) addPopup(G.player.x, G.player.y - 128, LT('지옥 · 게이지 반감!', 'HELL · GAUGE HALVED!'), '#ff8a6a', 11);
+  const lost = before - G.gauge;
+  if (before > 0) {
+    addPopup(G.player.x, G.player.y - 128, LT('지옥 · 게이지 반감! (−' + fmtGaugeAmt(lost) + ')', 'HELL · GAUGE HALVED! (−' + fmtGaugeAmt(lost) + ')'), '#ff8a6a', 11);
+    if (lost > 1e-6) queueGaugeFeedback(-lost, LT('반감', 'HALVED'));
+  }
   return true;
 }
 function hurtPlayer(src) {
   if (G.scene !== 'play' || G.paused) return;
+  if (G.graceT > 0) return;   // v7.7.0: 보스 진입 연출·축복 선택 직후 유예 중 무적
   const p = G.player; if (p.inv > 0) return;
   // 유물⑥ 심연 마왕의 흑요석 반지 — 무대마다 1회 피격 무효
   if (hasRelic('ring') && G.guardUsed !== G.stage) {
@@ -5178,7 +5298,7 @@ function chooseBless(i) {
     const sy = c.syn;
     sy.pair.forEach(p => { const k = G.bless.findIndex(x => x.id === p); if (k >= 0) G.bless.splice(k, 1); });
     if (G.syn.indexOf(sy.id) < 0) G.syn.push(sy.id);
-    if (sy.id === 'heavenEye') { G.gauge = Math.min(5, G.gauge + 2); lastHUD.gauge = -1; lastHUD.segsOn = -1; }
+    if (sy.id === 'heavenEye') { addGauge(2.0, LT('심안', 'EYE')); }
     toast(LT('진화 시너지 각성! 「' + lf(sy, 'name') + '」', 'Evolution synergy awakened! ' + lf(sy, 'name')), 2.8);
   } else {
     // v7.5.0: '회복' 보너스 카드 — 지옥에서는 회복분 제거(영혼석 +3만)
@@ -5188,6 +5308,7 @@ function chooseBless(i) {
   sfx('upgrade'); haptic([25, 18, 45]);
   D.upgradeModal.classList.add('hidden');
   G.blessCards = null; G.paused = false;
+  G.postBless = true;   // v7.7.0: 축복 선택 직후 다음 웨이브 시작 1.5초 무적 유예
   startWave(G.wave + 1);
   saveResume();   // v6.6: 축복 선택 완료 시점의 런 상태도 저장(웨이브 시작 저장과 함께 이중화)
 }
@@ -5210,10 +5331,10 @@ function setDiff(i) {
 function relicCardHtml(r, readonly) {
   const ri = RELICS.indexOf(r);
   const own = G.relics.indexOf(r.id) >= 0; const eq = G.equipped.indexOf(r.id) >= 0;
-  const trial = !own && ri === 0;   // v7.1: 제1장 체험 유물 「귀신 장수의 뿔」
-  const cls = 'relcard' + (eq ? ' eq' : '') + (own ? '' : ' lock') + (trial ? ' trial' : '');
-  const st = trial ? v5icon('star', 9, 9, '#04141f') + '<span>' + LT('제1무대 체험 적용 (미해금)', 'STAGE 1 TRIAL (LOCKED)') + '</span>'
-    : (!own ? v5icon('lock', 10, 11, '#8d97b5') + '<span>' + LT('미해금', 'LOCKED') + '</span>' : (readonly ? (eq ? LT('장착 중', 'EQUIPPED') : LT('보유', 'OWNED')) : (eq ? v5icon('check', 9, 8, '#2a0806') + '<span>' + LT('장착됨', 'EQUIPPED') + '</span>' : '<span>' + LT('장착하기', 'EQUIP') + '</span>')));
+  // v7.7.0 (#7): 미획득 유물은 체험·미리보기를 열지 않는다 — 아트(실루엣+?)·이름·태그·조건·효과 전부 가림, '획득 후 해금' 안내
+  const cls = 'relcard' + (eq ? ' eq' : '') + (own ? '' : ' lock');
+  const st = !own ? v5icon('lock', 10, 11, '#8d97b5') + '<span>' + LT('획득 후 해금', 'LOCKED') + '</span>'
+    : (readonly ? (eq ? LT('장착 중', 'EQUIPPED') : LT('보유', 'OWNED')) : (eq ? v5icon('check', 9, 8, '#2a0806') + '<span>' + LT('장착됨', 'EQUIPPED') + '</span>' : '<span>' + LT('장착하기', 'EQUIP') + '</span>'));
   const inner = own ? ('<span class="rtag">' + lf(r, 'tag') + '</span><div class="rtile"><img src="' + ASSETS.img[r.img] + '" alt=""></div><div class="rname">' + lf(r, 'name') + '</div><div class="rsrc">' + relicStageLabel(ri) + '</div><div class="reff">' + lf(r, 'eff') + '</div><div class="rst">' + st + '</div>') : ('<span class="rtag">???</span><div class="rtile"><img src="' + ASSETS.img[r.img] + '" alt=""></div><div class="rname">???</div><div class="rsrc">' + LT('해금 조건 ???', 'Unlock ???') + '</div><div class="reff">' + LT('??? (해금하면 공개)', '??? (revealed on unlock)') + '</div><div class="rst">' + st + '</div>');   // v7.6.0: 미해금 유물은 이름·태그·획득 조건·효과를 모두 ??? 로 가림
   if (readonly) return '<div class="' + cls + '" style="--ac:' + r.accent + ';--gl:' + r.accent + '55">' + inner + '</div>';
   return '<button type="button" class="' + cls + '" data-rid="' + r.id + '" style="--ac:' + r.accent + ';--gl:' + r.accent + '55">' + inner + '</button>';
@@ -5237,15 +5358,13 @@ function renderRelicModal() {
   D.relBody.innerHTML = h;
   D.relBody.querySelectorAll('[data-rid]').forEach(b => b.addEventListener('click', ev => {
     ev.stopPropagation(); const id = b.dataset.rid;
-    if (G.relics.indexOf(id) < 0) { sfx('deny'); const r = RELICS.find(x => x.id === id);
-      const msg = (r && r.id === 'horn')
-        ? LT('뿔 유물은 제1무대에서 체험 자동 적용 중(미해금) — 제1무대 W2 클리어 시 영구 해금!', 'This horn relic is auto-applied as a Stage 1 trial (locked) — clear Stage 1 Wave 2 to unlock it!')
-        : LT('미해금 유물 — 해당 무대 보스를 첫 격파하면 해금됩니다 (해금 전에는 이름·효과·조건이 ??? 처리)', 'Locked relic — clear that stage boss to unlock (name, effect and condition stay hidden until then)');
+    if (G.relics.indexOf(id) < 0) { sfx('deny');
+      const msg = LT('미획득 유물 — 획득 후 공개됩니다 (이름·효과·아트 잠금)', 'Locked relic — revealed once acquired (name, effect and art hidden)');
       D.relFoot.textContent = msg; showRelToast(msg);
       return; }
     if (toggleEquip(id)) { renderRelicModal(); syncSelect(); }
   }));
-  D.relFoot.textContent = cc.rNow >= cc.rMax ? LT('7 / 7 수집 완성 — 칭호 「유물 수집가」 획득!', '7 / 7 collected — Title "Relic Collector" earned!') : (cc.eqNow >= cc.eqMax ? LT('2칸 모두 장착 중 — 교체하려면 먼저 하나를 해제하세요', 'Both slots equipped — unequip one to swap') : LT('7 / 7 수집 완성 시 칭호 ??? · 체험 유물은 탭하면 상태 확인', 'Collect 7 / 7 for the title ??? · tap a trial relic to check its status'));
+  D.relFoot.textContent = cc.rNow >= cc.rMax ? LT('7 / 7 수집 완성 — 칭호 「유물 수집가」 획득!', '7 / 7 collected — Title "Relic Collector" earned!') : (cc.eqNow >= cc.eqMax ? LT('2칸 모두 장착 중 — 교체하려면 먼저 하나를 해제하세요', 'Both slots equipped — unequip one to swap') : LT('7 / 7 수집 완성 시 칭호 ??? · 미획득 유물은 획득 후 공개', 'Collect 7 / 7 for the title ??? · locked relics stay hidden until unlocked'));
 }
 function openRelicModal() { renderRelicModal(); D.relicModal.classList.remove('hidden'); D.dexModal.classList.add('hidden'); sfx('ui'); }
 let dexTab = 'endings';
@@ -5359,6 +5478,7 @@ function update(rdt) {
   }
   if (G.hitstop > 0) { G.hitstop -= rdt; updateFx(rdt * 0.35); return; }
   const P = G.player;
+  if (G.graceT > 0) G.graceT = Math.max(0, G.graceT - rdt);
   if (P.inv > 0) P.inv -= rdt;
   if (P.hurtFlash > 0) P.hurtFlash -= rdt;
   if (P.landT > 0) P.landT = Math.max(0, P.landT - rdt);                 // v7.4: 착지 스쿼시 시간
@@ -5468,6 +5588,7 @@ function update(rdt) {
     clampEnemyToPlay(e);
     if (e.spawnT > 0) { e.spawnT -= sdt; continue; }
     e.wob += sdt * 6;
+    if (G.graceT > 0) { e.atkT = 0; e.atkHit = false; updateOrbs(e, sdt); continue; }   // v7.7.0: 진입 유예 — 적 이동·공격 정지(플레이어는 무적)
     if (e.frozen > 0 || e.stun > 0) { updateOrbs(e, sdt); if (e.atkT > 0) e.atkT = 0; continue; }
     if (e.atkCd > 0) e.atkCd -= sdt;
     const pl = G.player; const dx = pl.x - e.x, dy = pl.y - e.y; const d = Math.hypot(dx, dy) || 1; const ang = Math.atan2(dy, dx);
@@ -5735,8 +5856,7 @@ function checkWaveClear() {
   const st = stageOf(G.wave);
   // v7.1→v7.2: 제1무대 웨이브 클리어 보너스 — W1 +1.0(첫 성장 보상: 게이지+하트 회복), W2~W3 +0.5
   if (!bossWave && G.wave <= 3 && G.gauge < 5) {
-    const wasG = G.gauge; G.gauge = Math.min(5, G.gauge + (G.wave === 1 ? 1.0 : 0.5)); lastHUD.segsOn = -1;
-    if (wasG < 5 && G.gauge >= 5) sfx('gauge');
+    addGauge(G.wave === 1 ? 1.0 : 0.5, LT('클리어', 'CLEAR'));
   }
   if (!bossWave && G.wave === 1 && G.hearts < G.maxHearts) {   // W1 클리어 소규모 성장: 하트 1 회복 — v7.5.0: 지옥에서는 회복 없음
     if (d.hellRules) addPopup(G.player.x, G.player.y - 112, LT('지옥 · 하트 회복 없음', 'HELL · NO HEART RECOVERY'), '#ff8a6a', 11);
@@ -5937,6 +6057,88 @@ function heroAnim(P) {
   return ['idle', Math.floor(G.t * 5 + G.charIdx) % 4];
 }
 
+/* ── v7.7.0 (#5): 겹친 적의 공격 예고 — 적 스프라이트·이펙트 맨 위 레이어(캔버스 최상단)에 그린다 ── */
+function attackWarnGeom(e) {
+  if (!e || e.dead || e.spawnT > 0 || !(e.atkT > 0)) return null;
+  const p = clamp(1 - e.atkT / 0.46, 0, 1);
+  const bobY = e.fly ? Math.sin(e.wob) * 6 : 0;
+  const hw = Math.max(e.r || 16, e.imgW ? e.imgW * 0.34 : 18);
+  const cy = e.y + bobY - 2;
+  let by = e.y + bobY - e.h - 14;
+  const minY = FIELD.y0 + 16;
+  if (by < minY) by = Math.max(e.y + bobY - e.h * 0.55, minY);
+  return { x: e.x, y: by, ringX: e.x, ringY: cy, ringRx: hw + 10, ringRy: Math.max(10, Math.round(hw * 0.36)), p: p, urgent: e.atkT <= 0.24 };
+}
+function drawAttackWarnings(ctx) {
+  const list = [];
+  for (const e of G.enemies) {
+    const g = attackWarnGeom(e);
+    if (g) list.push({ e: e, g: g });
+  }
+  if (!list.length) return;
+  // 같은 자리에 겹친 적들의 느낌표 배지는 좌우로 살짝 엇갈려 여러 마리임을 알 수 있게 한다
+  const placed = [];
+  list.forEach(it => {
+    const g = it.g; let dx = 0;
+    for (let k = 0; k < 12; k++) {
+      const cand = g.x + dx;
+      if (!placed.some(q => Math.abs(q.x - cand) < 18 && Math.abs(q.y - g.y) < 20)) break;
+      dx = (k % 2 === 0 ? 1 : -1) * (Math.floor(k / 2) + 1) * 9;
+    }
+    it.bx = clamp(g.x + dx, 20, W - 20); it.by = g.y; placed.push({ x: it.bx, y: it.by });
+  });
+  ctx.save();
+  ctx.imageSmoothingEnabled = false;
+  for (const it of list) {
+    const e = it.e, g = it.g;
+    const urgent = g.urgent;
+    const pulse = 0.5 + 0.5 * Math.sin(G.t * 24 + e.uid * 1.7);
+    // ① 바닥 붉은 경고 링(검은 외곽 → 주황/빨강) + 남은 시간 진행 아크
+    ctx.save();
+    ctx.lineWidth = urgent ? 5 : 4;
+    ctx.strokeStyle = '#06070f'; ctx.globalAlpha = 0.95;
+    ctx.beginPath(); ctx.ellipse(Math.round(g.ringX), Math.round(g.ringY), g.ringRx + 1.6, g.ringRy + 1.6, 0, 0, TAU); ctx.stroke();
+    ctx.strokeStyle = urgent ? '#ff3b3b' : '#ff8a1f'; ctx.globalAlpha = 1;
+    ctx.beginPath(); ctx.ellipse(Math.round(g.ringX), Math.round(g.ringY), g.ringRx, g.ringRy, 0, 0, TAU); ctx.stroke();
+    ctx.strokeStyle = urgent ? '#fff6c0' : '#ffe14a'; ctx.lineWidth = 2.4;
+    ctx.beginPath(); ctx.ellipse(Math.round(g.ringX), Math.round(g.ringY), Math.max(3, g.ringRx - 3), Math.max(3, g.ringRy - 3), 0, -Math.PI / 2, -Math.PI / 2 + TAU * g.p); ctx.stroke();
+    ctx.restore();
+    // ② 머리 위 느낌표 배지 — 불투명 바탕 + 두꺼운 외곽이라 다른 적·이펙트에 절대 묻히지 않는다
+    const bx = Math.round(it.bx), by = Math.round(it.by + Math.sin(G.t * 20 + e.uid) * 1.5);
+    const w = e.boss ? 24 : 20, h = e.boss ? 26 : 22;
+    ctx.save();
+    ctx.fillStyle = '#06070f'; ctx.fillRect(bx - w / 2 - 2, by - h / 2 - 2, w + 4, h + 4);
+    ctx.fillStyle = urgent ? '#ff3b3b' : (pulse > 0.5 ? '#ff8a1f' : '#e0661a'); ctx.fillRect(bx - w / 2, by - h / 2, w, h);
+    ctx.fillStyle = urgent ? '#ffb0a0' : '#ffd24a'; ctx.fillRect(bx - w / 2 + 2, by - h / 2 + 2, w - 4, 2);
+    ctx.fillStyle = '#fffbe6';
+    ctx.fillRect(bx - 2, by - h / 2 + 4, 4, Math.max(6, Math.round(h * 0.42)));
+    ctx.fillRect(bx - 2, by + Math.round(h * 0.24), 4, 4);
+    ctx.fillStyle = urgent ? '#ff3b3b' : '#ff8a1f';
+    ctx.fillRect(bx - 5, by + h / 2, 10, 2); ctx.fillRect(bx - 2, by + h / 2 + 2, 4, 2);
+    ctx.restore();
+  }
+  ctx.restore();
+}
+/* v7.7.0 (#3): 보스 진입·축복 직후 유예 동안 플레이어를 감싸는 반짝 보호막 */
+function drawGraceShield(ctx, P) {
+  const t = G.t; const a = 0.62 + 0.28 * Math.sin(t * 14);
+  const cx = Math.round(P.x), cy = Math.round(P.y - 54);
+  ctx.save();
+  ctx.globalCompositeOperation = 'lighter';
+  ctx.strokeStyle = 'rgba(6,7,15,.85)'; ctx.lineWidth = 5;
+  ctx.beginPath(); ctx.ellipse(cx, cy, 31, 58, 0, 0, TAU); ctx.stroke();
+  ctx.strokeStyle = 'rgba(159,239,255,' + a.toFixed(2) + ')'; ctx.lineWidth = 2.6;
+  ctx.beginPath(); ctx.ellipse(cx, cy, 31, 58, 0, 0, TAU); ctx.stroke();
+  ctx.strokeStyle = 'rgba(255,241,168,' + (a * 0.85).toFixed(2) + ')'; ctx.lineWidth = 1.6;
+  ctx.beginPath(); ctx.ellipse(cx, cy, 24, 49, 0, 0, TAU); ctx.stroke();
+  for (let k = 0; k < 6; k++) {
+    const ang = t * 2.4 + k * TAU / 6;
+    const sx = Math.round(cx + Math.cos(ang) * 31), sy = Math.round(cy + Math.sin(ang) * 58);
+    ctx.fillStyle = k % 2 ? '#fff6c0' : '#9fefff'; ctx.globalAlpha = a;
+    ctx.fillRect(sx - 1, sy - 1, 3, 3);
+  }
+  ctx.restore();
+}
 function draw() {
   const ctx = D.ctx; const c = G.char;
   ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalAlpha = 1; ctx.globalCompositeOperation = 'source-over';
@@ -6121,6 +6323,7 @@ function draw() {
           }
         }
       }
+      if (G.graceT > 0) drawGraceShield(ctx, P);
     }
   }
 
@@ -6405,6 +6608,9 @@ function draw() {
   vg = ctx.createLinearGradient(0, H - 160, 0, H); vg.addColorStop(0, 'rgba(3,4,10,0)'); vg.addColorStop(1, 'rgba(3,4,10,.72)'); ctx.fillStyle = vg; ctx.fillRect(0, H - 160, W, 160);
   ctx.restore();
 
+  // v7.7.0 (#5): 공격 예고는 캔버스 최상단(모든 스프라이트·이펙트·비네트 뒤) — 겹친 적에서도 가려지지 않는다
+  drawAttackWarnings(ctx);
+
   ctx.setTransform(1, 0, 0, 1, 0, 0);
 }
 
@@ -6555,11 +6761,19 @@ function boot() {
     RESUME_KEY, saveResume, clearResume, readResume, syncResumeBtn, resumeRun, openPause, closePause, pauseQuitToTitle, syncPauseUI, canPause, syncSelectDiffUI, enemyTopPad, PLAYER_H, FIELD,
     PLAY, PLAY_TOP, PLAY_REACH_M, enemyTopY, enemyXRange, propTopMinY, playEdgeSlack, clampEnemyToPlay, updateOrbs,
     update, addCombo, FEVER_DUR, FEVER_WAVE_CAP, lastHUD,
-    hideToast, ORB_HIT_BASE, ORB_HIT_WM, ORB_RESPAWN, orbBrokenCount, IAIDO_HIT, metaRefundAmount, resetMeta, breakOrb, MAX_DMG };
+    hideToast, ORB_HIT_BASE, ORB_HIT_WM, ORB_RESPAWN, orbBrokenCount, IAIDO_HIT, metaRefundAmount, resetMeta, breakOrb, MAX_DMG,
+    GAUGE_MAX, GAUGE_KILL, GAUGE_CHAIN, GAUGE_CHAIN_EXTRA, gaugeChargeMul, addGauge, queueGaugeFeedback, flushGaugeFeedback, syncGaugeHUD,
+    blessModalImgKeys, attackWarnGeom, drawAttackWarnings, drawGraceShield, onSlashEnd };
   // 1) 1차 필수 에셋(타이틀 배경·5얼굴·선택 캐릭터 4프레임·현재 스테이지 배경/몬스터/보스/프롭)만 기다려 즉시 G.ready
   const ess = essentialKeys();
   const rest = Object.keys(ASSETS.img).filter(k => ess.indexOf(k) < 0);
-  Promise.all(ess.map(loadKey)).then(() => {
+  // v7.7.0: 필수 에셋(축복·조합·시너지·유물 아이콘 포함)은 loadKey 뿐 아니라 img.decode()까지 끝난 뒤 G.ready —
+  //   첫 openUpgrade부터 검은 사각형(미로드·미디코드 빈 칸) 없이 즉시 그려진다.
+  Promise.all(ess.map(loadKey)).then(() => Promise.all(ess.map(k => {
+    const im = IMG[k]; if (!im || !im.decode) return Promise.resolve();
+    try { const pr = im.decode(); if (pr && pr.then) return pr.then(() => { PRELOAD.decoded[k] = true; }, () => {}); } catch (e) {}
+    return Promise.resolve();
+  }))).then(() => {
     G.ready = true; syncTitle();
     if (D.bootLoad) D.bootLoad.classList.add('hidden');   // v7.1: 필수 에셋 준비 완료 → 로딩 표시 숨김
     PRELOAD.stage = -1; preloadStage(G.selStage);
