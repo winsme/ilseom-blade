@@ -1635,7 +1635,7 @@ const ASSETS = {"base":"","img":{"boss_abyss_attack_1":"assets/img/f_boss_abyss_
    © 2026 흑풍동자(wins1983). All rights reserved.  100% 오리지널
    ══════════════════════════════════════════════════════════════════ */
 const W = 393, H = 852;
-const GAME_VER = '7.8.0';   // v7.8.0: 보스 진입 2.5초 무적·보호막 점멸 · 스폰 비중첩·보스 아레나 클램프 · 적 분리(separation)·플레이어 실루엣 · 공격 예고 최상단 · MAX 버튼 %/비활성 사유 · 게이지 유지 안내 · 잠긴 체크포인트 해금 조건 · 체력 카드 회복 명시 · 연출 문구 띄어쓰기
+const GAME_VER = '7.8.1';   // v7.8.1: 가림 실루엣 자연스럽게 — 두꺼운 검은 외곽선·하늘색 단색 채우기 제거, 얇은 청록/흰색 림(2px·맥동) + 원래 스프라이트 반투명(0.35) 비침
 /* v7.4.1: HUD 안전 영역 — 맨 위 HUD 블록(점수·로고·체력·일섬 게이지/MAX 키·WAVE 칩·⏸/♪)의 맨 아래(⏸·♪ bottom 110) + 8px 여유 = 118 을 "필드 상단"으로 통일한다.
    · 플레이어 궤적·착지는 발 y ≥ FIELD.y0 + PLAYER_H (=236) → 머리 끝 118 = 상단 HUD 아래 8px. (v7.4는 상단 보스바 하단 182 기준 186 → 발 304 여서 투기장 위쪽 바닥이 통째로 막혔다: "지금 캐릭터 있는 위치에서 더 위로 선택이 안 된다" 제보)
    · 적 스프라이트 상단(enemyTopPad 포함)도 FIELD.y0 아래로만 그려져 상단 HUD를 가리지 않고, 플레이어와 같은 68px 위로 올라와 접촉·공격이 그대로 닿는다.
@@ -6333,6 +6333,30 @@ function playerHiddenByEnemy() {
   }
   return false;
 }
+/* v7.8.1: 림(테두리) 전용 캔버스 — 스프라이트 실루엣을 반지름 thick 만큼 바깥으로 부풀린 뒤 가운데를 도려내
+   "진짜 테두리"만 남긴다(안쪽 채움 없음). key·thick·color 별 1회 캐시. */
+function rimOf(key, color, thick) {
+  const ck = key + '|rim' + thick + '|' + color; if (TINT[ck]) return TINT[ck];
+  const im = IMG[key]; if (!im || !im.width) return null;
+  const mask = tintOf(key, color); if (!mask) return null;
+  const pad = thick + 1;
+  const c = document.createElement('canvas'); c.width = im.width + pad * 2; c.height = im.height + pad * 2;
+  const x = c.getContext('2d'); x.imageSmoothingEnabled = false;
+  for (let dy = -thick; dy <= thick; dy++) for (let dx = -thick; dx <= thick; dx++) {
+    if (dx * dx + dy * dy > thick * thick + 0.5) continue;
+    x.drawImage(mask, pad + dx, pad + dy);
+  }
+  x.globalCompositeOperation = 'destination-out'; x.drawImage(mask, pad, pad);
+  TINT[ck] = c; return c;
+}
+function drawRimAt(ctx, key, x, y, flip, thick, color, alpha) {
+  const rim = rimOf(key, color, thick); const s = IMG[key]; if (!rim || !s) return;
+  const ax = ANC[key] != null ? ANC[key] : 0.5; const pad = thick + 1;
+  ctx.save(); ctx.globalAlpha = alpha == null ? 1 : alpha;
+  ctx.translate(Math.round(x), Math.round(y)); if (flip) ctx.scale(-1, 1);
+  ctx.drawImage(rim, -Math.round(s.width * ax) - pad, -s.height - pad);
+  ctx.restore();
+}
 function drawPlayerSilhouette(ctx) {
   if (G.scene !== 'play' || !G.player) return;
   const P = G.player, c = G.char;
@@ -6341,12 +6365,18 @@ function drawPlayerSilhouette(ctx) {
   if (!key) return;
   const idleBob = (act === 'idle' && !P.dash) ? Math.round(Math.sin(G.t * 2.7 + G.charIdx) * 1.1) : 0;
   const hx = P.x, hy = P.y + idleBob;
-  const pulse = 0.62 + 0.38 * Math.sin(G.t * 11);
+  const pulse = 0.5 + 0.5 * Math.sin(G.t * 7);          // 은은한 맥동(0..1)
+  const rimA = 0.55 + 0.15 * pulse;                     // 0.55~0.70
   ctx.save();
-  for (const o of [[-2, -2], [2, -2], [-2, 2], [2, 2], [-2, 0], [2, 0], [0, -2], [0, 2]]) drawSpriteAt(ctx, key, hx + o[0], hy + o[1], P.flip, 0.82, '#06070f');
-  drawSpriteAt(ctx, key, hx, hy, P.flip, 0.50 + 0.10 * pulse, '#7fe9ff');
+  // ① 아주 옅은 바깥 글로우(4px, 낮은 알파) — 단색 채우기 없이 위치만 은은하게 띄운다
   ctx.globalCompositeOperation = 'lighter';
-  drawSpriteAt(ctx, key, hx, hy, P.flip, 0.14 + 0.10 * pulse, c.c3 || '#fff6c0');
+  drawRimAt(ctx, key, hx, hy, P.flip, 4, '#59e6ff', 0.08 + 0.06 * pulse);
+  // ② 얇고 깔끔한 림 외곽선 — 밝은 청록 2px + 흰빛 1px 하이라이트
+  ctx.globalCompositeOperation = 'source-over';
+  drawRimAt(ctx, key, hx, hy, P.flip, 2, '#8ff4ff', rimA);
+  drawRimAt(ctx, key, hx, hy, P.flip, 1, '#f4ffff', rimA * 0.85);
+  // ③ 원래 캐릭터 스프라이트 본체를 색조 틴트 없이 반투명(0.35)으로 — 얼굴·복장·자세가 은은하게 비친다
+  drawSpriteAt(ctx, key, hx, hy, P.flip, 0.35);
   ctx.restore();
 }
 function draw() {
@@ -6990,7 +7020,7 @@ function boot() {
     hideToast, ORB_HIT_BASE, ORB_HIT_WM, ORB_RESPAWN, orbBrokenCount, IAIDO_HIT, metaRefundAmount, resetMeta, breakOrb, MAX_DMG,
     GAUGE_MAX, GAUGE_KILL, GAUGE_CHAIN, GAUGE_CHAIN_EXTRA, gaugeChargeMul, addGauge, queueGaugeFeedback, flushGaugeFeedback, syncGaugeHUD,
     blessModalImgKeys, attackWarnGeom, drawAttackWarnings, drawGraceShield, onSlashEnd,
-    bossXBounds, spawnSafeDist, safeSpawnPos, separateEnemies, playerHiddenByEnemy, drawPlayerSilhouette, gmaxBlockInfo, paintGmaxIdle, GMAX_REASON };
+    bossXBounds, spawnSafeDist, safeSpawnPos, separateEnemies, playerHiddenByEnemy, drawPlayerSilhouette, rimOf, drawRimAt, gmaxBlockInfo, paintGmaxIdle, GMAX_REASON };
   // 1) 1차 필수 에셋(타이틀 배경·5얼굴·선택 캐릭터 4프레임·현재 스테이지 배경/몬스터/보스/프롭)만 기다려 즉시 G.ready
   const ess = essentialKeys();
   const rest = Object.keys(ASSETS.img).filter(k => ess.indexOf(k) < 0);
