@@ -5269,9 +5269,28 @@ function blessHeaderText() {
     : (comboWave ? LT('WAVE ' + G.wave + ' · 조합 카드!', 'WAVE ' + G.wave + ' · COMBO CARDS!') : LT('WAVE ' + G.wave + ' · 레벨 업!', 'WAVE ' + G.wave + ' · LEVEL UP!')));
 }
 function syncBlessHeader() { if (D.bmKickTxt) D.bmKickTxt.textContent = blessHeaderText(); }
+/* v7.7.0 (#1): 축복 모달 카드 이미지는 부팅 때 load+decode 해 둔 IMG[k] 객체를 그대로 DOM에 옮겨 쓴다 —
+   새 <img src>를 만들어 다시 받아오는 사이 검은 사각형이 보이는 프레임조차 없게. */
+function adoptPreloadedImgs(root) {
+  if (!root) return;
+  const all = root.querySelectorAll('img');
+  for (const im of all) {
+    const src = im.getAttribute('src'); if (!src) continue;
+    let key = null;
+    for (const k in ASSETS.img) { if (ASSETS.img[k] === src) { key = k; break; } }
+    const pre = key ? IMG[key] : null;
+    if (pre && pre !== im && pre.complete && pre.naturalWidth > 0) {
+      if (im.className) pre.className = im.className;
+      const st = im.getAttribute('style'); if (st) pre.setAttribute('style', st); else pre.removeAttribute('style');
+      pre.alt = im.getAttribute('alt') || '';
+      im.replaceWith(pre);
+    }
+  }
+}
 function renderUpgradeCards() {
   if (!G.blessCards || !D.upCards) return;
   D.upCards.innerHTML = G.blessCards.map((c, i) => blessCardHtml(c, i)).join('');
+  adoptPreloadedImgs(D.upCards);
   D.upCards.querySelectorAll('.ucard').forEach(b => b.addEventListener('click', ev => { ev.stopPropagation(); ensureAudio(); chooseBless(parseInt(b.dataset.ci, 10)); }));
   renderBlessChips();
   fitBlessCardText();   // v7.6.1: 모달을 보인 뒤(레이아웃 산출 뒤) 요약줄·등급·이름이 카드 안(104px)을 넘으면 글자를 단계적으로 줄인다
